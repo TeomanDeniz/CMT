@@ -11,7 +11,8 @@
 |* REPEATS A SIGNATURE. SEE CMT/CPP_CLASSES.INL FOR WHAT EACH COLUMN MEANS.   *|
 |*                                                                            *|
 |* ADDING A MEMBER = ONE ROW HERE + ITS CONTENT MACRO IN EVERY PLATFORM.      *|
-|* PARAMETER NAMES MUST BE THE NAMES THE CONTENT MACRO USES.                  *|
+|* THE INPUTS COLUMN IS THE CONTENT MACRO'S ARGUMENT LIST, IN ITS ORDER; A    *|
+|* QUERY'S CONTENT TAKES RESULT LAST AND WRITES THE RETURNED VALUE THERE.     *|
 \******************************************************************************/
 
 /* ************************** [v] EVENT TYPES [v] *************************** */
@@ -34,11 +35,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		X, x, X,\
 		(int X_VALUE),\
 		(X_VALUE),\
+		(X_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		Y, y, Y,\
 		(int Y_VALUE),\
+		(Y_VALUE),\
 		(Y_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
@@ -46,11 +49,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		XY, xy, XY,\
 		(int X_VALUE, int Y_VALUE),\
 		(X_VALUE, Y_VALUE),\
+		(X_VALUE, Y_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		WIDTH, width, WIDTH,\
 		(unsigned int WIDTH_VALUE),\
+		(WIDTH_VALUE),\
 		(WIDTH_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
@@ -58,11 +63,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		HEIGHT, height, HEIGHT,\
 		(unsigned int HEIGHT_VALUE),\
 		(HEIGHT_VALUE),\
+		(HEIGHT_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		TITLE, title, TITLE,\
 		(const char *STRING),\
+		(STRING),\
 		(STRING),\
 		CMT__OOP__NOTHING\
 	)\
@@ -70,11 +77,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		COLOR, color, COLOR,\
 		(unsigned int COLOR_VALUE),\
 		(COLOR_VALUE),\
+		(COLOR_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		DEFAULT_COLOR, default_color, DEFAULT_COLOR,\
 		(void),\
+		(),\
 		(),\
 		CMT__OOP__NOTHING\
 	)\
@@ -82,17 +91,20 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		CLEAR, clear, CLEAR,\
 		(void),\
 		(),\
+		(),\
 		CMT__OOP__NOTHING\
 	)\
 	QUERY(\
 		PTR, EXPORT, export_, EXPORT,\
 		(void),\
 		(),\
+		(RESULT),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		IMPORT, import, IMPORT,\
 		(PTR DATA),\
+		(DATA),\
 		(DATA),\
 		CMT__OOP__NOTHING\
 	)\
@@ -100,11 +112,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		PUSH, push, PUSH,\
 		(void),\
 		(),\
+		(),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		POP, pop, POP,\
 		(void),\
+		(),\
 		(),\
 		CMT__OOP__NOTHING\
 	)\
@@ -112,12 +126,14 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		LOG, log, LOG,\
 		(const char *STRING_VALUE),\
 		(STRING_VALUE),\
+		(STRING),\
 		CMT__OOP__TEXT(STRING)\
 	)\
 	METHOD(\
 		ERROR, error, ERROR,\
 		(const char *STRING_VALUE),\
 		(STRING_VALUE),\
+		(STRING),\
 		CMT__OOP__TEXT(STRING)\
 	)\
 	METHOD(\
@@ -128,12 +144,14 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int THE_LINE\
 		),\
 		(STRING_VALUE, THE_FILE_VALUE, THE_LINE),\
+		(STRING, THE_FILE, THE_LINE),\
 		CMT__OOP__TEXT(STRING) CMT__OOP__TEXT(THE_FILE)\
 	)\
 	METHOD(\
 		WARNING, warning, WARNING,\
 		(const char *STRING_VALUE),\
 		(STRING_VALUE),\
+		(STRING),\
 		CMT__OOP__TEXT(STRING)\
 	)\
 	METHOD(\
@@ -144,6 +162,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int THE_LINE\
 		),\
 		(STRING_VALUE, THE_FILE_VALUE, THE_LINE),\
+		(STRING, THE_FILE, THE_LINE),\
 		CMT__OOP__TEXT(STRING) CMT__OOP__TEXT(THE_FILE)\
 	)
 
@@ -152,6 +171,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		STRING, string, PUT_STRING,\
 		(const char *STRING_VALUE, unsigned int X, unsigned int Y),\
 		(STRING_VALUE, X, Y),\
+		(STRING, X, Y),\
 		CMT__OOP__TEXT(STRING)\
 	)\
 	METHOD(\
@@ -163,6 +183,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -178,6 +199,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			float CURVE_END\
 		),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y, CURVE_START, CURVE_END),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y, CURVE_START, CURVE_END),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -189,6 +211,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -203,6 +226,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int RADIUS\
 		),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -214,6 +238,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -228,6 +253,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int RADIUS\
 		),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -240,6 +266,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_Y\
 		),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -251,6 +278,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)
@@ -265,6 +293,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int Y\
 		),\
 		(STRING_VALUE, COLOR_VALUE, X, Y),\
+		(STRING, COLOR_VALUE, X, Y),\
 		CMT__OOP__TEXT(STRING)\
 	)\
 	METHOD(\
@@ -277,6 +306,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -302,6 +332,16 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			CURVE_START,\
 			CURVE_END\
 		),\
+		(\
+			CHARACTER,\
+			COLOR_VALUE,\
+			START_X,\
+			START_Y,\
+			END_X,\
+			END_Y,\
+			CURVE_START,\
+			CURVE_END\
+		),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -314,6 +354,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -329,6 +370,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int RADIUS\
 		),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y, RADIUS),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y, RADIUS),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -341,6 +383,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -356,6 +399,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int RADIUS\
 		),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y, RADIUS),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y, RADIUS),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
@@ -368,6 +412,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_X,\
 			unsigned int END_Y\
 		),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)\
@@ -382,6 +427,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_Y\
 		),\
 		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
+		(CHARACTER, COLOR_VALUE, START_X, START_Y, END_X, END_Y),\
 		CMT__OOP__NOTHING\
 	)
 
@@ -390,11 +436,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		COLOR, color, CURSOR_COLOR,\
 		(unsigned int COLOR_VALUE),\
 		(COLOR_VALUE),\
+		(COLOR_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		DEFAULT_COLOR, default_color, CURSOR_DEFAULT_COLOR,\
 		(void),\
+		(),\
 		(),\
 		CMT__OOP__NOTHING\
 	)\
@@ -402,11 +450,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		X, x, CURSOR_X,\
 		(unsigned int X_VALUE),\
 		(X_VALUE),\
+		(X_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		Y, y, CURSOR_Y,\
 		(unsigned int Y_VALUE),\
+		(Y_VALUE),\
 		(Y_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
@@ -414,11 +464,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		XY, xy, CURSOR_XY,\
 		(unsigned int X_VALUE, unsigned int Y_VALUE),\
 		(X_VALUE, Y_VALUE),\
+		(X_VALUE, Y_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		MOVE_X, move_x, CURSOR_MOVE_X,\
 		(int X_VALUE),\
+		(X_VALUE),\
 		(X_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
@@ -426,11 +478,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		MOVE_Y, move_y, CURSOR_MOVE_Y,\
 		(int Y_VALUE),\
 		(Y_VALUE),\
+		(Y_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		MOVE_XY, move_xy, CURSOR_MOVE_XY,\
 		(int X_VALUE, int Y_VALUE),\
+		(X_VALUE, Y_VALUE),\
 		(X_VALUE, Y_VALUE),\
 		CMT__OOP__NOTHING\
 	)\
@@ -438,11 +492,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		SHOW, show, CURSOR_SHOW,\
 		(BOOLEAN STATE),\
 		(STATE),\
+		(STATE),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		SIZE, size, CURSOR_SIZE,\
 		(unsigned long SIZE_VALUE),\
+		(SIZE_VALUE),\
 		(SIZE_VALUE),\
 		CMT__OOP__NOTHING\
 	)
@@ -452,11 +508,13 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		ANY, any, INPUT_WAIT_ANY,\
 		(void),\
 		(),\
+		(),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		KEY, key, INPUT_WAIT_KEY,\
 		(void),\
+		(),\
 		(),\
 		CMT__OOP__NOTHING\
 	)\
@@ -464,17 +522,20 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 		MOUSE, mouse, INPUT_WAIT_MOUSE,\
 		(void),\
 		(),\
+		(),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		MOUSE_ACTION, mouse_action, INPUT_WAIT_MOUSE_ACTION,\
 		(void),\
 		(),\
+		(),\
 		CMT__OOP__NOTHING\
 	)\
 	METHOD(\
 		MOUSE_MOVE, mouse_move, INPUT_WAIT_MOUSE_MOVE,\
 		(void),\
+		(),\
 		(),\
 		CMT__OOP__NOTHING\
 	)
@@ -489,6 +550,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_Y\
 		),\
 		(START_X, START_Y, END_X, END_Y),\
+		(START_X, START_Y, END_X, END_Y, RESULT),\
 		CMT__OOP__NOTHING\
 	)\
 	QUERY(\
@@ -500,6 +562,7 @@ typedef void	(*T_CMT_CONSOLE_ON_MOUSE)(
 			unsigned int END_Y\
 		),\
 		(START_X, START_Y, END_X, END_Y),\
+		(START_X, START_Y, END_X, END_Y, RESULT),\
 		CMT__OOP__NOTHING\
 	)
 /* **************************** [^] MEMBERS [^] ***************************** */

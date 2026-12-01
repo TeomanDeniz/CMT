@@ -1,28 +1,42 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_CONTENT(\
+	___CHARACTER___, \
+	___COLOR_VALUE___, \
+	___START_X___, \
+	___START_Y___, \
+	___END_X___, \
+	___END_Y___\
+) \
 	do\
 	{\
-		long	__CMT_FRAME_LEFT__ = (long)(START_X);\
-		long	__CMT_FRAME_RIGHT__ = (long)(END_X);\
-		long	__CMT_FRAME_TOP__ = (long)(START_Y);\
-		long	__CMT_FRAME_BOTTOM__ = (long)(END_Y);\
+		long	__CMT_FRAME_LEFT__ = (long)(___START_X___);\
+		long	__CMT_FRAME_RIGHT__ = (long)(___END_X___);\
+		long	__CMT_FRAME_TOP__ = (long)(___START_Y___);\
+		long	__CMT_FRAME_BOTTOM__ = (long)(___END_Y___);\
 		long	__CMT_FRAME_ROW__;\
 		\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_FRAME_LEFT__, __CMT_FRAME_RIGHT__);\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_FRAME_TOP__, __CMT_FRAME_BOTTOM__);\
 		LOCALMACRO__CMT_CONSOLE__RUN(\
-			CHARACTER, COLOR_VALUE, __CMT_FRAME_LEFT__, __CMT_FRAME_TOP__,\
+			(___CHARACTER___), \
+			(___COLOR_VALUE___), \
+			__CMT_FRAME_LEFT__, \
+			__CMT_FRAME_TOP__, \
 			(__CMT_FRAME_RIGHT__ - __CMT_FRAME_LEFT__) + (long)1\
 		);\
 		\
 		if (__CMT_FRAME_BOTTOM__ != __CMT_FRAME_TOP__)\
 		{\
 			LOCALMACRO__CMT_CONSOLE__RUN(\
-				CHARACTER, COLOR_VALUE, __CMT_FRAME_LEFT__,\
-				__CMT_FRAME_BOTTOM__,\
+				(___CHARACTER___), \
+				(___COLOR_VALUE___), \
+				__CMT_FRAME_LEFT__, \
+				__CMT_FRAME_BOTTOM__, \
 				(__CMT_FRAME_RIGHT__ - __CMT_FRAME_LEFT__) + (long)1\
 			);\
 		}\
@@ -34,19 +48,24 @@
 		)\
 		{\
 			LOCALMACRO__CMT_CONSOLE__PLOT(\
-				CHARACTER, COLOR_VALUE, __CMT_FRAME_LEFT__, __CMT_FRAME_ROW__\
+				(___CHARACTER___), \
+				(___COLOR_VALUE___), \
+				__CMT_FRAME_LEFT__, \
+				__CMT_FRAME_ROW__\
 			);\
 			\
 			if (__CMT_FRAME_RIGHT__ != __CMT_FRAME_LEFT__)\
 			{\
 				LOCALMACRO__CMT_CONSOLE__PLOT(\
-					CHARACTER, COLOR_VALUE, __CMT_FRAME_RIGHT__,\
+					(___CHARACTER___), \
+					(___COLOR_VALUE___), \
+					__CMT_FRAME_RIGHT__, \
 					__CMT_FRAME_ROW__\
 				);\
 			}\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

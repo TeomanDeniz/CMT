@@ -1,15 +1,19 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__X_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__X_CONTENT(___X_VALUE___) \
 	do\
 	{\
 		int	__CMT_KEEP_Y__ = THIS->GET.Y;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PLACE("x", (int)(X_VALUE), __CMT_KEEP_Y__)\
+		LOCALMACRO__CMT_CONSOLE__PLACE(\
+			"x", (int)(___X_VALUE___), __CMT_KEEP_Y__\
+		);\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

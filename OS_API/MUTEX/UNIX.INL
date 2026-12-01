@@ -37,7 +37,7 @@ typedef pthread_mutex_t	T_MUTEX;
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__MUTEX_CREATE \
-	FUNCTION_HEADER__MUTEX_CREATE \
+	FUNCTION_HEADER__MUTEX_CREATE\
 	{\
 		if (!MUTEX)\
 			return (1);\
@@ -47,7 +47,7 @@ typedef pthread_mutex_t	T_MUTEX;
 	}
 
 #define LOCALFUNCTION__MUTEX_DESTROY \
-	FUNCTION_HEADER__MUTEX_DESTROY \
+	FUNCTION_HEADER__MUTEX_DESTROY\
 	{\
 		if (!MUTEX)\
 			return (1);\
@@ -56,9 +56,9 @@ typedef pthread_mutex_t	T_MUTEX;
 		return (0);\
 	}
 
-#define MUTEX_LOCK(__MUTEX_LOCK__) pthread_mutex_lock(&(__MUTEX_LOCK__));
+#define MUTEX_LOCK(__MUTEX_LOCK__) pthread_mutex_lock(&(__MUTEX_LOCK__))
 #define MUTEX_UNLOCK(__MUTEX_UNLOCK__) \
-	pthread_mutex_unlock(&(__MUTEX_UNLOCK__));
+	pthread_mutex_unlock(&(__MUTEX_UNLOCK__))
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

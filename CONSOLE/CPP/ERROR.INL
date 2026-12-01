@@ -9,7 +9,7 @@
 		cmt::CONSOLE	*THIS = this;\
 		char			*STRING = const_cast<char *>(STRING_VALUE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT(STRING);\
 		\
 		return (THIS);\
 	}\

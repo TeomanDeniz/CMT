@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_PUT_FRAME_RADIUS \
 	void\
 		CONSOLE_PUT_FRAME_RADIUS(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			char CHARACTER, \
 			unsigned int START_X, \
 			unsigned int START_Y, \
@@ -30,7 +30,7 @@
 	CONSOLE_PUT_FRAME_RADIUS(\
 		THIS, CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS\
 	)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				CHARACTER;\
 	unsigned int		START_X;\
 	unsigned int		START_Y;\
@@ -53,7 +53,9 @@
 #define LOCALFUNCTION__CONSOLE_PUT_FRAME_RADIUS \
 	FUNCTION_HEADER__CONSOLE_PUT_FRAME_RADIUS \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PUT_FRAME_RADIUS_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_FRAME_RADIUS_CONTENT(\
+			CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS\
+		);\
 	}\
 	\
 	FUNCTION_HEADER__console_put_frame_radius \
@@ -62,7 +64,9 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_FRAME_RADIUS_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_FRAME_RADIUS_CONTENT(\
+			CHARACTER, START_X, START_Y, END_X, END_Y, RADIUS\
+		);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

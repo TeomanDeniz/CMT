@@ -4,12 +4,21 @@
 #endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__PUT_CIRCLE_CONTENT \
-	{\
-		unsigned int	COLOR_VALUE = (unsigned int)(THIS->GET.CURSOR.COLOR);\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CIRCLE_CONTENT\
-	}
+#define LOCALMACRO__CMT_CONSOLE__PUT_CIRCLE_CONTENT(\
+	___CHARACTER___, \
+	___START_X___, \
+	___START_Y___, \
+	___END_X___, \
+	___END_Y___\
+) \
+	LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CIRCLE_CONTENT(\
+		___CHARACTER___, \
+		(unsigned int)(THIS->GET.CURSOR.COLOR), \
+		___START_X___, \
+		___START_Y___, \
+		___END_X___, \
+		___END_Y___\
+	)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/06/05 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -201,7 +201,7 @@
  */
 
 #ifndef MUTEX_H
-#define MUTEX_H 202609 /* VERSION */
+#define MUTEX_H 202611 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__
@@ -225,6 +225,12 @@
 /******* """"""""""""""""""""""""""
  * #define EXTERN_C_START
  * #define EXTERN_C_END
+ */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_FUNCTION(NAME)
+ * #define CMT_LINK_NOW
+ * #define CMT_LINK_AT_MAIN
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -414,6 +420,7 @@
 /* *************************** [^] MVS LINKER [^] *************************** */
 
 /* **************************** [v] EXTERNS [v] ***************************** */
+EXTERN_C_START /* SAME LINKAGE AS THE DEFINITIONS (C++) */
 #ifndef KNR_STYLE /* STANDARD C */
 extern int	MUTEX_CREATE(T_MUTEX *);
 extern int	MUTEX_DESTROY(T_MUTEX *);
@@ -421,6 +428,7 @@ extern int	MUTEX_DESTROY(T_MUTEX *);
 extern int	MUTEX_CREATE();
 extern int	MUTEX_DESTROY();
 #endif /* !KNR_STYLE */
+EXTERN_C_END
 /* **************************** [^] EXTERNS [^] ***************************** */
 
 /**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**\
@@ -445,52 +453,34 @@ extern int	MUTEX_DESTROY();
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
 #define LOCALLINKER__MUTEX \
-	LOCALFUNCTION__MUTEX_CREATE \
-	LOCALFUNCTION__MUTEX_DESTROY
+    LINK_FUNCTION(MUTEX_CREATE)\
+    LOCALFUNCTION__MUTEX_CREATE\
+    LINK_FUNCTION(MUTEX_DESTROY)\
+    LOCALFUNCTION__MUTEX_DESTROY
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
-
+#ifdef CMT_LINK_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__MUTEX
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_NOW */
 
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__MUTEX
 #define GLOBALLINKER__MUTEX LOCALLINKER__MUTEX
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#endif /* CMT_LINK_AT_MAIN */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|
@@ -513,7 +503,7 @@ typedef VAR	T_MUTEX;
 
 #define MUTEX_CREATE(A)\
 	"CMT - THREAD: OPERATING SYSTEM OR COMPILER DOESN'T SUPPORT MUTEXES!!!"
-#define MUTEX_CREATE(A)\
+#define MUTEX_DESTROY(A)\
 	"CMT - THREAD: OPERATING SYSTEM OR COMPILER DOESN'T SUPPORT MUTEXES!!!"
 #define MUTEX_LOCK(A)\
 	"CMT - THREAD: OPERATING SYSTEM OR COMPILER DOESN'T SUPPORT MUTEXES!!!"
@@ -525,7 +515,7 @@ typedef VAR	T_MUTEX;
 typedef T_MUTEX	t_mutex;
 
 #define mutex_create MUTEX_CREATE
-#define mutex_create MUTEX_CREATE
+#define mutex_destroy MUTEX_DESTROY
 #define mutex_lock MUTEX_LOCK
 #define mutex_unlock MUTEX_UNLOCK
 /* *************************** [^] LOWERCASE [^] **************************** */

@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_POP \
 	void\
-		CONSOLE_POP(struct s_console *const THIS)
+		CONSOLE_POP(struct S_CONSOLE *const THIS)
 #define FUNCTION_HEADER__console_pop \
 	void\
 		console_pop(struct s_console *const __this__)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_POP \
 	CONSOLE_POP(THIS)\
-	struct s_console	*const THIS;
+	struct S_CONSOLE	*const THIS;
 #define FUNCTION_HEADER__console_pop \
 	console_pop(__this__)\
 	struct s_console	*const __this__;
@@ -21,7 +21,7 @@
 #define LOCALFUNCTION__CONSOLE_POP \
 	FUNCTION_HEADER__CONSOLE_POP \
 	{\
-		LOCALMACRO__CMT_CONSOLE__POP_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__POP_CONTENT();\
 	}\
 	\
 	FUNCTION_HEADER__console_pop \
@@ -30,7 +30,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__POP_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__POP_CONTENT();\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

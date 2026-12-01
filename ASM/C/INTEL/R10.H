@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/08/28 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -97,12 +97,19 @@
 \******************************************************************************/
 
 #ifndef R10_H
-#define R10_H 202610 /* VERSION */
+#define R10_H 202612 /* VERSION */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../../../ENVIRONMENTS/CPU.H"
 /******* """""""""""""""""""""""""""""
  * #define __CPU_INTEL__
+ */
+#include "../../../LINKER.H"
+/******* """""""""""""""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -263,23 +270,12 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
 #ifdef CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
-#undef GLOBALCONSTRUCTOR__R10
-#define GLOBALCONSTRUCTOR__R10 \
+#define LOCALSETUP__R10 \
 	((void *(*)())(void *)LOCALMACRO__R10_GET)(); \
 	((void *(*)())(void *)LOCALMACRO__R10_SET)();
 #endif /* CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS */
@@ -287,9 +283,6 @@ EXTERN_C_END
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -326,7 +319,7 @@ EXTERN_C_END
 /* * METAWARE LINKER DOES NOT SUPPORT LOWER CASE NAMES ON FUNCTION NAMES!!! * */
 #ifdef __HIGHC__ /* METAWARE HIGH C/C++ */
 #define LOCALLINKER__R10_HIGHC \
-	pragma Alias(LOCALMACRO__R10_GET, "LOCALMACRO__R10_GET"); \
+	pragma Alias(LOCALMACRO__R10_GET, "LOCALMACRO__R10_GET");\
 	pragma Alias(LOCALMACRO__R10_SET, "LOCALMACRO__R10_SET");
 #else /* !__HIGHC__ */
 #define LOCALLINKER__R10_HIGHC
@@ -362,31 +355,40 @@ EXTERN_C_END
 #define LOCALLINKER__R10 \
 	LOCALLINKER__R10_HIGHC LOCALLINKER__R10_GET LOCALLINKER__R10_SET
 
-#ifdef CMT_SETUP
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-EXTERN_C_START
-LOCALLINKER__R10
-EXTERN_C_END
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-#include "../../../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#undef GLOBALLINKER__R10
-#define GLOBALLINKER__R10 LOCALLINKER__R10
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#include "../../../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../../../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#ifdef LOCALSETUP__R10
+#define LOCALLINKER__R10_SETUP LINK_SETUP(R10, LOCALSETUP__R10)
+#else /* !LOCALSETUP__R10 */
+#define LOCALLINKER__R10_SETUP
+#endif /* LOCALSETUP__R10 */
+
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+EXTERN_C_START
+LOCALLINKER__R10
+LOCALLINKER__R10_SETUP
+EXTERN_C_END
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
+
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALLINKER__R10
+#define GLOBALLINKER__R10 \
+	LOCALLINKER__R10 \
+	LOCALLINKER__R10_SETUP
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+#ifdef LOCALSETUP__R10 /* main CALLS IT */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__R10
+#define GLOBALSETUP__R10 CMT_CALL_SETUP(R10)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* LOCALSETUP__R10 */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

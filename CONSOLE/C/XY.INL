@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_XY \
 	void\
-		CONSOLE_XY(struct s_console *const THIS, int X_VALUE, int Y_VALUE)
+		CONSOLE_XY(struct S_CONSOLE *const THIS, int X_VALUE, int Y_VALUE)
 #define FUNCTION_HEADER__console_xy \
 	void\
 		console_xy(struct s_console *const __this__, int X_VALUE, int Y_VALUE)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_XY \
 	CONSOLE_XY(THIS, X_VALUE, Y_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	int					X_VALUE;\
 	int					Y_VALUE;
 #define FUNCTION_HEADER__console_xy \
@@ -25,7 +25,7 @@
 #define LOCALFUNCTION__CONSOLE_XY \
 	FUNCTION_HEADER__CONSOLE_XY \
 	{\
-		LOCALMACRO__CMT_CONSOLE__XY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__XY_CONTENT(X_VALUE, Y_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_xy \
@@ -34,7 +34,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__XY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__XY_CONTENT(X_VALUE, Y_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_INPUT_WAIT_MOUSE_MOVE \
 	void\
-		CONSOLE_INPUT_WAIT_MOUSE_MOVE(struct s_console *const THIS)
+		CONSOLE_INPUT_WAIT_MOUSE_MOVE(struct S_CONSOLE *const THIS)
 #define FUNCTION_HEADER__console_input_wait_mouse_move \
 	void\
 		console_input_wait_mouse_move(struct s_console *const __this__)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_INPUT_WAIT_MOUSE_MOVE \
 	CONSOLE_INPUT_WAIT_MOUSE_MOVE(THIS)\
-	struct s_console	*const THIS;
+	struct S_CONSOLE	*const THIS;
 #define FUNCTION_HEADER__console_input_wait_mouse_move \
 	console_input_wait_mouse_move(__this__)\
 	struct s_console	*const __this__;
@@ -21,7 +21,7 @@
 #define LOCALFUNCTION__CONSOLE_INPUT_WAIT_MOUSE_MOVE \
 	FUNCTION_HEADER__CONSOLE_INPUT_WAIT_MOUSE_MOVE \
 	{\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_MOVE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_MOVE_CONTENT();\
 	}\
 	\
 	FUNCTION_HEADER__console_input_wait_mouse_move \
@@ -30,7 +30,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_MOVE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_MOVE_CONTENT();\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

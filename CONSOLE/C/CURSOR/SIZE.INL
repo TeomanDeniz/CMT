@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_CURSOR_SIZE \
 	void\
 		CONSOLE_CURSOR_SIZE(\
-			struct s_console *const THIS, unsigned long SIZE_VALUE\
+			struct S_CONSOLE *const THIS, unsigned long SIZE_VALUE\
 		)
 #define FUNCTION_HEADER__console_cursor_size \
 	void\
@@ -16,7 +16,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_CURSOR_SIZE \
 	CONSOLE_CURSOR_SIZE(THIS, SIZE_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	unsigned long		SIZE_VALUE;
 #define FUNCTION_HEADER__console_cursor_size \
 	console_cursor_size(__this__, SIZE_VALUE)\
@@ -27,7 +27,7 @@
 #define LOCALFUNCTION__CONSOLE_CURSOR_SIZE \
 	FUNCTION_HEADER__CONSOLE_CURSOR_SIZE \
 	{\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT(SIZE_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_cursor_size \
@@ -36,7 +36,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT(SIZE_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

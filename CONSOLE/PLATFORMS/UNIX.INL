@@ -199,43 +199,14 @@ struct S_CONSOLE_SNAPSHOT
 	unsigned int	_CLICK_Y;\
 	unsigned int	_CLICK_BUTTON;
 
-#define LOCALMACRO__CMT_CONSOLE__LOG_INLINE(STRING) \
-	do\
-	{\
-		const unsigned char	*__CMT_LOG__ = (const unsigned char *)(STRING);\
-		\
-		if (__CMT_LOG__)\
-		{\
-			LOCALMACRO__CMT_CONSOLE__ENTER\
-			LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN\
-			\
-			if (!THIS->_ACTIVE)\
-			{\
-				const unsigned char	*__CMT_LOG_RAW__ = __CMT_LOG__;\
-				\
-				while (*__CMT_LOG_RAW__)\
-				{\
-					LOCALMACRO__CMT_CONSOLE__OUT_BYTE(*__CMT_LOG_RAW__)\
-					++__CMT_LOG_RAW__;\
-				}\
-			}\
-			\
-			while (*__CMT_LOG__)\
-			{\
-				LOCALMACRO__CMT_CONSOLE__FEED(*__CMT_LOG__)\
-				++__CMT_LOG__;\
-			}\
-			\
-			LOCALMACRO__CMT_CONSOLE__BATCH_END\
-		}\
-	}\
-	while (0)
-
 #include "UNIX/UTILS/PRIMITIVES.INL"
 #include "UNIX/UTILS/TERMINAL.INL"
 #include "UNIX/UTILS/TEXT.INL"
 #include "UNIX/UTILS/QUERY.INL"
-#include "UNIX/INPUT/EVENT.INL"
+#include "UNIX/UTILS/EVENT.INL"
+#include "UNIX/UTILS/PRINT.INL"
+#include "UNIX/UTILS/MOVE.INL"
+#include "UNIX/UTILS/PAINT.INL"
 
 #include "UNIX/__CONSTRUCTOR__.INL"
 #include "UNIX/__DESTRUCTOR__.INL"

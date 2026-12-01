@@ -5,7 +5,7 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_EXPORT \
 	PTR\
-		CONSOLE_EXPORT(struct s_console *const THIS)
+		CONSOLE_EXPORT(struct S_CONSOLE *const THIS)
 #define FUNCTION_HEADER__console_export \
 	ptr\
 		console_export(struct s_console *const __this__)
@@ -13,7 +13,7 @@
 #define FUNCTION_HEADER__CONSOLE_EXPORT \
 	PTR\
 		CONSOLE_EXPORT(THIS)\
-		struct s_console	*const THIS;
+		struct S_CONSOLE	*const THIS;
 #define FUNCTION_HEADER__console_export \
 	ptr\
 		console_export(__this__)\
@@ -23,7 +23,11 @@
 #define LOCALFUNCTION__CONSOLE_EXPORT \
 	FUNCTION_HEADER__CONSOLE_EXPORT \
 	{\
-		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT\
+		PTR	RESULT;\
+		\
+		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT(RESULT);\
+		\
+		return (RESULT);\
 	}\
 	\
 	FUNCTION_HEADER__console_export \
@@ -32,7 +36,11 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT\
+		PTR	RESULT;\
+		\
+		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT(RESULT);\
+		\
+		return (RESULT);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

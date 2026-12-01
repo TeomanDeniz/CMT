@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_CURSOR_COLOR \
 	void\
 		CONSOLE_CURSOR_COLOR(\
-			struct s_console *const THIS, unsigned int COLOR_VALUE\
+			struct S_CONSOLE *const THIS, unsigned int COLOR_VALUE\
 		)
 #define FUNCTION_HEADER__console_cursor_color \
 	void\
@@ -16,7 +16,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_CURSOR_COLOR \
 	CONSOLE_CURSOR_COLOR(THIS, COLOR_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	unsigned int		COLOR_VALUE;
 #define FUNCTION_HEADER__console_cursor_color \
 	console_cursor_color(__this__, COLOR_VALUE)\
@@ -27,7 +27,7 @@
 #define LOCALFUNCTION__CONSOLE_CURSOR_COLOR \
 	FUNCTION_HEADER__CONSOLE_CURSOR_COLOR \
 	{\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT(COLOR_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_cursor_color \
@@ -36,7 +36,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT(COLOR_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -11,25 +11,29 @@
 |* DESTRUCTOR PUTS THE ORIGINAL SHAPE BACK.                                   *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT \
-	if (THIS->_ACTIVE)\
+#define LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT(___SIZE_VALUE___) \
+	do\
 	{\
-		unsigned long	__CMT_SIZE_TARGET__ = (unsigned long)(SIZE_VALUE);\
-		\
-		LOCALMACRO__CMT_CONSOLE__ENTER\
-		\
-		if (__CMT_SIZE_TARGET__ < (unsigned long)1)\
-			__CMT_SIZE_TARGET__ = (unsigned long)1;\
-		\
-		if (__CMT_SIZE_TARGET__ > (unsigned long)100)\
-			__CMT_SIZE_TARGET__ = (unsigned long)100;\
-		\
-		LOCALMACRO__CMT_CONSOLE__SEND_SIZE(__CMT_SIZE_TARGET__)\
-		THIS->_SHAPED = TRUE;\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.SIZE, unsigned long) = \
-			__CMT_SIZE_TARGET__;\
-		LOCALMACRO__CMT_CONSOLE__SETTLE\
-	}
+		if (THIS->_ACTIVE)\
+		{\
+			unsigned long	__CMT_SIZE_TARGET__ = (unsigned long)(___SIZE_VALUE___);\
+			\
+			LOCALMACRO__CMT_CONSOLE__ENTER();\
+			\
+			if (__CMT_SIZE_TARGET__ < (unsigned long)1)\
+				__CMT_SIZE_TARGET__ = (unsigned long)1;\
+			\
+			if (__CMT_SIZE_TARGET__ > (unsigned long)100)\
+				__CMT_SIZE_TARGET__ = (unsigned long)100;\
+			\
+			LOCALMACRO__CMT_CONSOLE__SEND_SIZE(__CMT_SIZE_TARGET__);\
+			THIS->_SHAPED = TRUE;\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.SIZE, unsigned long) = \
+				__CMT_SIZE_TARGET__;\
+			LOCALMACRO__CMT_CONSOLE__SETTLE();\
+		}\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

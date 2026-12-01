@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_PUT_COLORED_FRAME_RADIUS \
 	void\
 		CONSOLE_PUT_COLORED_FRAME_RADIUS(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			char CHARACTER, \
 			unsigned int COLOR_VALUE, \
 			unsigned int START_X, \
@@ -39,7 +39,7 @@
 		END_Y, \
 		RADIUS\
 	)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				CHARACTER;\
 	unsigned int		COLOR_VALUE;\
 	unsigned int		START_X;\
@@ -71,7 +71,15 @@
 #define LOCALFUNCTION__CONSOLE_PUT_COLORED_FRAME_RADIUS \
 	FUNCTION_HEADER__CONSOLE_PUT_COLORED_FRAME_RADIUS \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_RADIUS_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_RADIUS_CONTENT(\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			RADIUS\
+		);\
 	}\
 	\
 	FUNCTION_HEADER__console_put_colored_frame_radius \
@@ -80,7 +88,15 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_RADIUS_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_RADIUS_CONTENT(\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			RADIUS\
+		);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

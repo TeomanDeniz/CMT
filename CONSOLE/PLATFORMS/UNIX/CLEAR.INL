@@ -9,15 +9,15 @@
 |* "ESC [ 2 J" FILLS WITH THE CURRENT BACKGROUND ON EVERY MODERN TERMINAL.    *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__CLEAR_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__CLEAR_CONTENT() \
 	do\
 	{\
+		unsigned long		__CMT_CLEAR_AT__;\
 		const unsigned long	__CMT_CLEAR_CELLS__ = \
 			(unsigned long)THIS->_CELLS_W * (unsigned long)THIS->_CELLS_H;\
-		unsigned long		__CMT_CLEAR_AT__;\
 		\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		if (THIS->_CELLS)\
 		{\
@@ -36,16 +36,16 @@
 		\
 		if (THIS->_ACTIVE)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__SET_PEN(THIS->GET.COLOR)\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[2J")\
+			LOCALMACRO__CMT_CONSOLE__SET_PEN(THIS->GET.COLOR);\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[2J");\
 		}\
 		\
 		OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = 0;\
 		OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = 0;\
 		THIS->_WRAP = FALSE;\
-		LOCALMACRO__CMT_CONSOLE__BATCH_END\
+		LOCALMACRO__CMT_CONSOLE__BATCH_END();\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

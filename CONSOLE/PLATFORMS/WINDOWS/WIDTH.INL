@@ -1,8 +1,10 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(___WIDTH_VALUE___) \
 	do\
 	{\
 		struct S_CONSOLE_SCREEN_BUFFER_INFO	INFO;\
@@ -19,7 +21,7 @@
 			!KERNEL32.SetConsoleScreenBufferSize\
 		)\
 		{\
-			THIS->WARNING(\
+			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
 				"console.width() - console sizing entry points were "\
 				"never resolved\n"\
 			);\
@@ -28,14 +30,14 @@
 		\
 		if (!KERNEL32.GetConsoleScreenBufferInfo(THIS->_OUT_HANDLE, &INFO))\
 		{\
-			THIS->WARNING(\
+			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
 				"console.width() - GetConsoleScreenBufferInfo failed, "\
 				"output is probably redirected\n"\
 			);\
 			break ;\
 		}\
 		\
-		WANT_COLUMNS = (long)(WIDTH_VALUE);\
+		WANT_COLUMNS = (long)(___WIDTH_VALUE___);\
 		WANT_ROWS = (long)INFO.SIZE.Y;\
 		\
 		if (WANT_COLUMNS < (long)1)\
@@ -55,19 +57,17 @@
 				WANT_ROWS = (long)LARGEST.Y;\
 		}\
 		\
-		LOCALMACRO__CMT_CONSOLE__IS_TERMINAL(__CMT_WT__)\
+		LOCALMACRO__CMT_CONSOLE__IS_TERMINAL(__CMT_WT__);\
 		SIZE.X = (short)WANT_COLUMNS;\
 		SIZE.Y = (short)WANT_ROWS;\
 		\
 		if (__CMT_WT__)\
 		{\
 			KERNEL32.SetConsoleScreenBufferSize(THIS->_OUT_HANDLE, SIZE);\
-			LOCALMACRO__CMT_CONSOLE__NEED_VT(__CMT_VT__)\
+			LOCALMACRO__CMT_CONSOLE__NEED_VT(__CMT_VT__);\
 			\
 			if (__CMT_VT__)\
-			{\
-				LOCALMACRO__CMT_CONSOLE__VT_RESIZE(WANT_COLUMNS, WANT_ROWS)\
-			}\
+				LOCALMACRO__CMT_CONSOLE__VT_RESIZE(WANT_COLUMNS, WANT_ROWS);\
 		}\
 		else\
 		{\
@@ -93,7 +93,7 @@
 				(unsigned int)((INFO.WINDOW.BOTTOM - INFO.WINDOW.TOP) + 1);\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

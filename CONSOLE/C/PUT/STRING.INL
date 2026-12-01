@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_PUT_STRING \
 	void\
 		CONSOLE_PUT_STRING(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			char *STRING, \
 			unsigned int X, \
 			unsigned int Y\
@@ -22,7 +22,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_PUT_STRING \
 	CONSOLE_PUT_STRING(THIS, STRING, X, Y)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				*STRING;\
 	unsigned int		X;\
 	unsigned int		Y;
@@ -37,7 +37,7 @@
 #define LOCALFUNCTION__CONSOLE_PUT_STRING \
 	FUNCTION_HEADER__CONSOLE_PUT_STRING \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT(STRING, X, Y);\
 	}\
 	\
 	FUNCTION_HEADER__console_put_string \
@@ -46,7 +46,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT(STRING, X, Y);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

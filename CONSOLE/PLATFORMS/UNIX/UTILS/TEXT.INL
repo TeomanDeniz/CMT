@@ -46,23 +46,25 @@
 #define LOCALMACRO__CMT_CONSOLE__ESC_STRING_END 4
 
 /* THE CURSOR GOES TO COLUMN 0 OF THE NEXT LINE, SCROLLING AT THE BOTTOM */
-#define LOCALMACRO__CMT_CONSOLE__LINE_FEED \
+#define LOCALMACRO__CMT_CONSOLE__LINE_FEED() \
 	do\
 	{\
 		const int	__CMT_FEED_HEIGHT__ = (int)THIS->GET.HEIGHT;\
 		\
 		if ((THIS->GET.CURSOR.Y + 1) < __CMT_FEED_HEIGHT__)\
+		{\
 			OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = \
 				THIS->GET.CURSOR.Y + 1;\
+		}\
 		else\
 		{\
-			LOCALMACRO__CMT_CONSOLE__SHADOW_SCROLL(THIS->GET.CURSOR.COLOR)\
+			LOCALMACRO__CMT_CONSOLE__SHADOW_SCROLL(THIS->GET.CURSOR.COLOR);\
 			\
 			if (THIS->_ACTIVE)\
 			{\
-				LOCALMACRO__CMT_CONSOLE__MOVE_TO(0, __CMT_FEED_HEIGHT__ - 1)\
-				LOCALMACRO__CMT_CONSOLE__SET_PEN(THIS->GET.CURSOR.COLOR)\
-				LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\r\n")\
+				LOCALMACRO__CMT_CONSOLE__MOVE_TO(0, __CMT_FEED_HEIGHT__ - 1);\
+				LOCALMACRO__CMT_CONSOLE__SET_PEN(THIS->GET.CURSOR.COLOR);\
+				LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\r\n");\
 				THIS->_TX = 0;\
 				THIS->_TY = __CMT_FEED_HEIGHT__ - 1;\
 				THIS->_TVALID = TRUE;\
@@ -76,7 +78,7 @@
 		OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = 0;\
 		THIS->_WRAP = FALSE;\
 	}\
-	while (0);
+	while (0)
 
 /* ONE CHARACTER AT THE CURSOR, THEN ADVANCE (WITH A PENDING WRAP AT THE END) */
 #define LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(GLYPH) \
@@ -104,13 +106,15 @@
 				{\
 					LOCALMACRO__CMT_CONSOLE__SHADOW_SCROLL(\
 						THIS->GET.CURSOR.COLOR\
-					)\
+					);\
 					OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = \
 						__CMT_FEED_HIGH__ - 1;\
 				}\
 				else\
+				{\
 					OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = \
 						__CMT_FEED_ROW__ + 1;\
+				}\
 				\
 				OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = 0;\
 				THIS->_WRAP = FALSE;\
@@ -119,26 +123,28 @@
 				THIS->_TWRAP = FALSE;\
 			}\
 			else\
-			{\
-				LOCALMACRO__CMT_CONSOLE__LINE_FEED\
-			}\
+				LOCALMACRO__CMT_CONSOLE__LINE_FEED();\
 		}\
 		\
 		LOCALMACRO__CMT_CONSOLE__CELL(\
-			THIS->GET.CURSOR.X, THIS->GET.CURSOR.Y, __CMT_FEED_GLYPH__,\
+			THIS->GET.CURSOR.X, \
+			THIS->GET.CURSOR.Y, \
+			__CMT_FEED_GLYPH__, \
 			THIS->GET.CURSOR.COLOR\
-		)\
+		);\
 		\
 		if ((THIS->GET.CURSOR.X + 1) >= __CMT_FEED_WIDE__)\
 			THIS->_WRAP = TRUE;\
 		else\
+		{\
 			OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = \
 				THIS->GET.CURSOR.X + 1;\
+		}\
 	}\
-	while (0);
+	while (0)
 
 /* THE BYTES OF AN UNFINISHED UTF-8 CHARACTER, EACH READ AS CODE PAGE 437 */
-#define LOCALMACRO__CMT_CONSOLE__FEED_BROKEN \
+#define LOCALMACRO__CMT_CONSOLE__FEED_BROKEN() \
 	do\
 	{\
 		unsigned long	__CMT_BROKEN_LEFT__ = THIS->_GLYPH;\
@@ -152,11 +158,11 @@
 			\
 			LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(\
 				LOCALMACRO__CMT_CONSOLE__BYTE_GLYPH(__CMT_BROKEN_BYTE__)\
-			)\
+			);\
 			__CMT_BROKEN_LEFT__ = __CMT_BROKEN_LEFT__ >> 8;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* "\033[...M" FROM THE USER'S TEXT, APPLIED TO THE CURSOR PEN */
 #define LOCALMACRO__CMT_CONSOLE__APPLY_SGR \
@@ -195,8 +201,10 @@
 			if (__CMT_SGR_MODE__)\
 			{\
 				/* 38;5;N AND 38;2;R;G;B HAVE NO 16 COLOUR MEANING */\
-				__CMT_SGR_SKIP__ = (__CMT_SGR_VALUE__ == (unsigned)5) ? 1 : \
-					((__CMT_SGR_VALUE__ == (unsigned)2) ? 3 : 0);\
+				__CMT_SGR_SKIP__ = (\
+					(__CMT_SGR_VALUE__ == (unsigned)5) ? 1 : \
+					((__CMT_SGR_VALUE__ == (unsigned)2) ? 3 : 0)\
+				);\
 				__CMT_SGR_MODE__ = 0;\
 			}\
 			else if (__CMT_SGR_SKIP__)\
@@ -212,44 +220,52 @@
 			else if (__CMT_SGR_VALUE__ == (unsigned)22)\
 			{\
 				__CMT_SGR_BOLD__ = -1;\
-				__CMT_SGR_FORE__ = __CMT_SGR_FORE__ & 7U;\
+				__CMT_SGR_FORE__ = __CMT_SGR_FORE__ & (unsigned)7;\
 			}\
 			else if (\
 				(__CMT_SGR_VALUE__ >= (unsigned)30) && \
 				(__CMT_SGR_VALUE__ <= (unsigned)37)\
 			)\
+			{\
 				__CMT_SGR_FORE__ = (\
 					(__CMT_SGR_FORE__ & (unsigned)8) | \
 					LOCALMACRO__CMT_CONSOLE__ANSI_INDEX(\
 						__CMT_SGR_VALUE__ - (unsigned)30\
 					)\
 				);\
+			}\
 			else if (\
 				(__CMT_SGR_VALUE__ >= (unsigned)90) && \
 				(__CMT_SGR_VALUE__ <= (unsigned)97)\
 			)\
+			{\
 				__CMT_SGR_FORE__ = (\
 					(unsigned)8 | \
 					LOCALMACRO__CMT_CONSOLE__ANSI_INDEX(\
 						__CMT_SGR_VALUE__ - (unsigned)90\
 					)\
 				);\
+			}\
 			else if (\
 				(__CMT_SGR_VALUE__ >= (unsigned)40) && \
 				(__CMT_SGR_VALUE__ <= (unsigned)47)\
 			)\
+			{\
 				__CMT_SGR_BACK__ = LOCALMACRO__CMT_CONSOLE__ANSI_INDEX(\
 					__CMT_SGR_VALUE__ - (unsigned)40\
 				);\
+			}\
 			else if (\
 				(__CMT_SGR_VALUE__ >= (unsigned)100) && \
 				(__CMT_SGR_VALUE__ <= (unsigned)107)\
 			)\
+			{\
 				__CMT_SGR_BACK__ = (\
 					(unsigned)8 | LOCALMACRO__CMT_CONSOLE__ANSI_INDEX(\
 						__CMT_SGR_VALUE__ - (unsigned)100\
 					)\
 				);\
+			}\
 			else if (__CMT_SGR_VALUE__ == (unsigned)39)\
 				__CMT_SGR_FORE__ = __CMT_SGR_DEFAULT__ & (unsigned)0X0F;\
 			else if (__CMT_SGR_VALUE__ == (unsigned)49)\
@@ -269,7 +285,7 @@
 		OBJECT__INITIALIZE (THIS->GET.CURSOR.COLOR, unsigned int) = \
 			(__CMT_SGR_BACK__ << 4) | __CMT_SGR_FORE__;\
 	}\
-	while (0);
+	while (0)
 
 /* AN ESCAPE SEQUENCE WE DO NOT MODEL: SEND IT, THEN TRUST NOTHING WE KNEW */
 #define LOCALMACRO__CMT_CONSOLE__PASS_ESCAPE(FINAL) \
@@ -279,25 +295,27 @@
 		\
 		if (THIS->_ACTIVE)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__OUT_BYTE('\033')\
-			LOCALMACRO__CMT_CONSOLE__OUT_BYTE('[')\
+			LOCALMACRO__CMT_CONSOLE__OUT_BYTE('\033');\
+			LOCALMACRO__CMT_CONSOLE__OUT_BYTE('[');\
 			\
 			for (\
 				__CMT_PASS_AT__ = (unsigned)0;\
 				__CMT_PASS_AT__ < THIS->_ESC_FILL;\
 				++__CMT_PASS_AT__\
 			)\
+			{\
 				LOCALMACRO__CMT_CONSOLE__OUT_BYTE(\
 					THIS->_ESC_DATA[__CMT_PASS_AT__]\
-				)\
+				);\
+			}\
 			\
-			LOCALMACRO__CMT_CONSOLE__OUT_BYTE(FINAL)\
+			LOCALMACRO__CMT_CONSOLE__OUT_BYTE(FINAL);\
 		}\
 		\
 		THIS->_TVALID = FALSE;\
 		THIS->_TPEN = -1;\
 	}\
-	while (0);
+	while (0)
 
 /* ONE BYTE OF LOG() TEXT */
 #define LOCALMACRO__CMT_CONSOLE__FEED(BYTE) \
@@ -322,8 +340,8 @@
 			{\
 				if (THIS->_ACTIVE)\
 				{\
-					LOCALMACRO__CMT_CONSOLE__OUT_BYTE('\033')\
-					LOCALMACRO__CMT_CONSOLE__OUT_BYTE(__CMT_BYTE__)\
+					LOCALMACRO__CMT_CONSOLE__OUT_BYTE('\033');\
+					LOCALMACRO__CMT_CONSOLE__OUT_BYTE(__CMT_BYTE__);\
 				}\
 				\
 				THIS->_ESC_STATE = LOCALMACRO__CMT_CONSOLE__ESC_STRING;\
@@ -338,8 +356,8 @@
 					(__CMT_BYTE__ < (unsigned)0X7F)\
 				)\
 				{\
-					LOCALMACRO__CMT_CONSOLE__OUT_BYTE('\033')\
-					LOCALMACRO__CMT_CONSOLE__OUT_BYTE(__CMT_BYTE__)\
+					LOCALMACRO__CMT_CONSOLE__OUT_BYTE('\033');\
+					LOCALMACRO__CMT_CONSOLE__OUT_BYTE(__CMT_BYTE__);\
 				}\
 				\
 				THIS->_TVALID = FALSE;\
@@ -371,13 +389,13 @@
 					(THIS->_ESC_FILL < (unsigned int)sizeof(THIS->_ESC_DATA))\
 				)\
 				{\
-					LOCALMACRO__CMT_CONSOLE__APPLY_SGR\
+					LOCALMACRO__CMT_CONSOLE__APPLY_SGR;\
 				}\
 				else if (\
 					THIS->_ESC_FILL < (unsigned int)sizeof(THIS->_ESC_DATA)\
 				)\
 				{\
-					LOCALMACRO__CMT_CONSOLE__PASS_ESCAPE(__CMT_BYTE__)\
+					LOCALMACRO__CMT_CONSOLE__PASS_ESCAPE(__CMT_BYTE__);\
 				}\
 				else\
 				{\
@@ -409,7 +427,7 @@
 		)\
 		{\
 			if (THIS->_ACTIVE)\
-				LOCALMACRO__CMT_CONSOLE__OUT_BYTE(__CMT_BYTE__)\
+				LOCALMACRO__CMT_CONSOLE__OUT_BYTE(__CMT_BYTE__);\
 			\
 			if (__CMT_BYTE__ == (unsigned)0X07)\
 				THIS->_ESC_STATE = LOCALMACRO__CMT_CONSOLE__ESC_TEXT;\
@@ -440,13 +458,13 @@
 				if (THIS->_GLYPH_HAVE >= THIS->_GLYPH_NEED)\
 				{\
 					THIS->_GLYPH_NEED = 0;\
-					LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(THIS->_GLYPH)\
+					LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(THIS->_GLYPH);\
 				}\
 				\
 				break ;\
 			}\
 			\
-			LOCALMACRO__CMT_CONSOLE__FEED_BROKEN\
+			LOCALMACRO__CMT_CONSOLE__FEED_BROKEN();\
 		}\
 		\
 		if (LOCALMACRO__CMT_CONSOLE__UTF8_LEAD(__CMT_BYTE__))\
@@ -462,18 +480,18 @@
 		{\
 			LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(\
 				LOCALMACRO__CMT_CONSOLE__BYTE_GLYPH(__CMT_BYTE__)\
-			)\
+			);\
 		}\
 		else if (\
 			(__CMT_BYTE__ >= (unsigned)0X20) && \
 			(__CMT_BYTE__ != (unsigned)0X7F)\
 		)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(__CMT_BYTE__)\
+			LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(__CMT_BYTE__);\
 		}\
 		else if (__CMT_BYTE__ == (unsigned int)'\n')\
 		{\
-			LOCALMACRO__CMT_CONSOLE__LINE_FEED\
+			LOCALMACRO__CMT_CONSOLE__LINE_FEED();\
 		}\
 		else if (__CMT_BYTE__ == (unsigned int)'\r')\
 		{\
@@ -495,17 +513,17 @@
 			);\
 			\
 			while (__CMT_TAB__-- > 0)\
-				LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(' ')\
+				LOCALMACRO__CMT_CONSOLE__FEED_GLYPH(' ');\
 		}\
 		else if (__CMT_BYTE__ == (unsigned)0X07)\
 		{\
 			if (THIS->_ACTIVE)\
-				LOCALMACRO__CMT_CONSOLE__OUT_BYTE(0X07)\
+				LOCALMACRO__CMT_CONSOLE__OUT_BYTE(0X07);\
 		}\
 		else if (__CMT_BYTE__ == (unsigned)0X1B)\
 			THIS->_ESC_STATE = LOCALMACRO__CMT_CONSOLE__ESC_START;\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* READ ONE CHARACTER OUT OF A STRING THAT IS NOT GOING THROUGH LOG(), FOR    *|
@@ -519,11 +537,11 @@
 		const unsigned int	__CMT_NEXT_LEAD__ = (unsigned int)__CMT_NEXT__[0];\
 		int					__CMT_NEXT_AT__ = 1;\
 		const int			__CMT_NEXT_NEED__ = (\
-			LOCALMACRO__CMT_CONSOLE__UTF8_LEAD(__CMT_NEXT_LEAD__)\
-				? (\
-					(__CMT_NEXT_LEAD__ >= (unsigned)0XF0) ? 3 : \
-					((__CMT_NEXT_LEAD__ >= (unsigned)0XE0) ? 2 : 1)\
-				) : 0\
+			(LOCALMACRO__CMT_CONSOLE__UTF8_LEAD(__CMT_NEXT_LEAD__))\
+			? (\
+				(__CMT_NEXT_LEAD__ >= (unsigned)0XF0) ? 3 : \
+				((__CMT_NEXT_LEAD__ >= (unsigned)0XE0) ? 2 : 1)\
+			) : 0\
 		);\
 		\
 		while (\
@@ -540,8 +558,10 @@
 			(GLYPH) = (unsigned long)0;\
 			\
 			while (__CMT_NEXT_AT__-- > 0)\
+			{\
 				(GLYPH) = ((GLYPH) << 8) | \
 					(unsigned long)__CMT_NEXT__[__CMT_NEXT_AT__];\
+			}\
 			\
 			(CURSOR) += __CMT_NEXT_NEED__ + 1;\
 		}\
@@ -551,7 +571,7 @@
 			(CURSOR) += 1;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

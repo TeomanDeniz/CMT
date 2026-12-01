@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_WARNING_AT \
 	void\
 		CONSOLE_WARNING_AT(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			char *STRING, \
 			char *THE_FILE, \
 			unsigned int THE_LINE\
@@ -22,7 +22,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_WARNING_AT \
 	CONSOLE_WARNING_AT(THIS, STRING, THE_FILE, THE_LINE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				*STRING;\
 	char				*THE_FILE;\
 	unsigned int		THE_LINE;
@@ -37,7 +37,7 @@
 #define LOCALFUNCTION__CONSOLE_WARNING_AT \
 	FUNCTION_HEADER__CONSOLE_WARNING_AT \
 	{\
-		LOCALMACRO__CMT_CONSOLE__WARNING_AT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__WARNING_AT_CONTENT(STRING, THE_FILE, THE_LINE);\
 	}\
 	\
 	FUNCTION_HEADER__console_warning_at \
@@ -46,7 +46,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__WARNING_AT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__WARNING_AT_CONTENT(STRING, THE_FILE, THE_LINE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

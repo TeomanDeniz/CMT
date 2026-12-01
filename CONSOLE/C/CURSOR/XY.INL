@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_CURSOR_XY \
 	void\
 		CONSOLE_CURSOR_XY(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			unsigned int X_VALUE, \
 			unsigned int Y_VALUE\
 		)
@@ -20,7 +20,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_CURSOR_XY \
 	CONSOLE_CURSOR_XY(THIS, X_VALUE, Y_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	unsigned int		X_VALUE;\
 	unsigned int		Y_VALUE;
 #define FUNCTION_HEADER__console_cursor_xy \
@@ -33,7 +33,7 @@
 #define LOCALFUNCTION__CONSOLE_CURSOR_XY \
 	FUNCTION_HEADER__CONSOLE_CURSOR_XY \
 	{\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_XY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_XY_CONTENT(X_VALUE, Y_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_cursor_xy \
@@ -42,7 +42,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_XY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_XY_CONTENT(X_VALUE, Y_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

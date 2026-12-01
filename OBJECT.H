@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/05/25 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/20 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -998,6 +998,11 @@
  * #define SETJMP(ENV)
  * #define LONGJMP(ENV, VAL)
  */
+#include "LINKER.H"
+/******* """"""""""
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 /* ***************************** [v] STDLIB [v] ***************************** */
@@ -1334,19 +1339,6 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
 /*   \/   #==========================================================#   \/   */
@@ -1364,27 +1356,21 @@ EXTERN_C_END
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
-
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__OBJECT
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
 
-#include "CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__OBJECT
-#define GLOBALLINKER__OBJECT LOCALLINKER__OBJECT
+#define GLOBALLINKER__OBJECT \
+	LOCALLINKER__OBJECT
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-#include "CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

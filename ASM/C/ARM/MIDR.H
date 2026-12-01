@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/03/10 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -68,6 +68,13 @@
 #include "../../../ENVIRONMENTS/CPU.H"
 /******* """""""""""""""""""""""""""""
  * #define __CPU_ARM__
+ */
+#include "../../../LINKER.H"
+/******* """""""""""""""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -198,31 +205,17 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
 #ifdef CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
-#undef GLOBALCONSTRUCTOR__MIDR
-#define GLOBALCONSTRUCTOR__MIDR ((int (*)())LOCALMACRO__MIDR_GET)();
+#define LOCALSETUP__MIDR ((int (*)())LOCALMACRO__MIDR_GET)();
 #endif /* CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS */
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -276,31 +269,40 @@ EXTERN_C_END
 
 #define LOCALLINKER__MIDR LOCALLINKER__MIDR_HIGHC LOCALLINKER__MIDR_GET
 
-#ifdef CMT_SETUP
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-EXTERN_C_START
-LOCALLINKER__MIDR
-EXTERN_C_END
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-#include "../../../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#undef GLOBALLINKER__MIDR
-#define GLOBALLINKER__MIDR LOCALLINKER__MIDR
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#include "../../../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../../../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#ifdef LOCALSETUP__MIDR
+#define LOCALLINKER__MIDR_SETUP LINK_SETUP(MIDR, LOCALSETUP__MIDR)
+#else /* !LOCALSETUP__MIDR */
+#define LOCALLINKER__MIDR_SETUP
+#endif /* LOCALSETUP__MIDR */
+
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+EXTERN_C_START
+LOCALLINKER__MIDR
+LOCALLINKER__MIDR_SETUP
+EXTERN_C_END
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
+
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALLINKER__MIDR
+#define GLOBALLINKER__MIDR \
+	LOCALLINKER__MIDR \
+	LOCALLINKER__MIDR_SETUP
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+#ifdef LOCALSETUP__MIDR /* main CALLS IT */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__MIDR
+#define GLOBALSETUP__MIDR CMT_CALL_SETUP(MIDR)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* LOCALSETUP__MIDR */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

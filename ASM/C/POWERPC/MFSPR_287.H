@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/03/23 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -122,6 +122,13 @@
 #include "../../../ENVIRONMENTS/CPU.H"
 /******* """""""""""""""""""""""""""""
  * #define __CPU_POWERPC__
+ */
+#include "../../../LINKER.H"
+/******* """""""""""""""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -263,31 +270,17 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
 #ifdef CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
-#undef GLOBALCONSTRUCTOR__MFSPR_287
-#define GLOBALCONSTRUCTOR__MFSPR_287 ((int (*)())LOCALMACRO__GET_MFSPR_287)();
+#define LOCALSETUP__MFSPR_287 ((int (*)())LOCALMACRO__GET_MFSPR_287)();
 #endif /* CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS */
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -350,31 +343,41 @@ EXTERN_C_END
 #endif /* INLINE_ASM_TYPE__VBCC */
 #endif /* INLINE_ASM_TYPE__CODEWARRIOR */
 
-#ifdef CMT_SETUP
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-EXTERN_C_START
-LOCALLINKER__MFSPR_287
-EXTERN_C_END
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-#include "../../../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#undef GLOBALLINKER__MFSPR_287
-#define GLOBALLINKER__MFSPR_287 LOCALLINKER__MFSPR_287
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#include "../../../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../../../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#ifdef LOCALSETUP__MFSPR_287
+#define LOCALLINKER__MFSPR_287_SETUP \
+	LINK_SETUP(MFSPR_287, LOCALSETUP__MFSPR_287)
+#else /* !LOCALSETUP__MFSPR_287 */
+#define LOCALLINKER__MFSPR_287_SETUP
+#endif /* LOCALSETUP__MFSPR_287 */
+
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+EXTERN_C_START
+LOCALLINKER__MFSPR_287
+LOCALLINKER__MFSPR_287_SETUP
+EXTERN_C_END
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
+
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALLINKER__MFSPR_287
+#define GLOBALLINKER__MFSPR_287 \
+	LOCALLINKER__MFSPR_287 \
+	LOCALLINKER__MFSPR_287_SETUP
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+#ifdef LOCALSETUP__MFSPR_287 /* main CALLS IT */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__MFSPR_287
+#define GLOBALSETUP__MFSPR_287 CMT_CALL_SETUP(MFSPR_287)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* LOCALSETUP__MFSPR_287 */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

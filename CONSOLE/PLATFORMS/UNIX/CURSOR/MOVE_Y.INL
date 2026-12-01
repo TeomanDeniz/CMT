@@ -4,10 +4,15 @@
 #endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_Y_CONTENT \
-	LOCALMACRO__CMT_CONSOLE__PLACE_CURSOR(\
-		THIS->GET.CURSOR.X, (long)THIS->GET.CURSOR.Y + (long)(Y_VALUE)\
-	)
+#define LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_Y_CONTENT(___Y_VALUE___) \
+	do\
+	{\
+		LOCALMACRO__CMT_CONSOLE__PLACE_CURSOR(\
+			THIS->GET.CURSOR.X, \
+			(long)THIS->GET.CURSOR.Y + (long)(___Y_VALUE___)\
+		);\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

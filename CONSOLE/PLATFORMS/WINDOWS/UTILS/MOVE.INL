@@ -1,5 +1,7 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
 /******************************************************************************\
@@ -29,7 +31,7 @@
 	{\
 		(RESULT) = (BOOLEAN)(USER32.SetWindowPos != 0);\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__WINDOW_ORIGIN(WINDOW, AT_X, AT_Y) \
 	do\
@@ -54,7 +56,7 @@
 		(AT_X) = (int)__CMT_BOX__.LEFT;\
 		(AT_Y) = (int)__CMT_BOX__.TOP;\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__PLACE(NAME, TO_X, TO_Y) \
 	do\
@@ -66,7 +68,7 @@
 		\
 		if (!KERNEL32.GetConsoleWindow)\
 		{\
-			THIS->WARNING(\
+			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
 				"console." NAME "() - KERNEL32.GetConsoleWindow was never "\
 				"resolved\n"\
 			);\
@@ -77,15 +79,17 @@
 		\
 		if (!__CMT_WIN__)\
 		{\
-			THIS->WARNING("console." NAME "() - no console window\n");\
+			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
+				"console." NAME "() - no console window\n"\
+			);\
 			break ;\
 		}\
 		\
-		LOCALMACRO__CMT_CONSOLE__NEED_USER32(__CMT_U32__)\
+		LOCALMACRO__CMT_CONSOLE__NEED_USER32(__CMT_U32__);\
 		\
 		if (!__CMT_U32__)\
 		{\
-			THIS->WARNING(\
+			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
 				"console." NAME "() - USER32 could not be connected\n"\
 			);\
 			break ;\
@@ -93,7 +97,7 @@
 		\
 		LOCALMACRO__CMT_CONSOLE__WINDOW_ORIGIN(\
 			__CMT_WIN__, __CMT_X__, __CMT_Y__\
-		)\
+		);\
 		\
 		if (\
 			!USER32.SetWindowPos(\
@@ -104,7 +108,9 @@
 			)\
 		)\
 		{\
-			THIS->WARNING("console." NAME "() - SetWindowPos failed\n");\
+			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
+				"console." NAME "() - SetWindowPos failed\n"\
+			);\
 			break ;\
 		}\
 		\
@@ -112,11 +118,11 @@
 		OBJECT__INITIALIZE (THIS->GET.Y, int) = (TO_Y);\
 		LOCALMACRO__CMT_CONSOLE__WINDOW_ORIGIN(\
 			__CMT_WIN__, __CMT_X__, __CMT_Y__\
-		)\
+		);\
 		OBJECT__INITIALIZE (THIS->GET.X, int) = __CMT_X__;\
 		OBJECT__INITIALIZE (THIS->GET.Y, int) = __CMT_Y__;\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

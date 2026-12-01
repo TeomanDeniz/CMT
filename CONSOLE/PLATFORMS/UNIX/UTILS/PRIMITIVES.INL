@@ -30,7 +30,7 @@
 			(SECOND) = __CMT_SWAP__;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__SQRT(RESULT, VALUE) \
 	do\
@@ -61,7 +61,7 @@
 		\
 		(RESULT) = __CMT_SQRT_ROOT__;\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__PLOT(CHARACTER, COLOR_VALUE, AT_X, AT_Y) \
 	do\
@@ -79,22 +79,22 @@
 				(unsigned char)(CHARACTER);\
 			\
 			LOCALMACRO__CMT_CONSOLE__CELL(\
-				__CMT_PLOT_X__, __CMT_PLOT_Y__,\
-				LOCALMACRO__CMT_CONSOLE__BYTE_GLYPH(__CMT_PLOT_BYTE__),\
+				__CMT_PLOT_X__, __CMT_PLOT_Y__, \
+				LOCALMACRO__CMT_CONSOLE__BYTE_GLYPH(__CMT_PLOT_BYTE__), \
 				(COLOR_VALUE)\
-			)\
+			);\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__RUN(\
 	CHARACTER, COLOR_VALUE, AT_X, AT_Y, LENGTH\
 ) \
 	do\
 	{\
-		long			__CMT_RUN_X__ = (long)(AT_X);\
-		long			__CMT_RUN_LENGTH__ = (long)(LENGTH);\
-		const long		__CMT_RUN_Y__ = (long)(AT_Y);\
+		long		__CMT_RUN_X__ = (long)(AT_X);\
+		long		__CMT_RUN_LENGTH__ = (long)(LENGTH);\
+		const long	__CMT_RUN_Y__ = (long)(AT_Y);\
 		\
 		if (__CMT_RUN_X__ < (long)0)\
 		{\
@@ -106,7 +106,8 @@
 			__CMT_RUN_LENGTH__ = (long)THIS->GET.WIDTH - __CMT_RUN_X__;\
 		\
 		if (\
-			(__CMT_RUN_LENGTH__ > (long)0) && (__CMT_RUN_Y__ >= (long)0) && \
+			(__CMT_RUN_LENGTH__ > (long)0) && \
+			(__CMT_RUN_Y__ >= (long)0) && \
 			(__CMT_RUN_Y__ < (long)THIS->GET.HEIGHT)\
 		)\
 		{\
@@ -117,14 +118,16 @@
 			while (__CMT_RUN_LENGTH__-- > (long)0)\
 			{\
 				LOCALMACRO__CMT_CONSOLE__CELL(\
-					__CMT_RUN_X__, __CMT_RUN_Y__, __CMT_RUN_GLYPH__,\
+					__CMT_RUN_X__, \
+					__CMT_RUN_Y__, \
+					__CMT_RUN_GLYPH__, \
 					(COLOR_VALUE)\
-				)\
+				);\
 				++__CMT_RUN_X__;\
 			}\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__ARC_INSET(RESULT, RADIUS, DISTANCE) \
 	do\
@@ -139,7 +142,7 @@
 		);\
 		(RESULT) = (long)(__CMT_ARC_R__ - __CMT_ARC_ROOT__ + 0.5);\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__ELLIPSE_SPAN(\
 	LEFT, RIGHT, VALID, ROW, X0, Y0, X1, Y1\
@@ -191,7 +194,7 @@
 			(VALID) = 1;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__SCRATCH(RESULT, BYTES) \
 	do\
@@ -221,7 +224,7 @@
 		else\
 			(RESULT) = (PTR)0;\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* A GLYPH IS ONE CHARACTER CELL: THE UTF-8 BYTES OF ONE CHARACTER PACKED     *|
@@ -273,8 +276,8 @@
 
 #define LOCALMACRO__CMT_CONSOLE__CP437_GLYPH(INDEX) \
 	(\
-		LOCALMACRO__CMT_CONSOLE__CP437_BYTE((INDEX), 0) |\
-		(LOCALMACRO__CMT_CONSOLE__CP437_BYTE((INDEX), 1) << 8) |\
+		LOCALMACRO__CMT_CONSOLE__CP437_BYTE((INDEX), 0) | \
+		(LOCALMACRO__CMT_CONSOLE__CP437_BYTE((INDEX), 1) << 8) | \
 		(LOCALMACRO__CMT_CONSOLE__CP437_BYTE((INDEX), 2) << 16)\
 	)
 

@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_PUT_CURVE \
 	void\
 		CONSOLE_PUT_CURVE(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			char CHARACTER, \
 			unsigned int START_X, \
 			unsigned int START_Y, \
@@ -39,7 +39,7 @@
 		CURVE_START, \
 		CURVE_END\
 	)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				CHARACTER;\
 	unsigned int		START_X;\
 	unsigned int		START_Y;\
@@ -71,7 +71,15 @@
 #define LOCALFUNCTION__CONSOLE_PUT_CURVE \
 	FUNCTION_HEADER__CONSOLE_PUT_CURVE \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT(\
+			CHARACTER, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			CURVE_START, \
+			CURVE_END\
+		);\
 	}\
 	\
 	FUNCTION_HEADER__console_put_curve \
@@ -80,7 +88,15 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT(\
+			CHARACTER, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			CURVE_START, \
+			CURVE_END\
+		);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

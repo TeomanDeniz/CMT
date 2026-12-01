@@ -36,7 +36,7 @@ typedef sem_id	T_MUTEX;
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__MUTEX_CREATE \
-	FUNCTION_HEADER__MUTEX_CREATE \
+	FUNCTION_HEADER__MUTEX_CREATE\
 	{\
 		if (!MUTEX)\
 			return ((T_MUTEX)1);\
@@ -50,7 +50,7 @@ typedef sem_id	T_MUTEX;
 	}
 
 #define LOCALFUNCTION__MUTEX_DESTROY \
-	FUNCTION_HEADER__MUTEX_DESTROY \
+	FUNCTION_HEADER__MUTEX_DESTROY\
 	{\
 		if (!MUTEX)\
 			return (1);\

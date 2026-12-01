@@ -1,10 +1,16 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT \
-	if (THIS->_PUSH_DEPTH < (unsigned)0XFFFFFFFF)\
-		++THIS->_PUSH_DEPTH;
+#define LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT() \
+	do\
+	{\
+		if (THIS->_PUSH_DEPTH < (unsigned)0XFFFFFFFF)\
+			++THIS->_PUSH_DEPTH;\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

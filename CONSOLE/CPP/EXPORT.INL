@@ -8,7 +8,11 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT\
+		PTR	RESULT;\
+		\
+		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT(RESULT);\
+		\
+		return (RESULT);\
 	}\
 	\
 	ptr\

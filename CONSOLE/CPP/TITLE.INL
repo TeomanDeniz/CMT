@@ -8,7 +8,7 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__TITLE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__TITLE_CONTENT(STRING);\
 		\
 		return (THIS);\
 	}\

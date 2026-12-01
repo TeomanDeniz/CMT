@@ -4,8 +4,10 @@
 #endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__XY_CONTENT \
-	LOCALMACRO__CMT_CONSOLE__PLACE("xy", (int)(X_VALUE), (int)(Y_VALUE))
+#define LOCALMACRO__CMT_CONSOLE__XY_CONTENT(___X_VALUE___, ___Y_VALUE___) \
+	LOCALMACRO__CMT_CONSOLE__PLACE(\
+		"xy", (int)(___X_VALUE___), (int)(___Y_VALUE___)\
+	)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

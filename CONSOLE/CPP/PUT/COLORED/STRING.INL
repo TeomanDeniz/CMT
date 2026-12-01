@@ -14,7 +14,12 @@
 		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
 		char			*STRING = const_cast<char *>(STRING_VALUE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT(\
+			STRING, \
+			COLOR_VALUE, \
+			X, \
+			Y\
+		);\
 		\
 		return (THIS);\
 	}\

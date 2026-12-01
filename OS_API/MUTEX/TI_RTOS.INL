@@ -47,7 +47,7 @@ typedef Semaphore_Handle	T_MUTEX;
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__MUTEX_CREATE \
-	FUNCTION_HEADER__MUTEX_CREATE \
+	FUNCTION_HEADER__MUTEX_CREATE\
 	{\
 		Semaphore_Params	SEMAPHORE_PARAMS;\
 		\
@@ -63,7 +63,7 @@ typedef Semaphore_Handle	T_MUTEX;
 	}
 
 #define LOCALFUNCTION__MUTEX_DESTROY \
-	FUNCTION_HEADER__MUTEX_DESTROY \
+	FUNCTION_HEADER__MUTEX_DESTROY\
 	{\
 		if (!MUTEX)\
 			return (1);\

@@ -48,12 +48,12 @@
 			{\
 				LOCALMACRO__CMT_CONSOLE__OUT_TEXT(\
 					LOCALMACRO__CMT_CONSOLE__MOUSE_ON\
-				)\
-				LOCALMACRO__CMT_CONSOLE__OUT_FLUSH\
+				);\
+				LOCALMACRO__CMT_CONSOLE__OUT_FLUSH();\
 			}\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(WITH_MOUSE) \
 	do\
@@ -64,15 +64,15 @@
 			{\
 				LOCALMACRO__CMT_CONSOLE__OUT_TEXT(\
 					LOCALMACRO__CMT_CONSOLE__MOUSE_OFF\
-				)\
-				LOCALMACRO__CMT_CONSOLE__OUT_FLUSH\
+				);\
+				LOCALMACRO__CMT_CONSOLE__OUT_FLUSH();\
 			}\
 			\
 			tcsetattr(THIS->_IN_FD, TCSANOW, &THIS->_TERMIOS);\
 			THIS->_RAW = FALSE;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* WAIT UP TO MILLISECONDS FOR INPUT. RESULT: 1 READY, 0 TIMEOUT, -1 ERROR. */
 /* SELECT() RATHER THAN POLL(): MACOS POLL() DOES NOT WORK ON TERMINALS. */
@@ -88,7 +88,10 @@
 		__CMT_READY_TIME__.tv_usec = \
 			((long)(MILLISECONDS) % (long)1000) * (long)1000;\
 		(RESULT) = select(\
-			THIS->_IN_FD + 1, &__CMT_READY_SET__, (fd_set *)0, (fd_set *)0,\
+			THIS->_IN_FD + 1, \
+			&__CMT_READY_SET__, \
+			(fd_set *)0, \
+			(fd_set *)0,\
 			&__CMT_READY_TIME__\
 		);\
 		\
@@ -97,7 +100,7 @@
 		else if ((RESULT) > 0)\
 			(RESULT) = 1;\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__PAUSE(MILLISECONDS) \
 	do\
@@ -109,7 +112,7 @@
 			((long)(MILLISECONDS) % (long)1000) * (long)1000;\
 		select(0, (fd_set *)0, (fd_set *)0, (fd_set *)0, &__CMT_PAUSE__);\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* ASK THE TERMINAL SOMETHING. REQUEST IS SENT, FOLLOWED BY THE CURSOR REPORT *|
@@ -130,21 +133,21 @@
 		if (!THIS->_ACTIVE || !THIS->_INPUT)\
 			break ;\
 		\
-		LOCALMACRO__CMT_CONSOLE__RAW_ENTER(0)\
+		LOCALMACRO__CMT_CONSOLE__RAW_ENTER(0);\
 		\
 		if (!THIS->_RAW)\
 			break ;\
 		\
-		LOCALMACRO__CMT_CONSOLE__OUT_TEXT(REQUEST)\
-		LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[6n")\
-		LOCALMACRO__CMT_CONSOLE__OUT_FLUSH\
+		LOCALMACRO__CMT_CONSOLE__OUT_TEXT(REQUEST);\
+		LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[6n");\
+		LOCALMACRO__CMT_CONSOLE__OUT_FLUSH();\
 		\
 		while (!__CMT_QUERY_DONE__ && (__CMT_QUERY_IDLE__ < 10))\
 		{\
 			int		__CMT_QUERY_READY__;\
 			long	__CMT_QUERY_GOT__;\
 			\
-			LOCALMACRO__CMT_CONSOLE__INPUT_READY(50, __CMT_QUERY_READY__)\
+			LOCALMACRO__CMT_CONSOLE__INPUT_READY(50, __CMT_QUERY_READY__);\
 			\
 			if (__CMT_QUERY_READY__ < 0)\
 				break ;\
@@ -214,9 +217,9 @@
 		}\
 		\
 		if (!__CMT_QUERY_WAS_RAW__)\
-			LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(0)\
+			LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(0);\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* WALK EVERY "ESC [ ... FINAL" IN A REPLY BUFFER. FOR EACH ONE, BODY RUNS    *|
@@ -273,10 +276,13 @@
 						__CMT_CSI_N__ = 1;\
 					\
 					if (__CMT_CSI_N__ <= 4)\
-						__CMT_CSI_P__[__CMT_CSI_N__ - 1] = \
+					{\
+						__CMT_CSI_P__[__CMT_CSI_N__ - 1] = (\
 							(__CMT_CSI_P__[__CMT_CSI_N__ - 1] * \
-								(unsigned long)10) + \
-							(unsigned long)(__CMT_CSI_BYTE__ - '0');\
+							(unsigned long)10) + \
+							(unsigned long)(__CMT_CSI_BYTE__ - '0')\
+						);\
+					}\
 				}\
 				else if (\
 					(__CMT_CSI_BYTE__ == ';') || (__CMT_CSI_BYTE__ == ':')\
@@ -305,14 +311,13 @@
 				BODY\
 			}\
 			\
-			__CMT_CSI_AT__ = (\
-				__CMT_CSI_FINAL__\
-				? (__CMT_CSI_SCAN__ + (unsigned)1)\
-				: __CMT_CSI_SCAN__\
-			);\
+			if (__CMT_CSI_FINAL__)\
+				__CMT_CSI_AT__ = (__CMT_CSI_SCAN__ + (unsigned)1);\
+			else\
+				__CMT_CSI_AT__ = __CMT_CSI_SCAN__;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* TERMINAL FLAVOURS, FROM $TERM.                                             *|
@@ -357,9 +362,9 @@
 			++__CMT_HAY__;\
 		}\
 	}\
-	while (0);
+	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__DETECT_FLAVOR \
+#define LOCALMACRO__CMT_CONSOLE__DETECT_FLAVOR() \
 	do\
 	{\
 		const char	*__CMT_TERM__ = getenv("TERM");\
@@ -381,7 +386,7 @@
 		\
 		LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 			__CMT_TERM__, "linux", __CMT_TERM_HIT__\
-		)\
+		);\
 		\
 		if (__CMT_TERM_HIT__)\
 		{\
@@ -391,57 +396,75 @@
 		\
 		LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 			__CMT_TERM__, "xterm", __CMT_TERM_HIT__\
-		)\
+		);\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "kitty", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "alacritty", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "foot", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "wezterm", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "tmux", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "screen", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "rxvt", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "konsole", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (!__CMT_TERM_HIT__)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__CONTAINS(\
 				__CMT_TERM__, "ghostty", __CMT_TERM_HIT__\
-			)\
+			);\
+		}\
 		\
 		if (__CMT_TERM_HIT__)\
 			THIS->_FLAVOR = LOCALMACRO__CMT_CONSOLE__FLAVOR_XTERM;\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* CURSOR SIZE. WINDOWS DESCRIBES THE CARET AS A PERCENTAGE OF THE CELL.      *|
@@ -473,39 +496,39 @@
 	{\
 		if (THIS->_FLAVOR == LOCALMACRO__CMT_CONSOLE__FLAVOR_LINUX)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?")\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?");\
 			LOCALMACRO__CMT_CONSOLE__OUT_NUMBER(\
 				LOCALMACRO__CMT_CONSOLE__LINUX_SHAPE_OF(SIZE_VALUE)\
-			)\
-			LOCALMACRO__CMT_CONSOLE__OUT_BYTE('c')\
+			);\
+			LOCALMACRO__CMT_CONSOLE__OUT_BYTE('c');\
 		}\
 		else\
 		{\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[")\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[");\
 			LOCALMACRO__CMT_CONSOLE__OUT_NUMBER(\
 				LOCALMACRO__CMT_CONSOLE__SHAPE_OF(SIZE_VALUE)\
-			)\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT(" q")\
+			);\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT(" q");\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* THE SHAPE THE TERMINAL HAD BEFORE US (OR ITS DEFAULT, IF IT DID NOT SAY) */
 #define LOCALMACRO__CMT_CONSOLE__SEND_START_SHAPE \
 	do\
 	{\
 		if (THIS->_FLAVOR == LOCALMACRO__CMT_CONSOLE__FLAVOR_LINUX)\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?0c")\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?0c");\
 		else\
 		{\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[")\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[");\
 			LOCALMACRO__CMT_CONSOLE__OUT_NUMBER(\
 				(THIS->_START_SHAPE >= 0) ? THIS->_START_SHAPE : 0\
-			)\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT(" q")\
+			);\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT(" q");\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

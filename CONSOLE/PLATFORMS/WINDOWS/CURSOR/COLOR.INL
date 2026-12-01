@@ -1,19 +1,24 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT \
-	unsigned short	FOREGROUND;\
-	unsigned short	BACKGROUND;\
-	\
-	FOREGROUND = (unsigned short)(COLOR_VALUE & 0X0F);\
-	BACKGROUND = (unsigned short)((COLOR_VALUE >> 4) & 0X0F);\
-	OBJECT__INITIALIZE (THIS->GET.CURSOR.COLOR, unsigned int) = COLOR_VALUE;\
-	\
-	KERNEL32.SetConsoleTextAttribute(\
-		THIS->_OUT_HANDLE,\
-		(unsigned short)((BACKGROUND << 4) | FOREGROUND)\
-	);
+#define LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT(___COLOR_VALUE___) \
+	do\
+	{\
+		OBJECT__INITIALIZE (THIS->GET.CURSOR.COLOR, unsigned int) = \
+			(___COLOR_VALUE___);\
+		\
+		KERNEL32.SetConsoleTextAttribute(\
+			THIS->_OUT_HANDLE, \
+			(unsigned short)(\
+				((unsigned short)(((___COLOR_VALUE___) >> 4) & 0X0F) << 4) | \
+				(unsigned short)((___COLOR_VALUE___) & 0X0F)\
+			)\
+		);\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

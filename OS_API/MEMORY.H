@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/06/12 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -1167,6 +1167,15 @@
  * int		MUTEX_DESTROY(T_MUTEX *);
  * typedef	T_MUTEX;
  */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define LINK_SETDOWN(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
+ * #define CMT_CALL_SETDOWN(NAME)
+ */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 /* ****************************** [v] UNIX [v] ****************************** */
@@ -1523,15 +1532,18 @@ EXTERN_C_END
 	CMT_MEMORY__QUICKLIST_LIMIT[5] = (LET)512;\
 	CMT_MEMORY__QUICKLIST_LIMIT[6] = (LET)1024;\
 	\
-	const PTR	__DUMMY_PRELOADER_PTR__ = ALLOC(16);\
-	const PTR	__DUMMY_PRELOADER_PTR_EXE__ = \
-		ALLOC_EXE(__DUMMY_PRELOADER_PTR__, 16);
+	__DUMMY_PRELOADER_PTR__ = ALLOC(16);\
+	__DUMMY_PRELOADER_PTR_EXE__ = ALLOC_EXE(__DUMMY_PRELOADER_PTR__, 16);
 #define LOCALDESTRUCTOR__PRE_ALLOCATE \
 	FREE(__DUMMY_PRELOADER_PTR__);\
 	FREE_EXE(__DUMMY_PRELOADER_PTR_EXE__);
+#define LOCALMACRO__MEMORY_PRE_ALLOCATE /* SET BY SETUP, FREED BY SETDOWN */ \
+	static PTR	__DUMMY_PRELOADER_PTR__ = (PTR)0;\
+	static PTR	__DUMMY_PRELOADER_PTR_EXE__ = (PTR)0;
 #else /* CMT_DISABLE_PRE_ALLOCATE */
 #define LOCALCONSTRUCTOR__PRE_ALLOCATE
 #define LOCALDESTRUCTOR__PRE_ALLOCATE
+#define LOCALMACRO__MEMORY_PRE_ALLOCATE
 #endif /* !CMT_DISABLE_PRE_ALLOCATE */
 
 #define LOCALMACRO__MEMORY_QUICKLIST_LIMIT \
@@ -1672,16 +1684,6 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
@@ -1698,8 +1700,7 @@ EXTERN_C_END
 #define LOCALCONSTRUCTOR__ALLOC_PAGE
 #endif /* !LOCALCONSTRUCTOR__ALLOC_PAGE */
 
-#undef GLOBALCONSTRUCTOR__MEMORY
-#define GLOBALCONSTRUCTOR__MEMORY \
+#define LOCALSETUP__MEMORY \
 	LOCALCONSTRUCTOR__ALLOC_PAGE \
 	LOCALCONSTRUCTOR__MEMORY_ALLOC \
 	LOCALCONSTRUCTOR__MEMORY_ALLOC_EXE \
@@ -1717,8 +1718,7 @@ EXTERN_C_END
 #define LOCALDESTRUCTOR__EXE_MEMORY_GARBAGE_COLLECTOR
 #endif /* !LOCALDESTRUCTOR__EXE_MEMORY_GARBAGE_COLLECTOR */
 
-#undef GLOBALDESTRUCTOR__MEMORY
-#define GLOBALDESTRUCTOR__MEMORY \
+#define LOCALSETDOWN__MEMORY \
 	LOCALDESTRUCTOR__PRE_ALLOCATE \
 	LOCALDESTRUCTOR__EXE_MEMORY_GARBAGE_COLLECTOR \
 	LOCALDESTRUCTOR__MEMORY_GARBAGE_COLLECTOR \
@@ -1728,9 +1728,6 @@ EXTERN_C_END
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -1753,6 +1750,7 @@ EXTERN_C_END
 	LOCALMACRO__MEMORY_ALLOC_EXE \
 	LOCALMACRO__MEMORY_ALLOC_PAGE \
 	LOCALMACRO__MEMORY_QUICKLIST_LIMIT \
+	LOCALMACRO__MEMORY_PRE_ALLOCATE \
 	LOCALFUNCTION__ALLOC \
 	LOCALFUNCTION__ALLOC_EXE \
 	LOCALFUNCTION__ALLOC_PAGE \
@@ -1783,27 +1781,39 @@ EXTERN_C_END
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
+#define LOCALLINKER__MEMORY_SETUP LINK_SETUP(MEMORY, LOCALSETUP__MEMORY)
 
+#define LOCALLINKER__MEMORY_SETDOWN LINK_SETDOWN(MEMORY, LOCALSETDOWN__MEMORY)
+
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__MEMORY
+LOCALLINKER__MEMORY_SETUP
+LOCALLINKER__MEMORY_SETDOWN
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
 
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__MEMORY
-#define GLOBALLINKER__MEMORY LOCALLINKER__MEMORY
+#define GLOBALLINKER__MEMORY \
+	LOCALLINKER__MEMORY \
+	LOCALLINKER__MEMORY_SETUP \
+	LOCALLINKER__MEMORY_SETDOWN
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__MEMORY
+#define GLOBALSETUP__MEMORY CMT_CALL_SETUP(MEMORY)
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETDOWN__MEMORY
+#define GLOBALSETDOWN__MEMORY CMT_CALL_SETDOWN(MEMORY)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

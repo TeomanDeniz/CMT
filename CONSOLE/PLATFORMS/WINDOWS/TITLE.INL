@@ -1,19 +1,21 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__TITLE_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__TITLE_CONTENT(___STRING___) \
 	do\
 	{\
-		if (!(STRING))\
+		if (!(___STRING___))\
 			break ;\
 		\
 		if (!KERNEL32.SetConsoleTitleA)\
 			break ;\
 		\
-		KERNEL32.SetConsoleTitleA(STRING);\
+		KERNEL32.SetConsoleTitleA(___STRING___);\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

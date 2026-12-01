@@ -1,47 +1,61 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT \
-	const unsigned long	SPAN = (unsigned long)THIS->GET.WIDTH;\
-	const unsigned long	ROOM = SPAN * (unsigned long)THIS->GET.HEIGHT;\
-	unsigned long		FROM = \
-		((unsigned long)START_Y * SPAN) + (unsigned long)START_X;\
-	unsigned long		TO = \
-		((unsigned long)END_Y * SPAN) + (unsigned long)END_X;\
-	unsigned long		COUNT;\
-	unsigned long		READ;\
-	struct S_COORD		ORIGIN;\
-	PTR					BLOCK;\
-	\
-	if (TO < FROM)\
+#define LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT(\
+	___START_X___, ___START_Y___, ___END_X___, ___END_Y___, ___RESULT___\
+) \
+	do\
 	{\
-		const unsigned long	SWAP = FROM;\
+		unsigned long		COUNT;\
+		unsigned long		READ;\
+		struct S_COORD		ORIGIN;\
+		PTR					BLOCK;\
+		const unsigned long	SPAN = (unsigned long)THIS->GET.WIDTH;\
+		const unsigned long	ROOM = SPAN * (unsigned long)THIS->GET.HEIGHT;\
+		unsigned long		FROM = (\
+			((unsigned long)(___START_Y___) * SPAN) + \
+			(unsigned long)(___START_X___)\
+		);\
+		unsigned long		TO = (\
+			((unsigned long)(___END_Y___) * SPAN) + \
+			(unsigned long)(___END_X___)\
+		);\
 		\
-		FROM = TO;\
-		TO = SWAP;\
+		(___RESULT___) = (char *)0;\
+		\
+		if (TO < FROM)\
+		{\
+			const unsigned long	SWAP = FROM;\
+			\
+			FROM = TO;\
+			TO = SWAP;\
+		}\
+		\
+		if (FROM >= ROOM)\
+			break ;\
+		\
+		if (TO >= ROOM)\
+			TO = ROOM - (unsigned long)1;\
+		\
+		COUNT = (TO - FROM) + (unsigned long)1;\
+		LOCALMACRO__CMT_CONSOLE__SCRATCH(BLOCK, COUNT + (unsigned long)1);\
+		\
+		if (!BLOCK)\
+			break ;\
+		\
+		ORIGIN.X = (short)(FROM % SPAN);\
+		ORIGIN.Y = (short)(FROM / SPAN);\
+		READ = (unsigned long)0;\
+		KERNEL32.ReadConsoleOutputCharacterA(\
+			THIS->_OUT_HANDLE, (char *)BLOCK, COUNT, ORIGIN, &READ\
+		);\
+		((char *)BLOCK)[READ] = (char)0;\
+		(___RESULT___) = (char *)BLOCK;\
 	}\
-	\
-	if (FROM >= ROOM)\
-		return ((char *)0);\
-	\
-	if (TO >= ROOM)\
-		TO = ROOM - (unsigned long)1;\
-	\
-	COUNT = (TO - FROM) + (unsigned long)1;\
-	LOCALMACRO__CMT_CONSOLE__SCRATCH(BLOCK, COUNT + (unsigned long)1)\
-	\
-	if (!BLOCK)\
-		return ((char *)0);\
-	\
-	ORIGIN.X = (short)(FROM % SPAN);\
-	ORIGIN.Y = (short)(FROM / SPAN);\
-	READ = (unsigned long)0;\
-	KERNEL32.ReadConsoleOutputCharacterA(\
-		THIS->_OUT_HANDLE, (char *)BLOCK, COUNT, ORIGIN, &READ\
-	);\
-	((char *)BLOCK)[READ] = (char)0;\
-	return ((char *)BLOCK);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

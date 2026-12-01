@@ -5,7 +5,7 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_WIDTH \
 	void\
-		CONSOLE_WIDTH(struct s_console *const THIS, unsigned int WIDTH_VALUE)
+		CONSOLE_WIDTH(struct S_CONSOLE *const THIS, unsigned int WIDTH_VALUE)
 #define FUNCTION_HEADER__console_width \
 	void\
 		console_width(\
@@ -14,7 +14,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_WIDTH \
 	CONSOLE_WIDTH(THIS, WIDTH_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	unsigned int		WIDTH_VALUE;
 #define FUNCTION_HEADER__console_width \
 	console_width(__this__, WIDTH_VALUE)\
@@ -25,7 +25,7 @@
 #define LOCALFUNCTION__CONSOLE_WIDTH \
 	FUNCTION_HEADER__CONSOLE_WIDTH \
 	{\
-		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(WIDTH_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_width \
@@ -34,7 +34,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(WIDTH_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

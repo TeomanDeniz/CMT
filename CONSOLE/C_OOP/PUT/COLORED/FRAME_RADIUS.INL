@@ -6,24 +6,24 @@
 #define FUNCTION_HEADER__CMT_CONSOLE_C_OOP__PUT_COLORED_FRAME_RADIUS \
 	OBJECT CMT_CONSOLE\
 		*CMT_CONSOLE_C_OOP__PUT_COLORED_FRAME_RADIUS(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y,\
+			char CHARACTER, \
+			unsigned int COLOR_VALUE, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
+			unsigned int END_Y, \
 			unsigned int RADIUS\
 		)
 #else /* K&R */
 #define FUNCTION_HEADER__CMT_CONSOLE_C_OOP__PUT_COLORED_FRAME_RADIUS \
 	OBJECT CMT_CONSOLE\
 		*CMT_CONSOLE_C_OOP__PUT_COLORED_FRAME_RADIUS(\
-			CHARACTER,\
-			COLOR_VALUE,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y,\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
 			RADIUS\
 		)\
 		char			CHARACTER;\
@@ -40,7 +40,15 @@
 	{\
 		OBJECT__CONNECT (CMT_CONSOLE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_RADIUS_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_RADIUS_CONTENT(\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			RADIUS\
+		);\
 		\
 		return (THIS);\
 	}

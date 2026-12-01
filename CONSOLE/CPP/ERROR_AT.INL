@@ -14,7 +14,7 @@
 		char			*STRING = const_cast<char *>(STRING_VALUE);\
 		char			*THE_FILE = const_cast<char *>(THE_FILE_VALUE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__ERROR_AT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__ERROR_AT_CONTENT(STRING, THE_FILE, THE_LINE);\
 		\
 		return (THIS);\
 	}\

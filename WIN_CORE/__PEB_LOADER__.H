@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/05/19 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -137,7 +137,7 @@
 \******************************************************************************/
 
 #ifndef PEB_LOADER_H
-#define PEB_LOADER_H 202610 /* VERSION */
+#define PEB_LOADER_H 202612 /* VERSION */
 #define LOCALMACRO__MAX_FORWARD_DEPTH 4
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
@@ -176,6 +176,13 @@
 #include "../ATTRIBUTES/REGISTER.H"
 /******* """"""""""""""""""""""""""
  * #define REGISTER
+ */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -295,29 +302,18 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
-#undef GLOBALCONSTRUCTOR__PEB_LOADER
 
 #ifdef CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
 #ifndef __TINYC__
 #ifdef __SYSTEM_32_BIT__
-#define GLOBALCONSTRUCTOR__PEB_LOADER ((int (*)())READ_FS_DWORD)();
+#define LOCALSETUP__PEB_LOADER ((int (*)())READ_FS_DWORD)();
 #else /* !__SYSTEM_32_BIT__ */
 #ifdef __SYSTEM_64_BIT__
-#define GLOBALCONSTRUCTOR__PEB_LOADER ((int (*)())READ_GS_QWORD)();
+#define LOCALSETUP__PEB_LOADER ((int (*)())READ_GS_QWORD)();
 #endif /* __SYSTEM_64_BIT__ */
 #endif /* __SYSTEM_32_BIT__ */
 #endif /* !__TINYC__ */
@@ -326,9 +322,6 @@ EXTERN_C_END
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -741,31 +734,41 @@ EXTERN_C_END
 	LOCALLINKER__PEB_GET_MODULE_BASE \
 	LOCALLINKER__PEB_GET_EXPORT
 
-#ifdef CMT_SETUP
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-EXTERN_C_START
-LOCALLINKER__PEB_LOADER
-EXTERN_C_END
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
-/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#undef GLOBALLINKER__PEB_LOADER
-#define GLOBALLINKER__PEB_LOADER LOCALLINKER__PEB_LOADER
-/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#ifdef LOCALSETUP__PEB_LOADER
+#define LOCALLINKER__PEB_LOADER_SETUP \
+	LINK_SETUP(PEB_LOADER, LOCALSETUP__PEB_LOADER)
+#else /* !LOCALSETUP__PEB_LOADER */
+#define LOCALLINKER__PEB_LOADER_SETUP
+#endif /* LOCALSETUP__PEB_LOADER */
+
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+EXTERN_C_START
+LOCALLINKER__PEB_LOADER
+LOCALLINKER__PEB_LOADER_SETUP
+EXTERN_C_END
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
+
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALLINKER__PEB_LOADER
+#define GLOBALLINKER__PEB_LOADER \
+	LOCALLINKER__PEB_LOADER \
+	LOCALLINKER__PEB_LOADER_SETUP
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+#ifdef LOCALSETUP__PEB_LOADER /* main CALLS IT */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__PEB_LOADER
+#define GLOBALSETUP__PEB_LOADER CMT_CALL_SETUP(PEB_LOADER)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* LOCALSETUP__PEB_LOADER */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

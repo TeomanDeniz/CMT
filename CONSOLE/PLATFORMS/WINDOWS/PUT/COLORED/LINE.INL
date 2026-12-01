@@ -1,33 +1,55 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_LINE_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_LINE_CONTENT(\
+	___CHARACTER___, \
+	___COLOR_VALUE___, \
+	___START_X___, \
+	___START_Y___, \
+	___END_X___, \
+	___END_Y___\
+) \
 	do\
 	{\
-		long	__CMT_LINE_X0__ = (long)(START_X);\
-		long	__CMT_LINE_Y0__ = (long)(START_Y);\
-		long	__CMT_LINE_X1__ = (long)(END_X);\
-		long	__CMT_LINE_Y1__ = (long)(END_Y);\
+		long	__CMT_LINE_X0__ = (long)(___START_X___);\
+		long	__CMT_LINE_Y0__ = (long)(___START_Y___);\
+		long	__CMT_LINE_X1__ = (long)(___END_X___);\
+		long	__CMT_LINE_Y1__ = (long)(___END_Y___);\
 		\
 		if (__CMT_LINE_Y0__ == __CMT_LINE_Y1__)\
 		{\
 			LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_LINE_X0__, __CMT_LINE_X1__);\
 			LOCALMACRO__CMT_CONSOLE__RUN(\
-				CHARACTER, COLOR_VALUE, __CMT_LINE_X0__, __CMT_LINE_Y0__,\
+				(___CHARACTER___), \
+				(___COLOR_VALUE___), \
+				__CMT_LINE_X0__, \
+				__CMT_LINE_Y0__, \
 				(__CMT_LINE_X1__ - __CMT_LINE_X0__) + (long)1\
 			);\
 		}\
 		else\
 		{\
-			long	__CMT_LINE_DX__ = __CMT_LINE_X1__ - __CMT_LINE_X0__;\
-			long	__CMT_LINE_DY__ = __CMT_LINE_Y1__ - __CMT_LINE_Y0__;\
-			long	__CMT_LINE_SX__ = \
-				(__CMT_LINE_DX__ < (long)0) ? -(long)1 : (long)1;\
-			long	__CMT_LINE_SY__ = \
-				(__CMT_LINE_DY__ < (long)0) ? -(long)1 : (long)1;\
-			long	__CMT_LINE_ERROR__;\
-			long	__CMT_LINE_DOUBLE__;\
+			REGISTER long	__CMT_LINE_DX__ = \
+				__CMT_LINE_X1__ - __CMT_LINE_X0__;\
+			REGISTER long	__CMT_LINE_DY__ = \
+				__CMT_LINE_Y1__ - __CMT_LINE_Y0__;\
+			REGISTER long	__CMT_LINE_SX__;\
+			REGISTER long	__CMT_LINE_SY__;\
+			long			__CMT_LINE_ERROR__;\
+			long			__CMT_LINE_DOUBLE__;\
+			\
+			if (__CMT_LINE_DX__ < (long)0)\
+				__CMT_LINE_SX__ = -(long)1;\
+			else\
+				__CMT_LINE_SX__ = (long)1;\
+			\
+			if (__CMT_LINE_DY__ < (long)0)\
+				__CMT_LINE_SY__ = -(long)1;\
+			else\
+				__CMT_LINE_SY__ = (long)1;\
 			\
 			if (__CMT_LINE_DX__ < (long)0)\
 				__CMT_LINE_DX__ = -__CMT_LINE_DX__;\
@@ -40,11 +62,14 @@
 			while (1)\
 			{\
 				LOCALMACRO__CMT_CONSOLE__PLOT(\
-					CHARACTER, COLOR_VALUE, __CMT_LINE_X0__, __CMT_LINE_Y0__\
+					(___CHARACTER___), \
+					(___COLOR_VALUE___), \
+					__CMT_LINE_X0__, \
+					__CMT_LINE_Y0__\
 				);\
 				\
 				if (\
-					(__CMT_LINE_X0__ == __CMT_LINE_X1__) &&\
+					(__CMT_LINE_X0__ == __CMT_LINE_X1__) && \
 					(__CMT_LINE_Y0__ == __CMT_LINE_Y1__)\
 				)\
 					break ;\
@@ -71,7 +96,7 @@
 			}\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

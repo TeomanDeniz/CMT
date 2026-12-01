@@ -213,6 +213,7 @@ If you include an `H` file in both C and C++, you just get stright functions or 
 ## ![][__GENERAL_GIF__] General
  * [![][__OBJECT_GIF__] **OBJECT**][__OBJECT_MD__]
  * [![][__CONSOLE_GIF__] **CONSOLE**][__CONSOLE_MD__]
+ * [![][__LINKER_GIF__] **LINKER**][__LINKER_MD__]
 
 ## ![][__PUSH_POP_GIF__] Assembly
  * [![][__ASM_GIF__] **ASM**][__ASM_MD__]
@@ -313,6 +314,8 @@ It explains how I implemented a custom threading system for platforms like MS-DO
 
 If you encounter a module marked with the **`AUTO-LINKER`** tag, it indicates that the module contains functions or global variables designed to be shared (linked) across your entire project.
 
+All of it is done by the [![][__LINKER_GIF__] **LINKER**][__LINKER_MD__] module. You can also use it for your own headers and libraries.
+
 If you're using CMT in a single `.c` file, you don't need to fully understand how this system works. You can simply do:
 
 ```c
@@ -328,19 +331,15 @@ If you're using CMT in a single `.c` file, you don't need to fully understand ho
 
 without any additional steps, and everything will work as expected.
 
-However, if you plan to use CMT in a project containing multiple `.c` files, you should familiarize yourself with how the `AUTO-LINKER` system works.
+**On modern compilers, the same goes for projects with multiple `.c` files.** Every `.c` file that includes a module compiles its functions and global variables, and the linker keeps only one copy of each. This works on Visual C++ 6 and newer, clang-cl, GCC, Clang, MinGW and TCC.
 
-Before starting, as an extra detail: `CMT_AUTO_LINKER.INL` does NOT define `main` or `WinMain`; `CMT_AUTO_CONSTRUCTOR.INL` does. They work together.
+The modules also have setup and setdown code, which prepares global variables, structures, and mutexes before the `main` function starts, and cleans them after it returns. To do that without compiler-specific syntax like `__attribute__((constructor))`, CMT redefines `main` (or `WinMain`) internally. You write your `main` as usual.
 
-The reason `CMT_AUTO_CONSTRUCTOR.INL` exists is that some global variables, structures, and mutexes must be initialized or prepared before the `main` function starts at runtime.
+> **Note:** Some modules (thread-local variables and Assembly functions) can't be kept as one copy by the linker yet. Their functions and global variables are still created in the file that has `main`, so include them in that file too.
 
-So `CMT_AUTO_CONSTRUCTOR.INL` handles all of that without using compiler-specific syntax like `__attribute__((constructor))`, and ensures all necessary and critical global variables are initialized in runtime before the `main` function is called.
+On old or plain compilers (MSC, Watcom, Turbo C, ...), there is no way to tell the linker to keep one copy. There, the actual definitions are generated only once, within your `main.c` file. So if a module is used in a `.c` file but not included in `main.c`, its definitions are never generated, and you get a link error.
 
-The auto-linker system works by redefining `main` (or `WinMain`) internally. This ensures that the actual definitions of functions or global variables are generated only once-typically within your `main.c` file-while remaining accessible throughout the project.
-
-This approach is mainly intended for **small projects** or for simplifying usage when working with modules that expose linkable symbols. However, it is not entirely reliable for larger or more complex setups. For example, if a module is used in a `.c` file but not included in `main.c`, the auto-linker may fail to generate the required definitions.
-
-For better control and reliability, it is recommended to use the following approach for projects that has multiple `.c` files:
+For better control and reliability there, it is recommended to use the following approach for projects that has multiple `.c` files:
 
 ### 1. Define `CMT_EXTERN`
 
@@ -382,7 +381,7 @@ Although this method may seem less elegant, it provides:
 * More predictable behavior across different build environments
 * Independence from shell, platform, or build tool variations
 
-In short, while the auto-linker feature is convenient, relying on a dedicated setup file like `CMT.c` is the most robust and portable way to use it.
+In short, on old compilers, relying on a dedicated setup file like `CMT.c` is the most robust and portable way to use it. On modern compilers, you don't need it.
 
 Important note: It is not recommended to SETUP the entire CMT unless you're actually not using all modules.
 
@@ -466,6 +465,8 @@ List of the icons:
 <IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ENV_VAR.gif" ALT="ENV_VAR" TITLE="ENV_VAR"/>
 <IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/SIGNAL.gif" ALT="SIGNAL" TITLE="SIGNAL"/>
 <IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARGUMENT.gif" ALT="ARGUMENT" TITLE="ARGUMENT"/>
+<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDLIB.gif" ALT="STDLIB" TITLE="STDLIB"/>
+<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LINKER.gif" ALT="LINKER" TITLE="LINKER"/>
 </details>
 
 <details>
@@ -537,6 +538,8 @@ List of the icons:
 <IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ENV_VAR.gif" ALT="ENV_VAR" TITLE="ENV_VAR"/>
 <IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/SIGNAL.gif" ALT="SIGNAL" TITLE="SIGNAL"/>
 <IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARGUMENT.gif" ALT="ARGUMENT" TITLE="ARGUMENT"/>
+<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDLIB.gif" ALT="STDLIB" TITLE="STDLIB"/>
+<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif" ALT="LINKER" TITLE="LINKER"/>
 </details>
 
 ---
@@ -608,6 +611,8 @@ List of the icons:
 [__ENV_VAR_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/ENV_VAR.md
 [__SIGNAL_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/SIGNAL.md
 [__ARGUMENT_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/ARGUMENT.md
+[__STDLIB_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/STDLIB.md
+[__LINKER_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/LINKER.md
 <!-- MARKDOWNS -->
 
 <!-- ICONS -->
@@ -674,4 +679,6 @@ List of the icons:
 [__ENV_VAR_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/ENV_VAR.gif
 [__SIGNAL_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/SIGNAL.gif
 [__ARGUMENT_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/ARGUMENT.gif
+[__STDLIB_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/STDLIB.gif
+[__LINKER_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/LINKER.gif
 <!-- ICONS -->

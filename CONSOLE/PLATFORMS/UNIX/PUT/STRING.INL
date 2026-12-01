@@ -10,34 +10,41 @@
 |* GET.CURSOR, SO DRAWING NEVER DISTURBS THE LOG STREAM.                      *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT \
-	const unsigned char	*__CMT_PUT__ = (const unsigned char *)(STRING);\
-	\
-	LOCALMACRO__CMT_CONSOLE__ENTER_AT\
-	\
-	if (\
-		__CMT_PUT__ && \
-		((unsigned int)(X) < THIS->GET.WIDTH) && \
-		((unsigned int)(Y) < THIS->GET.HEIGHT)\
-	)\
+#define LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT(\
+	___STRING___, ___X___, ___Y___\
+) \
+	do\
 	{\
-		const int		__CMT_PUT_KEEP_X__ = THIS->GET.CURSOR.X;\
-		const int		__CMT_PUT_KEEP_Y__ = THIS->GET.CURSOR.Y;\
-		const unsigned int	__CMT_PUT_KEEP_PEN__ = THIS->GET.CURSOR.COLOR;\
-		const BOOLEAN	__CMT_PUT_KEEP_WRAP__ = THIS->_WRAP;\
+		const unsigned char	*__CMT_PUT__ = \
+			(const unsigned char *)(___STRING___);\
 		\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = (int)(X);\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = (int)(Y);\
-		THIS->_WRAP = FALSE;\
-		LOCALMACRO__CMT_CONSOLE__LOG_INLINE(STRING);\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = __CMT_PUT_KEEP_X__;\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = __CMT_PUT_KEEP_Y__;\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.COLOR, unsigned int) = \
-			__CMT_PUT_KEEP_PEN__;\
-		THIS->_WRAP = __CMT_PUT_KEEP_WRAP__;\
-		LOCALMACRO__CMT_CONSOLE__BATCH_END\
-	}
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		\
+		if (\
+			__CMT_PUT__ && \
+			((unsigned int)(___X___) < THIS->GET.WIDTH) && \
+			((unsigned int)(___Y___) < THIS->GET.HEIGHT)\
+		)\
+		{\
+			const int			__CMT_PUT_KEEP_X__ = THIS->GET.CURSOR.X;\
+			const int			__CMT_PUT_KEEP_Y__ = THIS->GET.CURSOR.Y;\
+			const unsigned int	__CMT_PUT_KEEP_PEN__ = THIS->GET.CURSOR.COLOR;\
+			const BOOLEAN		__CMT_PUT_KEEP_WRAP__ = THIS->_WRAP;\
+			\
+			LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = (int)(___X___);\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = (int)(___Y___);\
+			THIS->_WRAP = FALSE;\
+			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(___STRING___);\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = __CMT_PUT_KEEP_X__;\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = __CMT_PUT_KEEP_Y__;\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.COLOR, unsigned int) = \
+				__CMT_PUT_KEEP_PEN__;\
+			THIS->_WRAP = __CMT_PUT_KEEP_WRAP__;\
+			LOCALMACRO__CMT_CONSOLE__BATCH_END();\
+		}\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

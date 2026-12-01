@@ -7,14 +7,14 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__DESTRUCTOR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__DESTRUCTOR_CONTENT();\
 	}\
 	\
 	cmt::console::~console(void)\
 	{\
 		cmt::CONSOLE	*THIS = reinterpret_cast<cmt::CONSOLE *>(this);\
 		\
-		LOCALMACRO__CMT_CONSOLE__DESTRUCTOR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__DESTRUCTOR_CONTENT();\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -1,30 +1,36 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT \
-	if (THIS->HIGHLIGHTER)\
+#define LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT(___STRING___) \
+	do\
 	{\
-		const unsigned short	DEFAULT_COLOR = (unsigned short)(\
-			((unsigned short)(\
-					(THIS->GET.CURSOR.DEFAULT_COLOR >> 4) & 0X0F\
-			) << 4) | \
-			(unsigned short)(THIS->GET.CURSOR.DEFAULT_COLOR & 0X0F)\
-		);\
-		\
-		KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, 12);\
-		LOCALMACRO__CMT_CONSOLE__LOG_INLINE(" ERROR");\
-		KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, DEFAULT_COLOR);\
-		LOCALMACRO__CMT_CONSOLE__LOG_INLINE(": ");\
-		KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, 15);\
-		LOCALMACRO__CMT_CONSOLE__LOG_INLINE(STRING);\
-		KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, DEFAULT_COLOR);\
+		if (THIS->HIGHLIGHTER)\
+		{\
+			const unsigned short	DEFAULT_COLOR = (unsigned short)(\
+				((unsigned short)(\
+						(THIS->GET.CURSOR.DEFAULT_COLOR >> 4) & 0X0F\
+				) << 4) | \
+				(unsigned short)(THIS->GET.CURSOR.DEFAULT_COLOR & 0X0F)\
+			);\
+			\
+			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, 12);\
+			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(" ERROR");\
+			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, DEFAULT_COLOR);\
+			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(": ");\
+			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, 15);\
+			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(___STRING___);\
+			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, DEFAULT_COLOR);\
+		}\
+		else\
+		{\
+			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(" ERROR: ");\
+			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(___STRING___);\
+		}\
 	}\
-	else\
-	{\
-		LOCALMACRO__CMT_CONSOLE__LOG_INLINE(" ERROR: ");\
-		LOCALMACRO__CMT_CONSOLE__LOG_INLINE(STRING);\
-	}
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

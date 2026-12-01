@@ -23,7 +23,7 @@
 #define LOCALFUNCTION__CONSOLE_Y \
 	FUNCTION_HEADER__CONSOLE_Y \
 	{\
-		LOCALMACRO__CMT_CONSOLE__Y_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__Y_CONTENT(Y_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_y \
@@ -32,7 +32,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__Y_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__Y_CONTENT(Y_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_PUT_COLORED_STRING \
 	void\
 		CONSOLE_PUT_COLORED_STRING(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			char *STRING, \
 			unsigned int COLOR_VALUE, \
 			unsigned int X, \
@@ -24,7 +24,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_PUT_COLORED_STRING \
 	CONSOLE_PUT_COLORED_STRING(THIS, STRING, COLOR_VALUE, X, Y)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				*STRING;\
 	unsigned int		COLOR_VALUE;\
 	unsigned int		X;\
@@ -41,7 +41,9 @@
 #define LOCALFUNCTION__CONSOLE_PUT_COLORED_STRING \
 	FUNCTION_HEADER__CONSOLE_PUT_COLORED_STRING \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT(\
+			STRING, COLOR_VALUE, X, Y\
+		);\
 	}\
 	\
 	FUNCTION_HEADER__console_put_colored_string \
@@ -50,7 +52,9 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT(\
+			STRING, COLOR_VALUE, X, Y\
+		);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

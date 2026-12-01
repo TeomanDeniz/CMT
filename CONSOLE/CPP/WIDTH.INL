@@ -8,7 +8,7 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(WIDTH_VALUE);\
 		\
 		return (THIS);\
 	}\

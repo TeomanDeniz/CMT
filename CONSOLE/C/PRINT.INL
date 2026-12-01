@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_PRINT \
 	void\
 		CONSOLE_PRINT(\
-			struct s_console *const THIS, const char *FORMAT, VA_ARGS\
+			struct S_CONSOLE *const THIS, const char *FORMAT, VA_ARGS\
 		)\
 	VA_DECLARE
 #define FUNCTION_HEADER__console_print \
@@ -18,7 +18,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_PRINT \
 	CONSOLE_PRINT(THIS, FORMAT, VA_ARGS)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	const char			*FORMAT;\
 	VA_DECLARE
 #define FUNCTION_HEADER__console_print \
@@ -31,7 +31,7 @@
 #define LOCALFUNCTION__CONSOLE_PRINT \
 	FUNCTION_HEADER__CONSOLE_PRINT \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(FORMAT);\
 	}\
 	\
 	FUNCTION_HEADER__console_print \
@@ -40,7 +40,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(FORMAT);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

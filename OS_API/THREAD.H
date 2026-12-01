@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/06/05 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/06 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -199,6 +199,14 @@
 /******* """"""""""""""""""""""""""
  * #define REGISTER
  */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_FUNCTION(NAME)
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_NOW
+ * #define CMT_LINK_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
+ */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 /* ***************** [v] LOCALMACRO_THREAD_FOR_WINDOWS [v] ****************** */
@@ -344,14 +352,6 @@
 #endif /* !LOCALMACRO_THREAD_FOUND */
 /* ******************* [^] LOCALMACRO_THREAD_TI_RTOS [^] ******************** */
 
-#ifndef GLOBALCONSTRUCTOR__TRY_CATCH
-#define GLOBALCONSTRUCTOR__TRY_CATCH
-#endif /* !GLOBALCONSTRUCTOR__TRY_CATCH */
-
-#ifndef GLOBALDESTRUCTOR__TRY_CATCH
-#define GLOBALDESTRUCTOR__TRY_CATCH
-#endif /* !GLOBALDESTRUCTOR__TRY_CATCH */
-
 #ifdef LOCALMACRO_THREAD_FOUND
 #undef LOCALMACRO_THREAD_FOUND
 
@@ -414,6 +414,7 @@
 /* *************************** [^] MVS LINKER [^] *************************** */
 
 /* **************************** [v] EXTERNS [v] ***************************** */
+EXTERN_C_START /* SAME LINKAGE AS THE DEFINITIONS (C++) */
 #ifndef KNR_STYLE /* STANDARD C */
 extern T_THREAD	THREAD_CREATE(void *(*) (void *), void *);
 extern int		THREAD_JOIN(T_THREAD, void **);
@@ -421,6 +422,7 @@ extern int		THREAD_JOIN(T_THREAD, void **);
 extern T_THREAD	THREAD_CREATE();
 extern int		THREAD_JOIN();
 #endif /* !KNR_STYLE */
+EXTERN_C_END
 /* **************************** [^] EXTERNS [^] ***************************** */
 
 /**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**\
@@ -445,16 +447,6 @@ extern int		THREAD_JOIN();
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
@@ -463,15 +455,11 @@ extern int		THREAD_JOIN();
 #define LOCALCONSTRUCTOR__THREAD
 #endif /* !LOCALCONSTRUCTOR__THREAD */
 
-#undef GLOBALCONSTRUCTOR__THREAD
-#define GLOBALCONSTRUCTOR__THREAD LOCALCONSTRUCTOR__THREAD
+#define LOCALSETUP__THREAD LOCALCONSTRUCTOR__THREAD
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -483,34 +471,37 @@ extern int		THREAD_JOIN();
 
 #define LOCALLINKER__THREAD \
 	LOCALMACRO__THREAD_GLOBALS \
-	LOCALFUNCTION__THREAD_CREATE \
-	LOCALFUNCTION__THREAD_JOIN
+	LINK_FUNCTION(THREAD_CREATE) LOCALFUNCTION__THREAD_CREATE \
+	LINK_FUNCTION(THREAD_JOIN) LOCALFUNCTION__THREAD_JOIN
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
+#define LOCALLINKER__THREAD_SETUP LINK_SETUP(THREAD, LOCALSETUP__THREAD)
 
+#ifdef CMT_LINK_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__THREAD
+LOCALLINKER__THREAD_SETUP
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_NOW */
 
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__THREAD
-#define GLOBALLINKER__THREAD LOCALLINKER__THREAD
+#define GLOBALLINKER__THREAD \
+	LOCALLINKER__THREAD \
+	LOCALLINKER__THREAD_SETUP
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_AT_MAIN */
 
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__THREAD
+#define GLOBALSETUP__THREAD CMT_CALL_SETUP(THREAD)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

@@ -1,14 +1,23 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_ELLIPSE_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_ELLIPSE_CONTENT(\
+	___CHARACTER___, \
+	___COLOR_VALUE___, \
+	___START_X___, \
+	___START_Y___, \
+	___END_X___, \
+	___END_Y___\
+) \
 	do\
 	{\
-		long	__CMT_OVAL_LEFT__ = (long)(START_X);\
-		long	__CMT_OVAL_RIGHT__ = (long)(END_X);\
-		long	__CMT_OVAL_TOP__ = (long)(START_Y);\
-		long	__CMT_OVAL_BOTTOM__ = (long)(END_Y);\
+		long	__CMT_OVAL_LEFT__ = (long)(___START_X___);\
+		long	__CMT_OVAL_RIGHT__ = (long)(___END_X___);\
+		long	__CMT_OVAL_TOP__ = (long)(___START_Y___);\
+		long	__CMT_OVAL_BOTTOM__ = (long)(___END_Y___);\
 		long	__CMT_OVAL_ROW__;\
 		long	__CMT_OVAL_FROM__ = (long)0;\
 		long	__CMT_OVAL_TO__ = (long)0;\
@@ -24,20 +33,29 @@
 		)\
 		{\
 			LOCALMACRO__CMT_CONSOLE__ELLIPSE_SPAN(\
-				__CMT_OVAL_FROM__, __CMT_OVAL_TO__, __CMT_OVAL_VALID__,\
-				__CMT_OVAL_ROW__, __CMT_OVAL_LEFT__, __CMT_OVAL_TOP__,\
-				__CMT_OVAL_RIGHT__, __CMT_OVAL_BOTTOM__\
+				__CMT_OVAL_FROM__, \
+				__CMT_OVAL_TO__, \
+				__CMT_OVAL_VALID__, \
+				__CMT_OVAL_ROW__, \
+				__CMT_OVAL_LEFT__, \
+				__CMT_OVAL_TOP__, \
+				__CMT_OVAL_RIGHT__, \
+				__CMT_OVAL_BOTTOM__\
 			);\
 			\
 			if (__CMT_OVAL_VALID__)\
+			{\
 				LOCALMACRO__CMT_CONSOLE__RUN(\
-					CHARACTER, COLOR_VALUE, __CMT_OVAL_FROM__,\
-					__CMT_OVAL_ROW__,\
+					(___CHARACTER___), \
+					(___COLOR_VALUE___), \
+					__CMT_OVAL_FROM__, \
+					__CMT_OVAL_ROW__, \
 					(__CMT_OVAL_TO__ - __CMT_OVAL_FROM__) + (long)1\
 				);\
+			}\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

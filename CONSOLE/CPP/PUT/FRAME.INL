@@ -14,7 +14,13 @@
 	{\
 		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_FRAME_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_FRAME_CONTENT(\
+			CHARACTER, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y\
+		);\
 		\
 		return (THIS);\
 	}\

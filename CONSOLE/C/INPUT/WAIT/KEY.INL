@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_INPUT_WAIT_KEY \
 	void\
-		CONSOLE_INPUT_WAIT_KEY(struct s_console *const THIS)
+		CONSOLE_INPUT_WAIT_KEY(struct S_CONSOLE *const THIS)
 #define FUNCTION_HEADER__console_input_wait_key \
 	void\
 		console_input_wait_key(struct s_console *const __this__)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_INPUT_WAIT_KEY \
 	CONSOLE_INPUT_WAIT_KEY(THIS)\
-	struct s_console	*const THIS;
+	struct S_CONSOLE	*const THIS;
 #define FUNCTION_HEADER__console_input_wait_key \
 	console_input_wait_key(__this__)\
 	struct s_console	*const __this__;
@@ -21,7 +21,7 @@
 #define LOCALFUNCTION__CONSOLE_INPUT_WAIT_KEY \
 	FUNCTION_HEADER__CONSOLE_INPUT_WAIT_KEY \
 	{\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT();\
 	}\
 	\
 	FUNCTION_HEADER__console_input_wait_key \
@@ -30,7 +30,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT();\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

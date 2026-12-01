@@ -1,32 +1,39 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_Y_CONTENT \
-	struct S_COORD	COORDINATES;\
-	long			TARGET_X = (long)THIS->GET.CURSOR.X;\
-	long			TARGET_Y = (long)THIS->GET.CURSOR.Y + (long)Y_VALUE;\
-	\
-	if (TARGET_X < (long)0)\
-		TARGET_X = (long)0;\
-	\
-	if (TARGET_Y < (long)0)\
-		TARGET_Y = (long)0;\
-	\
-	if (TARGET_X >= (long)THIS->GET.WIDTH)\
-		TARGET_X = (long)THIS->GET.WIDTH - (long)1;\
-	\
-	if (TARGET_Y >= (long)THIS->GET.HEIGHT)\
-		TARGET_Y = (long)THIS->GET.HEIGHT - (long)1;\
-	\
-	COORDINATES.X = (short)TARGET_X;\
-	COORDINATES.Y = (short)TARGET_Y;\
-	\
-	if (KERNEL32.SetConsoleCursorPosition(THIS->_OUT_HANDLE, COORDINATES))\
+#define LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_Y_CONTENT(___Y_VALUE___) \
+	do\
 	{\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = (int)TARGET_X;\
-		OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = (int)TARGET_Y;\
-	}
+		struct S_COORD	COORDINATES;\
+		long			TARGET_X = (long)THIS->GET.CURSOR.X;\
+		long			TARGET_Y = \
+			(long)THIS->GET.CURSOR.Y + (long)(___Y_VALUE___);\
+		\
+		if (TARGET_X < (long)0)\
+			TARGET_X = (long)0;\
+		\
+		if (TARGET_Y < (long)0)\
+			TARGET_Y = (long)0;\
+		\
+		if (TARGET_X >= (long)THIS->GET.WIDTH)\
+			TARGET_X = (long)THIS->GET.WIDTH - (long)1;\
+		\
+		if (TARGET_Y >= (long)THIS->GET.HEIGHT)\
+			TARGET_Y = (long)THIS->GET.HEIGHT - (long)1;\
+		\
+		COORDINATES.X = (short)TARGET_X;\
+		COORDINATES.Y = (short)TARGET_Y;\
+		\
+		if (KERNEL32.SetConsoleCursorPosition(THIS->_OUT_HANDLE, COORDINATES))\
+		{\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = (int)TARGET_X;\
+			OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = (int)TARGET_Y;\
+		}\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

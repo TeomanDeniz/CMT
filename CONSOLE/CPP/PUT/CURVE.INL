@@ -16,7 +16,15 @@
 	{\
 		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT(\
+			CHARACTER, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			CURVE_START, \
+			CURVE_END\
+		);\
 		\
 		return (THIS);\
 	}\

@@ -13,7 +13,17 @@
 	{\
 		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
 		\
-		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT\
+		char	*RESULT;\
+		\
+		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT(\
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			RESULT\
+		);\
+		\
+		return (RESULT);\
 	}\
 	\
 	char\

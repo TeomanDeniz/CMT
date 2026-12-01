@@ -40,7 +40,7 @@ typedef struct k_mutex	T_MUTEX;
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__MUTEX_CREATE \
-	FUNCTION_HEADER__MUTEX_CREATE \
+	FUNCTION_HEADER__MUTEX_CREATE\
 	{\
 		if (!MUTEX)\
 			return ((T_MUTEX)1);\
@@ -52,7 +52,7 @@ typedef struct k_mutex	T_MUTEX;
 	}
 
 #define LOCALFUNCTION__MUTEX_DESTROY \
-	FUNCTION_HEADER__MUTEX_DESTROY \
+	FUNCTION_HEADER__MUTEX_DESTROY\
 	{\
 		IGNORE_VAR(T_MUTEX);\
 		return (0);\

@@ -41,13 +41,13 @@ typedef HMTX	T_MUTEX;
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__MUTEX_CREATE \
-	FUNCTION_HEADER__MUTEX_CREATE \
+	FUNCTION_HEADER__MUTEX_CREATE\
 	{\
 		return (DosCreateMutexSem((PSZ)0, MUTEX, 0, 0) != 0);\
 	}
 
 #define LOCALFUNCTION__MUTEX_DESTROY \
-	FUNCTION_HEADER__MUTEX_DESTROY \
+	FUNCTION_HEADER__MUTEX_DESTROY\
 	{\
 		return (DosCloseMutexSem(*MUTEX) != 0);\
 	}

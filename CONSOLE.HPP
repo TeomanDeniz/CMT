@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/08/10 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -61,6 +61,15 @@
  * void	FREE(PTR);
  * PTR	REALLOC(PTR, LET);
  */
+#include "LINKER.H"
+/******* """"""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define LINK_SETDOWN(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
+ * #define CMT_CALL_SETDOWN(NAME)
+ */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 #ifndef LOG_CURRENT
@@ -111,16 +120,6 @@
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
@@ -133,16 +132,14 @@
 #define LOCALDESTRUCTOR__CONSOLE
 #endif /* !LOCALDESTRUCTOR__CONSOLE */
 
-#undef GLOBALCONSTRUCTOR__CONSOLE
-#define GLOBALCONSTRUCTOR__CONSOLE \
+#define LOCALSETUP__CONSOLE \
 	do\
 	{\
 		LOCALCONSTRUCTOR__CONSOLE\
 	}\
 	while (0);
 
-#undef GLOBALDESTRUCTOR__CONSOLE
-#define GLOBALDESTRUCTOR__CONSOLE \
+#define LOCALSETDOWN__CONSOLE \
 	do\
 	{\
 		LOCALDESTRUCTOR__CONSOLE\
@@ -153,33 +150,42 @@
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
+#define LOCALLINKER__CONSOLE_SETUP LINK_SETUP(CONSOLE, LOCALSETUP__CONSOLE)
 
-#ifdef CMT_SETUP
+#define LOCALLINKER__CONSOLE_SETDOWN \
+	LINK_SETDOWN(CONSOLE, LOCALSETDOWN__CONSOLE)
 
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__CONSOLE_HIGHC
 LOCALLINKER__CONSOLE_OOP
+LOCALLINKER__CONSOLE_SETUP
+LOCALLINKER__CONSOLE_SETDOWN
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
 
-#include "CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__CONSOLE_OOP
 #define GLOBALLINKER__CONSOLE_OOP \
 	LOCALLINKER__CONSOLE_HIGHC \
-	LOCALLINKER__CONSOLE_OOP
+	LOCALLINKER__CONSOLE_OOP \
+	LOCALLINKER__CONSOLE_SETUP \
+	LOCALLINKER__CONSOLE_SETDOWN
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__CONSOLE
+#define GLOBALSETUP__CONSOLE CMT_CALL_SETUP(CONSOLE)
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
-#include "CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETDOWN__CONSOLE
+#define GLOBALSETDOWN__CONSOLE CMT_CALL_SETDOWN(CONSOLE)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

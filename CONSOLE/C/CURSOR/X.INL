@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_CURSOR_X \
 	void\
-		CONSOLE_CURSOR_X(struct s_console *const THIS, unsigned int X_VALUE)
+		CONSOLE_CURSOR_X(struct S_CONSOLE *const THIS, unsigned int X_VALUE)
 #define FUNCTION_HEADER__console_cursor_x \
 	void\
 		console_cursor_x(struct s_console *const __this__, unsigned int X_VALUE)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_CURSOR_X \
 	CONSOLE_CURSOR_X(THIS, X_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	unsigned int		X_VALUE;
 #define FUNCTION_HEADER__console_cursor_x \
 	console_cursor_x(__this__, X_VALUE)\
@@ -23,7 +23,7 @@
 #define LOCALFUNCTION__CONSOLE_CURSOR_X \
 	FUNCTION_HEADER__CONSOLE_CURSOR_X \
 	{\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_X_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_X_CONTENT(X_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_cursor_x \
@@ -32,7 +32,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_X_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_X_CONTENT(X_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

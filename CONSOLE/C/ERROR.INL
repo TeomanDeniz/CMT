@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_ERROR \
 	void\
-		CONSOLE_ERROR(struct s_console *const THIS, char *STRING)
+		CONSOLE_ERROR(struct S_CONSOLE *const THIS, char *STRING)
 #define FUNCTION_HEADER__console_error \
 	void\
 		console_error(struct s_console *const __this__, char *STRING)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_ERROR \
 	CONSOLE_ERROR(THIS, STRING)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	char				*STRING;
 #define FUNCTION_HEADER__console_error \
 	console_error(__this__, STRING)\
@@ -23,7 +23,7 @@
 #define LOCALFUNCTION__CONSOLE_ERROR \
 	FUNCTION_HEADER__CONSOLE_ERROR \
 	{\
-		LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT(STRING);\
 	}\
 	\
 	FUNCTION_HEADER__console_error \
@@ -32,7 +32,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__ERROR_CONTENT(STRING);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

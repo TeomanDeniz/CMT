@@ -19,7 +19,7 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALFUNCTION__CMT_CONSOLE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CONSTRUCTOR_CONTENT();\
 	}\
 	\
 	cmt::console::console(void) :\
@@ -32,7 +32,7 @@
 	{\
 		cmt::CONSOLE	*THIS = reinterpret_cast<cmt::CONSOLE *>(this);\
 		\
-		LOCALFUNCTION__CMT_CONSOLE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CONSTRUCTOR_CONTENT();\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

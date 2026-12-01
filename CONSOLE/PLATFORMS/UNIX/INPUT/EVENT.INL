@@ -110,12 +110,12 @@
 |* AND RE-APPLYING OURS (IF THE PROCESS COMES BACK FROM THE SIGNAL).          *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__LOOK_RESTORE \
+#define LOCALMACRO__CMT_CONSOLE__LOOK_RESTORE() \
 	do\
 	{\
 		if (THIS->_ACTIVE)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[0m")\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[0m");\
 			\
 			if (THIS->_SHAPED)\
 			{\
@@ -125,18 +125,18 @@
 			if (THIS->GET.CURSOR.VISIBLE != THIS->_START_VISIBLE)\
 			{\
 				if (THIS->_START_VISIBLE)\
-					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25h")\
+					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25h");\
 				else\
-					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25l")\
+					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25l");\
 			}\
 			\
 			THIS->_TPEN = -1;\
-			LOCALMACRO__CMT_CONSOLE__OUT_FLUSH\
+			LOCALMACRO__CMT_CONSOLE__OUT_FLUSH();\
 		}\
 	}\
-	while (0);
+	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__LOOK_APPLY \
+#define LOCALMACRO__CMT_CONSOLE__LOOK_APPLY() \
 	do\
 	{\
 		if (THIS->_ACTIVE)\
@@ -149,17 +149,17 @@
 			if (THIS->GET.CURSOR.VISIBLE != THIS->_START_VISIBLE)\
 			{\
 				if (THIS->GET.CURSOR.VISIBLE)\
-					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25h")\
+					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25h");\
 				else\
-					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25l")\
+					LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[?25l");\
 			}\
 			\
 			THIS->_TPEN = -1;\
 			THIS->_TVALID = FALSE;\
-			LOCALMACRO__CMT_CONSOLE__OUT_FLUSH\
+			LOCALMACRO__CMT_CONSOLE__OUT_FLUSH();\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* THE EVENTS                                                                 *|
@@ -179,7 +179,7 @@
 		if (THIS->EVENT.ON_KEY)\
 			THIS->EVENT.ON_KEY(__CMT_KEY__);\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__MOUSE_EVENT(FLAGS, AT_X, AT_Y, KIND) \
 	do\
@@ -209,7 +209,7 @@
 				__CMT_MOUSE__, __CMT_MOUSE_X__, __CMT_MOUSE_Y__\
 			);\
 	}\
-	while (0);
+	while (0)
 
 /* ONE MOUSE REPORT, ALREADY SPLIT INTO XTERM'S BUTTON CODE AND A CELL */
 #define LOCALMACRO__CMT_CONSOLE__MOUSE_REPORT(CODE, AT_X, AT_Y, PRESS, KIND) \
@@ -257,17 +257,22 @@
 				\
 				THIS->_BUTTONS = THIS->_BUTTONS | __CMT_REPORT_BIT__;\
 				LOCALMACRO__CMT_CONSOLE__NOW(\
-					__CMT_CLICK_SECONDS__, __CMT_CLICK_NANOSECONDS__,\
+					__CMT_CLICK_SECONDS__, \
+					__CMT_CLICK_NANOSECONDS__, \
 					__CMT_CLICK_OK__\
 				)\
 				\
 				if (__CMT_CLICK_OK__)\
 				{\
-					const long	__CMT_CLICK_ELAPSED__ = \
-						((__CMT_CLICK_SECONDS__ - THIS->_CLICK_SECONDS) * \
-							(long)1000) + \
-						((__CMT_CLICK_NANOSECONDS__ - \
-							THIS->_CLICK_NANOSECONDS) / (long)1000000);\
+					const long	__CMT_CLICK_ELAPSED__ = (\
+						(\
+							(__CMT_CLICK_SECONDS__ - THIS->_CLICK_SECONDS) * \
+							(long)1000\
+						) + (\
+							(__CMT_CLICK_NANOSECONDS__ - \
+							THIS->_CLICK_NANOSECONDS) / (long)1000000\
+						)\
+					);\
 					\
 					if (\
 						(THIS->_CLICK_BUTTON == __CMT_REPORT_BIT__) && \
@@ -301,7 +306,7 @@
 #define LOCALMACRO__CMT_CONSOLE__FOCUS_EVENT(FOCUSED, KIND) \
 	do\
 	{\
-		const int	__CMT_FOCUS__ = (FOCUSED) ? 1 : 0;\
+		const int	__CMT_FOCUS__ = !!(FOCUSED);\
 		\
 		if (THIS->_FOCUS == __CMT_FOCUS__)\
 			break ;\
@@ -338,7 +343,7 @@
 				THIS->EVENT.ON_MOVE(__CMT_MOVED_X__, __CMT_MOVED_Y__);\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* DECODE THE FIRST EVENT IN _IN_DATA.                                        *|
@@ -396,11 +401,11 @@
 			\
 			if (__CMT_SIGNAL__)\
 			{\
-				LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(1)\
-				LOCALMACRO__CMT_CONSOLE__LOOK_RESTORE\
+				LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(1);\
+				LOCALMACRO__CMT_CONSOLE__LOOK_RESTORE();\
 				raise(__CMT_SIGNAL__);\
-				LOCALMACRO__CMT_CONSOLE__LOOK_APPLY\
-				LOCALMACRO__CMT_CONSOLE__RAW_ENTER(1)\
+				LOCALMACRO__CMT_CONSOLE__LOOK_APPLY();\
+				LOCALMACRO__CMT_CONSOLE__RAW_ENTER(1);\
 			}\
 			\
 			break ;\
@@ -419,7 +424,7 @@
 						LOCALMACRO__CMT_CONSOLE__VK_ESCAPE, \
 						(unsigned)0X1B, \
 						KIND\
-					)\
+					);\
 				}\
 				\
 				break ;\
@@ -474,8 +479,7 @@
 							__CMT_X10_X__, \
 							__CMT_X10_Y__, \
 							(\
-								(__CMT_X10_CODE__ & (unsigned)3) != \
-								(unsigned)3\
+								(__CMT_X10_CODE__ & (unsigned)3) != (unsigned)3\
 							) || (__CMT_X10_CODE__ & (unsigned)96), \
 							KIND\
 						)\
@@ -559,7 +563,7 @@
 							(__CMT_P__[2] - (unsigned long)1) : \
 							(unsigned long)0,\
 							(__CMT_FINAL__ == (unsigned int)'M'), KIND\
-						)\
+						);\
 					}\
 					\
 					break ;\
@@ -574,61 +578,61 @@
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_UP, (unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('B'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_DOWN, (unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('C'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_RIGHT, \
 							(unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('D'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_LEFT, (unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('E'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_CLEAR, \
 							(unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('H'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_HOME, (unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('F'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_END, (unsigned)0, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('Z'):\
 					{\
 						LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 							LOCALMACRO__CMT_CONSOLE__VK_TAB, \
 							(unsigned)0X09, KIND\
-						)\
-						break ;\
+						);\
 					}\
+					break ;\
 					case ('P'):\
 					case ('Q'):\
 					case ('R'):\
@@ -640,34 +644,38 @@
 							(__CMT_N__ < 2) || \
 							(__CMT_P__[0] == (unsigned long)1)\
 						)\
+						{\
 							LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 								LOCALMACRO__CMT_CONSOLE__VK_F1 + \
 									(__CMT_FINAL__ - (unsigned int)'P'),\
 								(unsigned)0, KIND\
-							)\
-						break ;\
+							);\
+						}\
 					}\
+					break ;\
 					case ('I'):\
 					{\
-						LOCALMACRO__CMT_CONSOLE__FOCUS_EVENT(1, KIND)\
-						break ;\
+						LOCALMACRO__CMT_CONSOLE__FOCUS_EVENT(1, KIND);\
 					}\
+					break ;\
 					case ('O'):\
 					{\
-						LOCALMACRO__CMT_CONSOLE__FOCUS_EVENT(0, KIND)\
-						break ;\
+						LOCALMACRO__CMT_CONSOLE__FOCUS_EVENT(0, KIND);\
 					}\
+					break ;\
 					case ('t'):\
 					{\
 						if (\
 							(__CMT_P__[0] == (unsigned long)3) && \
 							(__CMT_N__ >= 3)\
 						)\
+						{\
 							LOCALMACRO__CMT_CONSOLE__MOVE_EVENT(\
 								__CMT_P__[1], __CMT_P__[2]\
-							)\
-						break ;\
+							);\
+						}\
 					}\
+					break ;\
 					case ('~'):\
 					{\
 						const unsigned long	__CMT_TILDE__ = __CMT_P__[0];\
@@ -689,58 +697,70 @@
 							(__CMT_TILDE__ == (unsigned long)4) || \
 							(__CMT_TILDE__ == (unsigned long)8)\
 						)\
+						{\
 							__CMT_TILDE_KEY__ = \
 								LOCALMACRO__CMT_CONSOLE__VK_END;\
+						}\
 						else if (__CMT_TILDE__ == (unsigned long)5)\
+						{\
 							__CMT_TILDE_KEY__ = \
 								LOCALMACRO__CMT_CONSOLE__VK_PRIOR;\
+						}\
 						else if (__CMT_TILDE__ == (unsigned long)6)\
+						{\
 							__CMT_TILDE_KEY__ = \
 								LOCALMACRO__CMT_CONSOLE__VK_NEXT;\
+						}\
 						else if (\
 							(__CMT_TILDE__ >= (unsigned long)11) && \
 							(__CMT_TILDE__ <= (unsigned long)15)\
 						)\
+						{\
 							__CMT_TILDE_KEY__ = (\
 								LOCALMACRO__CMT_CONSOLE__VK_F1 + \
 								(unsigned int)(\
 									__CMT_TILDE__ - (unsigned long)11\
 								)\
 							);\
+						}\
 						else if (\
 							(__CMT_TILDE__ >= (unsigned long)17) && \
 							(__CMT_TILDE__ <= (unsigned long)21)\
 						)\
+						{\
 							__CMT_TILDE_KEY__ = (\
 								LOCALMACRO__CMT_CONSOLE__VK_F1 + \
 								(unsigned)5 + (unsigned int)(\
 									__CMT_TILDE__ - (unsigned long)17\
 								)\
 							);\
+						}\
 						else if (\
 							(__CMT_TILDE__ >= (unsigned long)23) && \
 							(__CMT_TILDE__ <= (unsigned long)24)\
 						)\
+						{\
 							__CMT_TILDE_KEY__ = (\
 								LOCALMACRO__CMT_CONSOLE__VK_F1 + \
 								(unsigned)10 + (unsigned int)(\
 									__CMT_TILDE__ - (unsigned long)23\
 								)\
 							);\
+						}\
 						\
 						if (__CMT_TILDE_KEY__)\
+						{\
 							LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 								__CMT_TILDE_KEY__, (unsigned)0, KIND\
-							)\
-						\
-						break ;\
+							);\
+						}\
 					}\
+					break ;\
 					default:\
 						break ;\
 				}\
-				\
-				break ;\
 			}\
+			break ;\
 			\
 			if (__CMT_SECOND__ == (unsigned int)'O')\
 			{\
@@ -790,7 +810,7 @@
 				\
 				LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 					__CMT_SS3_KEY__, __CMT_SS3_CHAR__, KIND\
-				)\
+				);\
 				break ;\
 			}\
 			\
@@ -855,7 +875,7 @@
 			if (__CMT_SECOND__ == (unsigned)0X1B)\
 				LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 					LOCALMACRO__CMT_CONSOLE__VK_ESCAPE, (unsigned)0X1B, KIND\
-				)\
+				);\
 			\
 			break ;\
 		}\
@@ -918,7 +938,7 @@
 				(USED) = (unsigned)1;\
 				LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 					(unsigned)0, __CMT_LEAD__, KIND\
-				)\
+				);\
 				break ;\
 			}\
 			\
@@ -929,64 +949,88 @@
 			\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				(unsigned)0, (unsigned int)__CMT_UTF8_POINT__, KIND\
-			)\
+			);\
 			break ;\
 		}\
 		\
-		(USED) = 1U;\
+		(USED) = (unsigned)1;\
 		\
 		if (\
 			(__CMT_LEAD__ == (unsigned)0X0D) || \
 			(__CMT_LEAD__ == (unsigned)0X0A)\
 		)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				LOCALMACRO__CMT_CONSOLE__VK_RETURN, (unsigned)0X0D, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ == (unsigned)0X09)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				LOCALMACRO__CMT_CONSOLE__VK_TAB, (unsigned)0X09, KIND\
-			)\
+			);\
+		}\
 		else if (\
 			(__CMT_LEAD__ == (unsigned)0X7F) || \
 			(__CMT_LEAD__ == (unsigned)0X08)\
 		)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				LOCALMACRO__CMT_CONSOLE__VK_BACK, (unsigned)0X08, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ == (unsigned)0X00)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				LOCALMACRO__CMT_CONSOLE__VK_SPACE, (unsigned)0, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ <= (unsigned)0X1A)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				(unsigned)0X40 + __CMT_LEAD__, __CMT_LEAD__, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ == (unsigned)0X1C)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				(unsigned)0XDC, __CMT_LEAD__, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ == (unsigned)0X1D)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				(unsigned)0XDD, __CMT_LEAD__, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ == (unsigned)0X1E)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				(unsigned)0X36, __CMT_LEAD__, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ == (unsigned)0X1F)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				(unsigned)0XBD, __CMT_LEAD__, KIND\
-			)\
+			);\
+		}\
 		else if (__CMT_LEAD__ < (unsigned)0X7F)\
+		{\
 			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
 				LOCALMACRO__CMT_CONSOLE__VK_OF(__CMT_LEAD__), \
 				__CMT_LEAD__, \
 				KIND\
-			)\
+			);\
+		}\
 		else\
-			LOCALMACRO__CMT_CONSOLE__KEY_EVENT((unsigned)0, __CMT_LEAD__, KIND)\
+		{\
+			LOCALMACRO__CMT_CONSOLE__KEY_EVENT(\
+				(unsigned)0, __CMT_LEAD__, KIND\
+			);\
+		}\
 	}\
-	while (0);
+	while (0)
 
 /******************************************************************************\
 |* THE LOOP EVERY INPUT.WAIT.* RUNS. IT PUMPS EVENTS (FIRING THE CALLBACKS)   *|
@@ -1010,23 +1054,23 @@
 		if (!THIS->_INPUT)\
 			break ; /* NO KEYBOARD: NOTHING TO WAIT FOR, JUST LIKE WINDOWS */\
 		\
-		LOCALMACRO__CMT_CONSOLE__ENTER\
-		LOCALMACRO__CMT_CONSOLE__SETTLE\
-		LOCALMACRO__CMT_CONSOLE__RAW_ENTER(1)\
+		LOCALMACRO__CMT_CONSOLE__ENTER();\
+		LOCALMACRO__CMT_CONSOLE__SETTLE();\
+		LOCALMACRO__CMT_CONSOLE__RAW_ENTER(1);\
 		\
 		if (!THIS->_RAW)\
 			break ;\
 		\
 		if (THIS->EVENT.ON_MOVE && THIS->_ACTIVE)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[13t")\
-			LOCALMACRO__CMT_CONSOLE__OUT_FLUSH\
+			LOCALMACRO__CMT_CONSOLE__OUT_TEXT("\033[13t");\
+			LOCALMACRO__CMT_CONSOLE__OUT_FLUSH();\
 		}\
 		\
 		while (1)\
 		{\
 			KIND = LOCALMACRO__CMT_CONSOLE__EVENT_NONE;\
-			LOCALMACRO__CMT_CONSOLE__SYNC_SIZE\
+			LOCALMACRO__CMT_CONSOLE__SYNC_SIZE();\
 			\
 			if (\
 				(THIS->GET.WIDTH != THIS->_EVENT_W) || \
@@ -1048,7 +1092,7 @@
 			{\
 				LOCALMACRO__CMT_CONSOLE__DECODE(\
 					__CMT_WAIT_USED__, KIND, __CMT_WAIT_FORCE__\
-				)\
+				);\
 				\
 				if (__CMT_WAIT_USED__)\
 				{\
@@ -1062,8 +1106,11 @@
 						__CMT_WAIT_MOVE__ < THIS->_IN_FILL;\
 						++__CMT_WAIT_MOVE__\
 					)\
-						THIS->_IN_DATA[__CMT_WAIT_MOVE__ - __CMT_WAIT_USED__] = \
-							THIS->_IN_DATA[__CMT_WAIT_MOVE__];\
+					{\
+						THIS->_IN_DATA[\
+							__CMT_WAIT_MOVE__ - __CMT_WAIT_USED__\
+						] = THIS->_IN_DATA[__CMT_WAIT_MOVE__];\
+					}\
 					\
 					THIS->_IN_FILL -= __CMT_WAIT_USED__;\
 					__CMT_WAIT_FORCE__ = 0;\
@@ -1083,9 +1130,10 @@
 				continue ;\
 			}\
 			\
-			LOCALMACRO__CMT_CONSOLE__INPUT_READY(\
-				THIS->_IN_FILL ? 30 : 100, __CMT_WAIT_READY__\
-			)\
+			if (THIS->_IN_FILL)\
+				LOCALMACRO__CMT_CONSOLE__INPUT_READY(30, __CMT_WAIT_READY__);\
+			else\
+				LOCALMACRO__CMT_CONSOLE__INPUT_READY(100, __CMT_WAIT_READY__);\
 			\
 			if (__CMT_WAIT_READY__ < 0)\
 				break ;\
@@ -1099,7 +1147,8 @@
 			}\
 			\
 			__CMT_WAIT_GOT__ = (long)read(\
-				THIS->_IN_FD, THIS->_IN_DATA + THIS->_IN_FILL,\
+				THIS->_IN_FD, \
+				THIS->_IN_DATA + THIS->_IN_FILL, \
 				(size_t)(sizeof(THIS->_IN_DATA) - THIS->_IN_FILL)\
 			);\
 			\
@@ -1112,7 +1161,7 @@
 		}\
 		\
 		if (!__CMT_WAIT_WAS_RAW__)\
-			LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(1)\
+			LOCALMACRO__CMT_CONSOLE__RAW_LEAVE(1);\
 	}\
 	while (0);
 

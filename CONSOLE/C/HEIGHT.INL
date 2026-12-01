@@ -5,7 +5,7 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_HEIGHT \
 	void\
-		CONSOLE_HEIGHT(struct s_console *const THIS, unsigned int HEIGHT_VALUE)
+		CONSOLE_HEIGHT(struct S_CONSOLE *const THIS, unsigned int HEIGHT_VALUE)
 #define FUNCTION_HEADER__console_height \
 	void\
 		console_height(\
@@ -14,7 +14,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_HEIGHT \
 	CONSOLE_HEIGHT(THIS, HEIGHT_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	unsigned int		HEIGHT_VALUE;
 #define FUNCTION_HEADER__console_height \
 	console_height(__this__, HEIGHT_VALUE)\
@@ -25,7 +25,7 @@
 #define LOCALFUNCTION__CONSOLE_HEIGHT \
 	FUNCTION_HEADER__CONSOLE_HEIGHT \
 	{\
-		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT(HEIGHT_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_height \
@@ -34,7 +34,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT(HEIGHT_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

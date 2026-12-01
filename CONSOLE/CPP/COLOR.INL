@@ -8,7 +8,7 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__COLOR_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__COLOR_CONTENT(COLOR_VALUE);\
 		\
 		return (THIS);\
 	}\

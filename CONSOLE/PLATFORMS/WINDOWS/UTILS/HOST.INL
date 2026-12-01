@@ -1,5 +1,7 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
 #define LOCALMACRO__CMT_CONSOLE__IS_TERMINAL(RESULT) \
@@ -19,7 +21,7 @@
 		)\
 			(RESULT) = TRUE;\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__NEED_VT(RESULT) \
 	do\
@@ -46,7 +48,7 @@
 			) != 0\
 		);\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__VT_RESIZE(COLUMNS, ROWS) \
 	do\
@@ -100,7 +102,7 @@
 			(unsigned long)__CMT_AT__, &__CMT_OUT__, (PTR)0\
 		);\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

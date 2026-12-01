@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/08/02 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/05 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -556,6 +556,14 @@
 /******* """"""""""""""""""""""""""
  * #define EXTERN_C_START
  * #define EXTERN_C_END
+ */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_VARIABLE(NAME)
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_NOW
+ * #define CMT_LINK_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -2535,22 +2543,11 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
-#undef GLOBALCONSTRUCTOR__CPU
-#define GLOBALCONSTRUCTOR__CPU \
+#define LOCALSETUP__CPU \
 	do\
 	{\
 		if (CPU_VERSION[0] == ' ')\
@@ -2563,9 +2560,6 @@ EXTERN_C_END
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -2582,7 +2576,8 @@ EXTERN_C_END
 /* ********************* [^] METAWARE HIGH C LINKER [^] ********************* */
 
 #define LOCALLINKER__CPU_VERSION \
-	char	CPU_VERSION[LOCALMACRO__GLOBAL_SIZE] = " ";
+	LINK_VARIABLE(CPU_VERSION) char\
+		CPU_VERSION[LOCALMACRO__GLOBAL_SIZE] = " ";
 
 #ifndef KNR_STYLE /* STANDARD C */
 #define LOCALLINKER__CPU \
@@ -2602,27 +2597,30 @@ EXTERN_C_END
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
+#define LOCALLINKER__CPU_SETUP LINK_SETUP(CPU, LOCALSETUP__CPU)
 
+#ifdef CMT_LINK_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__CPU
+LOCALLINKER__CPU_SETUP
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_NOW */
 
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__CPU
-#define GLOBALLINKER__CPU LOCALLINKER__CPU
+#define GLOBALLINKER__CPU \
+	LOCALLINKER__CPU \
+	LOCALLINKER__CPU_SETUP
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_AT_MAIN */
 
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__CPU
+#define GLOBALSETUP__CPU CMT_CALL_SETUP(CPU)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

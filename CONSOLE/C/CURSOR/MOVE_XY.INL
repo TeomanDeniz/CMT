@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_CURSOR_MOVE_XY \
 	void\
 		CONSOLE_CURSOR_MOVE_XY(\
-			struct s_console *const THIS, int X_VALUE, int Y_VALUE\
+			struct S_CONSOLE *const THIS, int X_VALUE, int Y_VALUE\
 		)
 #define FUNCTION_HEADER__console_cursor_move_xy \
 	void\
@@ -16,7 +16,7 @@
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_CURSOR_MOVE_XY \
 	CONSOLE_CURSOR_MOVE_XY(THIS, X_VALUE, Y_VALUE)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	int					X_VALUE;\
 	int					Y_VALUE;
 #define FUNCTION_HEADER__console_cursor_move_xy \
@@ -29,7 +29,7 @@
 #define LOCALFUNCTION__CONSOLE_CURSOR_MOVE_XY \
 	FUNCTION_HEADER__CONSOLE_CURSOR_MOVE_XY \
 	{\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_XY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_XY_CONTENT(X_VALUE, Y_VALUE);\
 	}\
 	\
 	FUNCTION_HEADER__console_cursor_move_xy \
@@ -38,7 +38,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_XY_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_XY_CONTENT(X_VALUE, Y_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

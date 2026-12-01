@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/04/25 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/14 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -396,6 +396,15 @@
  * typedef	VAR;
  * typedef	var;
  */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_SETUP(NAME, CODE)
+ * #define LINK_SETDOWN(NAME, CODE)
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
+ * #define CMT_CALL_SETDOWN(NAME)
+ */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 /* ***************************** [v] STRUCT [v] ***************************** */
@@ -522,24 +531,12 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
-#undef GLOBALCONSTRUCTOR__TRY_CATCH
-#undef GLOBALDESTRUCTOR__TRY_CATCH
 
-#define GLOBALCONSTRUCTOR__TRY_CATCH \
+#define LOCALSETUP__TRY_CATCH \
 	do\
 	{\
 		G__TRY_CATCH_BUFFER__ = \
@@ -549,7 +546,7 @@ EXTERN_C_END
 	}\
 	while (0);
 
-#define GLOBALDESTRUCTOR__TRY_CATCH \
+#define LOCALSETDOWN__TRY_CATCH \
 	do\
 	{\
 		if (G__TRY_CATCH_BUFFER__)\
@@ -560,9 +557,6 @@ EXTERN_C_END
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
 
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
@@ -579,27 +573,41 @@ EXTERN_C_END
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
+#define LOCALLINKER__TRY_CATCH_SETUP \
+	LINK_SETUP(TRY_CATCH, LOCALSETUP__TRY_CATCH)
 
+#define LOCALLINKER__TRY_CATCH_SETDOWN \
+	LINK_SETDOWN(TRY_CATCH, LOCALSETDOWN__TRY_CATCH)
+
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__TRY_CATCH
+LOCALLINKER__TRY_CATCH_SETUP
+LOCALLINKER__TRY_CATCH_SETDOWN
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
 
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__TRY_CATCH
-#define GLOBALLINKER__TRY_CATCH LOCALLINKER__TRY_CATCH
+#define GLOBALLINKER__TRY_CATCH \
+	LOCALLINKER__TRY_CATCH \
+	LOCALLINKER__TRY_CATCH_SETUP \
+	LOCALLINKER__TRY_CATCH_SETDOWN
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__TRY_CATCH
+#define GLOBALSETUP__TRY_CATCH CMT_CALL_SETUP(TRY_CATCH)
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETDOWN__TRY_CATCH
+#define GLOBALSETDOWN__TRY_CATCH CMT_CALL_SETDOWN(TRY_CATCH)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

@@ -4,16 +4,25 @@
 #endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CURVE_CONTENT \
-	LOCALMACRO__CMT_CONSOLE__ENTER_AT\
-	LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN\
-	\
+#define LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CURVE_CONTENT(\
+	___CHARACTER___, \
+	___COLOR_VALUE___, \
+	___START_X___, \
+	___START_Y___, \
+	___END_X___, \
+	___END_Y___, \
+	___CURVE_START___, \
+	___CURVE_END___\
+) \
 	do\
 	{\
-		const double	__CMT_CURVE_AX__ = (double)(long)(START_X);\
-		const double	__CMT_CURVE_AY__ = (double)(long)(START_Y);\
-		const double	__CMT_CURVE_DX__ = (double)(long)(END_X);\
-		const double	__CMT_CURVE_DY__ = (double)(long)(END_Y);\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
+		\
+		const double	__CMT_CURVE_AX__ = (double)(long)(___START_X___);\
+		const double	__CMT_CURVE_AY__ = (double)(long)(___START_Y___);\
+		const double	__CMT_CURVE_DX__ = (double)(long)(___END_X___);\
+		const double	__CMT_CURVE_DY__ = (double)(long)(___END_Y___);\
 		const double	__CMT_CURVE_VX__ = __CMT_CURVE_DX__ - __CMT_CURVE_AX__;\
 		const double	__CMT_CURVE_VY__ = __CMT_CURVE_DY__ - __CMT_CURVE_AY__;\
 		double			__CMT_CURVE_LENGTH__;\
@@ -37,14 +46,22 @@
 		\
 		__CMT_CURVE_NX__ = -(__CMT_CURVE_VY__ / __CMT_CURVE_LENGTH__);\
 		__CMT_CURVE_NY__ = (__CMT_CURVE_VX__ / __CMT_CURVE_LENGTH__);\
-		__CMT_CURVE_BX__ = __CMT_CURVE_AX__ + (__CMT_CURVE_VX__ / 3.0) + \
-			(__CMT_CURVE_NX__ * (double)(CURVE_START));\
-		__CMT_CURVE_BY__ = __CMT_CURVE_AY__ + (__CMT_CURVE_VY__ / 3.0) + \
-			(__CMT_CURVE_NY__ * (double)(CURVE_START));\
-		__CMT_CURVE_CX__ = __CMT_CURVE_DX__ - (__CMT_CURVE_VX__ / 3.0) + \
-			(__CMT_CURVE_NX__ * (double)(CURVE_END));\
-		__CMT_CURVE_CY__ = __CMT_CURVE_DY__ - (__CMT_CURVE_VY__ / 3.0) + \
-			(__CMT_CURVE_NY__ * (double)(CURVE_END));\
+		__CMT_CURVE_BX__ = (\
+			__CMT_CURVE_AX__ + (__CMT_CURVE_VX__ / 3.0) + \
+			(__CMT_CURVE_NX__ * (double)(___CURVE_START___))\
+		);\
+		__CMT_CURVE_BY__ = (\
+			__CMT_CURVE_AY__ + (__CMT_CURVE_VY__ / 3.0) + \
+			(__CMT_CURVE_NY__ * (double)(___CURVE_START___))\
+		);\
+		__CMT_CURVE_CX__ = (\
+			__CMT_CURVE_DX__ - (__CMT_CURVE_VX__ / 3.0) + \
+			(__CMT_CURVE_NX__ * (double)(___CURVE_END___))\
+		);\
+		__CMT_CURVE_CY__ = (\
+			__CMT_CURVE_DY__ - (__CMT_CURVE_VY__ / 3.0) + \
+			(__CMT_CURVE_NY__ * (double)(___CURVE_END___))\
+		);\
 		__CMT_CURVE_STEPS__ = (long)(__CMT_CURVE_LENGTH__ * 4.0) + (long)8;\
 		\
 		for (\
@@ -66,7 +83,8 @@
 				__CMT_CURVE_T__ * __CMT_CURVE_T__ * __CMT_CURVE_T__;\
 			\
 			LOCALMACRO__CMT_CONSOLE__PLOT(\
-				CHARACTER, COLOR_VALUE, \
+				(___CHARACTER___), \
+				(___COLOR_VALUE___), \
 				(long)(\
 					(\
 						(__CMT_CURVE_W0__ * __CMT_CURVE_AX__) + \
@@ -85,10 +103,10 @@
 				)\
 			);\
 		}\
+		\
+		LOCALMACRO__CMT_CONSOLE__BATCH_END();\
 	}\
-	while (0);\
-	\
-	LOCALMACRO__CMT_CONSOLE__BATCH_END
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

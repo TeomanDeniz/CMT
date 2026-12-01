@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_IMPORT \
 	void\
-		CONSOLE_IMPORT(struct s_console *const THIS, PTR DATA)
+		CONSOLE_IMPORT(struct S_CONSOLE *const THIS, PTR DATA)
 #define FUNCTION_HEADER__console_import \
 	void\
 		console_import(struct s_console *const __this__, ptr DATA)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_IMPORT \
 	CONSOLE_IMPORT(THIS, DATA)\
-	struct s_console	*const THIS;\
+	struct S_CONSOLE	*const THIS;\
 	PTR					DATA;
 #define FUNCTION_HEADER__console_import \
 	console_import(__this__, DATA)\
@@ -23,7 +23,7 @@
 #define LOCALFUNCTION__CONSOLE_IMPORT \
 	FUNCTION_HEADER__CONSOLE_IMPORT \
 	{\
-		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT(DATA);\
 	}\
 	\
 	FUNCTION_HEADER__console_import \
@@ -32,7 +32,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT(DATA);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

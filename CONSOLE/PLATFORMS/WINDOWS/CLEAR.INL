@@ -1,26 +1,32 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__CLEAR_CONTENT \
-	const unsigned short	ATTRIBUTE =\
-		LOCALMACRO__CMT_CONSOLE__ATTRIBUTE (THIS->GET.COLOR);\
-	const unsigned long		CELLS =\
-		(unsigned long)THIS->GET.WIDTH * (unsigned long)THIS->GET.HEIGHT;\
-	struct S_COORD			ORIGIN;\
-	unsigned long			WRITTEN;\
-	\
-	ORIGIN.X = 0;\
-	ORIGIN.Y = 0;\
-	KERNEL32.FillConsoleOutputCharacterA(\
-		THIS->_OUT_HANDLE, ' ', CELLS, ORIGIN, &WRITTEN\
-	);\
-	KERNEL32.FillConsoleOutputAttribute(\
-		THIS->_OUT_HANDLE, ATTRIBUTE, CELLS, ORIGIN, &WRITTEN\
-	);\
-	KERNEL32.SetConsoleCursorPosition(THIS->_OUT_HANDLE, ORIGIN);\
-	OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = 0;\
-	OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = 0;
+#define LOCALMACRO__CMT_CONSOLE__CLEAR_CONTENT() \
+	do\
+	{\
+		const unsigned short	ATTRIBUTE = \
+			LOCALMACRO__CMT_CONSOLE__ATTRIBUTE (THIS->GET.COLOR);\
+		const unsigned long		CELLS = \
+			(unsigned long)THIS->GET.WIDTH * (unsigned long)THIS->GET.HEIGHT;\
+		struct S_COORD			ORIGIN;\
+		unsigned long			WRITTEN;\
+		\
+		ORIGIN.X = 0;\
+		ORIGIN.Y = 0;\
+		KERNEL32.FillConsoleOutputCharacterA(\
+			THIS->_OUT_HANDLE, ' ', CELLS, ORIGIN, &WRITTEN\
+		);\
+		KERNEL32.FillConsoleOutputAttribute(\
+			THIS->_OUT_HANDLE, ATTRIBUTE, CELLS, ORIGIN, &WRITTEN\
+		);\
+		KERNEL32.SetConsoleCursorPosition(THIS->_OUT_HANDLE, ORIGIN);\
+		OBJECT__INITIALIZE (THIS->GET.CURSOR.X, int) = 0;\
+		OBJECT__INITIALIZE (THIS->GET.CURSOR.Y, int) = 0;\
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

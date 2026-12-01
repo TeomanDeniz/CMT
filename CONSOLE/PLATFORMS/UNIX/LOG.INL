@@ -10,33 +10,37 @@
 |* REDIRECTED LOG IS PLAIN TEXT WITH NO ESCAPE CODES IN IT.                   *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__LOG_CONTENT \
-	const unsigned char	*__CMT_LOG__ = (const unsigned char *)(STRING);\
-	\
-	if (__CMT_LOG__)\
+#define LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(___STRING___) \
+	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN\
+		const unsigned char	*__CMT_LOG__ = (const unsigned char *)(___STRING___);\
 		\
-		if (!THIS->_ACTIVE)\
+		if (__CMT_LOG__)\
 		{\
-			const unsigned char	*__CMT_LOG_RAW__ = __CMT_LOG__;\
+			LOCALMACRO__CMT_CONSOLE__ENTER();\
+			LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 			\
-			while (*__CMT_LOG_RAW__)\
+			if (!THIS->_ACTIVE)\
 			{\
-				LOCALMACRO__CMT_CONSOLE__OUT_BYTE(*__CMT_LOG_RAW__)\
-				++__CMT_LOG_RAW__;\
+				const unsigned char	*__CMT_LOG_RAW__ = __CMT_LOG__;\
+				\
+				while (*__CMT_LOG_RAW__)\
+				{\
+					LOCALMACRO__CMT_CONSOLE__OUT_BYTE(*__CMT_LOG_RAW__);\
+					++__CMT_LOG_RAW__;\
+				}\
 			}\
+			\
+			while (*__CMT_LOG__)\
+			{\
+				LOCALMACRO__CMT_CONSOLE__FEED(*__CMT_LOG__);\
+				++__CMT_LOG__;\
+			}\
+			\
+			LOCALMACRO__CMT_CONSOLE__BATCH_END();\
 		}\
-		\
-		while (*__CMT_LOG__)\
-		{\
-			LOCALMACRO__CMT_CONSOLE__FEED(*__CMT_LOG__)\
-			++__CMT_LOG__;\
-		}\
-		\
-		LOCALMACRO__CMT_CONSOLE__BATCH_END\
-	}
+	}\
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

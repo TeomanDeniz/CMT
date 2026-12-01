@@ -8,7 +8,7 @@
 	{\
 		cmt::CONSOLE	*THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT(DATA);\
 		\
 		return (THIS);\
 	}\

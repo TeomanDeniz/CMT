@@ -437,7 +437,7 @@ union U_CONSOLE_STORAGE
 
 /* **************************** [v] EXTERNS [v] ***************************** */
 #ifndef KNR_STYLE /* STANDARD C */
-extern void	CONSOLE_INIT(struct S_CONSOLE *);
+extern void	CONSOLE_INIT(struct S_CONSOLE *const);
 extern void	CONSOLE_DESTROY(struct S_CONSOLE *);
 extern void	CONSOLE_LOG(struct S_CONSOLE *, char *);
 extern void	CONSOLE_WARNING(struct S_CONSOLE *, char *);
@@ -631,7 +631,7 @@ extern char	*CONSOLE_GET_LINE(\
 extern char	**CONSOLE_GET_AREA(\
 	struct S_CONSOLE *, unsigned int, unsigned int, unsigned int, unsigned int\
 );
-extern void	console_init(struct s_console *);
+extern void	console_init(struct s_console *const);
 extern void	console_destroy(struct s_console *);
 extern void	console_log(struct s_console *, char *);
 extern void	console_warning(struct s_console *, char *);

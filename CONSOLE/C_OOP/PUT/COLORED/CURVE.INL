@@ -6,26 +6,26 @@
 #define FUNCTION_HEADER__CMT_CONSOLE_C_OOP__PUT_COLORED_CURVE \
 	OBJECT CMT_CONSOLE\
 		*CMT_CONSOLE_C_OOP__PUT_COLORED_CURVE(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y,\
-			float CURVE_START,\
+			char CHARACTER, \
+			unsigned int COLOR_VALUE, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
+			unsigned int END_Y, \
+			float CURVE_START, \
 			float CURVE_END\
 		)
 #else /* K&R */
 #define FUNCTION_HEADER__CMT_CONSOLE_C_OOP__PUT_COLORED_CURVE \
 	OBJECT CMT_CONSOLE\
 		*CMT_CONSOLE_C_OOP__PUT_COLORED_CURVE(\
-			CHARACTER,\
-			COLOR_VALUE,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y,\
-			CURVE_START,\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			CURVE_START, \
 			CURVE_END\
 		)\
 		char			CHARACTER;\
@@ -43,7 +43,16 @@
 	{\
 		OBJECT__CONNECT (CMT_CONSOLE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CURVE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CURVE_CONTENT(\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y, \
+			CURVE_START, \
+			CURVE_END\
+		);\
 		\
 		return (THIS);\
 	}

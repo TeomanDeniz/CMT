@@ -1,5 +1,7 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
 /******************************************************************************\
@@ -79,9 +81,11 @@
 				(KIND) = LOCALMACRO__CMT_CONSOLE__EVENT_MOUSE_ACTION;\
 			\
 			if (THIS->EVENT.ON_MOUSE)\
+			{\
 				THIS->EVENT.ON_MOUSE(\
 					__CMT_MOUSE__, __CMT_MOUSE_X__, __CMT_MOUSE_Y__\
 				);\
+			}\
 		}\
 		else if ((RECORD).EVENT_TYPE == LOCALMACRO__CMT_CONSOLE__RECORD_RESIZE)\
 		{\
@@ -112,9 +116,9 @@
 		else\
 			(KIND) = LOCALMACRO__CMT_CONSOLE__EVENT_OTHER;\
 	}\
-	while (0);
+	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__TRACK_MOVE \
+#define LOCALMACRO__CMT_CONSOLE__TRACK_MOVE() \
 	do\
 	{\
 		PTR				__CMT_MOVE_WINDOW__ = KERNEL32.GetConsoleWindow();\
@@ -136,14 +140,16 @@
 					(int)__CMT_MOVE_BOUNDS__.TOP;\
 				\
 				if (THIS->EVENT.ON_MOVE)\
+				{\
 					THIS->EVENT.ON_MOVE(\
 						(int)__CMT_MOVE_BOUNDS__.LEFT,\
 						(int)__CMT_MOVE_BOUNDS__.TOP\
 					);\
+				}\
 			}\
 		}\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

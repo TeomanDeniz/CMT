@@ -1,5 +1,7 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
 /******************************************************************************\
@@ -37,7 +39,7 @@
 #define LOCALMACRO__CMT_CONSOLE__VALID(HANDLE) \
 	((HANDLE) && ((HANDLE) != LOCALMACRO__CMT_CONSOLE__INVALID_HANDLE))
 
-#define LOCALMACRO__CMT_CONSOLE__REOPEN \
+#define LOCALMACRO__CMT_CONSOLE__REOPEN() \
 	do\
 	{\
 		if (!KERNEL32.CreateFileA)\
@@ -62,7 +64,7 @@
 			(unsigned long)0, (PTR)0\
 		);\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__PROBE(RESULT) \
 	do\
@@ -77,9 +79,9 @@
 			)\
 		);\
 	}\
-	while (0);
+	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__ATTACH \
+#define LOCALMACRO__CMT_CONSOLE__ATTACH() \
 	do\
 	{\
 		BOOLEAN	__CMT_OK__ = FALSE;\
@@ -97,7 +99,7 @@
 			KERNEL32.GetStdHandle(LOCALMACRO__CMT_CONSOLE__STD_OUTPUT);\
 		THIS->_IN_HANDLE = \
 			KERNEL32.GetStdHandle(LOCALMACRO__CMT_CONSOLE__STD_INPUT);\
-		LOCALMACRO__CMT_CONSOLE__PROBE(__CMT_OK__)\
+		LOCALMACRO__CMT_CONSOLE__PROBE(__CMT_OK__);\
 		\
 		if (!__CMT_OK__ && KERNEL32.AttachConsole)\
 		{\
@@ -107,8 +109,8 @@
 				)\
 			)\
 			{\
-				LOCALMACRO__CMT_CONSOLE__REOPEN\
-				LOCALMACRO__CMT_CONSOLE__PROBE(__CMT_OK__)\
+				LOCALMACRO__CMT_CONSOLE__REOPEN();\
+				LOCALMACRO__CMT_CONSOLE__PROBE(__CMT_OK__);\
 			}\
 		}\
 		\
@@ -116,8 +118,8 @@
 		{\
 			if (KERNEL32.AllocConsole())\
 			{\
-				LOCALMACRO__CMT_CONSOLE__REOPEN\
-				LOCALMACRO__CMT_CONSOLE__PROBE(__CMT_OK__)\
+				LOCALMACRO__CMT_CONSOLE__REOPEN();\
+				LOCALMACRO__CMT_CONSOLE__PROBE(__CMT_OK__);\
 				\
 				if (__CMT_OK__)\
 					OBJECT__INITIALIZE (THIS->_OWNED, BOOLEAN) = TRUE;\
@@ -130,9 +132,9 @@
 		OBJECT__INITIALIZE (THIS->_ACTIVE, BOOLEAN) = TRUE;\
 		OBJECT__INITIALIZE (THIS->GET.ACTIVE, BOOLEAN) = TRUE;\
 	}\
-	while (0);
+	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__DETACH \
+#define LOCALMACRO__CMT_CONSOLE__DETACH() \
 	do\
 	{\
 		if (THIS->_OWNED && KERNEL32.FreeConsole)\
@@ -141,7 +143,7 @@
 		OBJECT__INITIALIZE (THIS->_OWNED, BOOLEAN) = FALSE;\
 		OBJECT__INITIALIZE (THIS->_ACTIVE, BOOLEAN) = FALSE;\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

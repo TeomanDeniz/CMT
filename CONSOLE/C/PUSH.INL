@@ -5,14 +5,14 @@
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__CONSOLE_PUSH \
 	void\
-		CONSOLE_PUSH(struct s_console *const THIS)
+		CONSOLE_PUSH(struct S_CONSOLE *const THIS)
 #define FUNCTION_HEADER__console_push \
 	void\
 		console_push(struct s_console *const __this__)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_PUSH \
 	CONSOLE_PUSH(THIS)\
-	struct s_console	*const THIS;
+	struct S_CONSOLE	*const THIS;
 #define FUNCTION_HEADER__console_push \
 	console_push(__this__)\
 	struct s_console	*const __this__;
@@ -21,7 +21,7 @@
 #define LOCALFUNCTION__CONSOLE_PUSH \
 	FUNCTION_HEADER__CONSOLE_PUSH \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT();\
 	}\
 	\
 	FUNCTION_HEADER__console_push \
@@ -30,7 +30,7 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT();\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

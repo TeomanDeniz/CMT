@@ -6,22 +6,22 @@
 #define FUNCTION_HEADER__CMT_CONSOLE_C_OOP__PUT_COLORED_CIRCLE \
 	OBJECT CMT_CONSOLE\
 		*CMT_CONSOLE_C_OOP__PUT_COLORED_CIRCLE(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
+			char CHARACTER, \
+			unsigned int COLOR_VALUE, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
 			unsigned int END_Y\
 		)
 #else /* K&R */
 #define FUNCTION_HEADER__CMT_CONSOLE_C_OOP__PUT_COLORED_CIRCLE \
 	OBJECT CMT_CONSOLE\
 		*CMT_CONSOLE_C_OOP__PUT_COLORED_CIRCLE(\
-			CHARACTER,\
-			COLOR_VALUE,\
-			START_X,\
-			START_Y,\
-			END_X,\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
 			END_Y\
 		)\
 		char			CHARACTER;\
@@ -37,7 +37,14 @@
 	{\
 		OBJECT__CONNECT (CMT_CONSOLE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CIRCLE_CONTENT\
+		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CIRCLE_CONTENT(\
+			CHARACTER, \
+			COLOR_VALUE, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y\
+		);\
 		\
 		return (THIS);\
 	}

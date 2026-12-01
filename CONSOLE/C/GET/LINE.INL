@@ -6,7 +6,7 @@
 #define FUNCTION_HEADER__CONSOLE_GET_LINE \
 	char\
 		*CONSOLE_GET_LINE(\
-			struct s_console *const THIS, \
+			struct S_CONSOLE *const THIS, \
 			unsigned int START_X, \
 			unsigned int START_Y, \
 			unsigned int END_X, \
@@ -25,7 +25,7 @@
 #define FUNCTION_HEADER__CONSOLE_GET_LINE \
 	char\
 		*CONSOLE_GET_LINE(THIS, START_X, START_Y, END_X, END_Y)\
-		struct s_console	*const THIS;\
+		struct S_CONSOLE	*const THIS;\
 		unsigned int		START_X;\
 		unsigned int		START_Y;\
 		unsigned int		END_X;\
@@ -43,7 +43,13 @@
 #define LOCALFUNCTION__CONSOLE_GET_LINE \
 	FUNCTION_HEADER__CONSOLE_GET_LINE \
 	{\
-		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT\
+		char	*RESULT;\
+		\
+		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT(\
+			START_X, START_Y, END_X, END_Y, RESULT\
+		);\
+		\
+		return (RESULT);\
 	}\
 	\
 	FUNCTION_HEADER__console_get_line \
@@ -52,7 +58,13 @@
 			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
 		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT\
+		char	*RESULT;\
+		\
+		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT(\
+			START_X, START_Y, END_X, END_Y, RESULT\
+		);\
+		\
+		return (RESULT);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -4,14 +4,16 @@
 #endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
-#define LOCALMACRO__CMT_CONSOLE__Y_CONTENT \
+#define LOCALMACRO__CMT_CONSOLE__Y_CONTENT(___Y_VALUE___) \
 	do\
 	{\
 		int	__CMT_KEEP_X__ = THIS->GET.X;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PLACE("y", __CMT_KEEP_X__, (int)(Y_VALUE))\
+		LOCALMACRO__CMT_CONSOLE__PLACE(\
+			"y", __CMT_KEEP_X__, (int)(___Y_VALUE___)\
+		);\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

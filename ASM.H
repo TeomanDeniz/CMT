@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2024/02/27 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -495,7 +495,7 @@ Still planning PTR
 \* @@@@@@@@@@@@@@@@@@@@@ TODO | PLEASE IGNORE THIS PART @@@@@@@@@@@@@@@@@@@@@ */
 
 #ifndef ASM_H
-#define ASM_H 202610 /* VERSION */
+#define ASM_H 202611 /* VERSION */
 #endif /* !ASM_H */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
@@ -659,6 +659,11 @@ Still planning PTR
  * #define INLINE_ASM_TYPE__GNU
  * #define INLINE_ASM_TYPE__MSVC
  */
+#include "LINKER.H"
+/******* """"""""""
+ * #define CMT_LINK_SOLO_NOW
+ * #define CMT_LINK_SOLO_AT_MAIN
+ */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 #include "ASM/OP.INL"
@@ -677,13 +682,14 @@ Still planning PTR
 
 #ifdef LOCALMACRO__GNU_STYLE
 #undef LOCALMACRO__GNU_STYLE
-/*
-# NOTE: MANY GNU INSTRUCTIONS (MEMORY OPERANDS, IMMEDIATES, XCHG, PUSH IMM) ARE
-# EMITTED AS RAW BYTES (.byte/.short/.long/.quad) SO THEY ARE EXACTLY AS LONG AS
-# THEIR SIZEOF_* VALUE. BECAUSE OF THAT, "gcc -m16" (.code16gcc) IS NOT
-# SUPPORTED: IT LOOKS LIKE 32-BIT TO THE PREPROCESSOR, AND THE ASSEMBLER CAN'T
-# ADD THE 16-BIT 0X66/0X67 PREFIXES TO RAW BYTES. REAL 16-BIT TARGETS ARE FINE.
-*/
+/******************************************************************************\
+|* NOTE: MANY GNU INSTRUCTIONS (MEMORY OPERANDS, IMMEDIATES, XCHG, PUSH IMM)  *|
+|* ARE EMITTED AS RAW BYTES (.byte/.short/.long/.quad) SO THEY ARE EXACTLY AS *|
+|* LONG AS THEIR SIZEOF_* VALUE. BECAUSE OF THAT, "gcc -m16" (.code16gcc) IS  *|
+|* NOT SUPPORTED: IT LOOKS LIKE 32-BIT TO THE PREPROCESSOR, AND THE ASSEMBLER *|
+|* CAN'T ADD THE 16-BIT 0X66/0X67 PREFIXES TO RAW BYTES. REAL 16-BIT TARGETS  *|
+|* ARE FINE.                                                                  *|
+\******************************************************************************/
 #define LOCALMACRO_ATNT_SYNTAX_STRING
 #define SYMBOL(__SYBOL__) __SYBOL__
 #define CMT_ASM(EVERYTHING) EVERYTHING"\n\t"
@@ -780,6 +786,224 @@ Still planning PTR
 #define INCL_CMT_ASM_OP
 #endif /* !INCL_CMT_ASM_OP */
 
+/* ************************* [v] CMT_ASM_TABLE [v] ************************** */
+
+/******************************************************************************\
+|* 16-BIT X86 REAL MODE (MS-DOS) WITHOUT INLINE ASSEMBLY: THE OP CODES BECOME *|
+|* A STATIC BYTE TABLE AND THE SECTION FUNCTION CALLS IT THROUGH A FAR        *|
+|* POINTER.                                                                   *|
+|*                                                                            *|
+|* NOTHING IS REWRITTEN AT RUN TIME, SO THERE IS NO SETUP CALL. (A SETUP CALL *|
+|* LEFT IN YOUR CODE STILL WORKS, BUT IT RUNS THE SECTION FOR REAL.)          *|
+|*                                                                            *|
+|* A SECTION WRITTEN FOR THE SELF REWRITE BACKEND RUNS UNCHANGED:             *|
+|* - THE TABLE STARTS WITH A HEADER THAT DROPS THE C FRAME OF THE FUNCTION,   *|
+|*   SO YOUR CODE SEES A NEAR CALL IN EVERY MEMORY MODEL: [SP] = RETURN       *|
+|*   ADDRESS, [SP + 2] = ARG1 (ARG1 = [BP + 4] AFTER PUSH_BP + MOV_BP_SP).    *|
+|*   END WITH RET.                                                            *|
+|* - RET LANDS ON A SMALL THUNK IN THE HEADER THAT JUMPS BACK TO THE CALLER,  *|
+|*   SO AX AND DX:AX REACH THE CALLER UNTOUCHED.                              *|
+|* - AX, BX, CX, DX, ES AND THE FLAGS MAY NOT BE THE CALLER'S VALUES WHEN     *|
+|*   YOUR CODE STARTS. SI, DI, BP, DS AND SS ARE.                             *|
+|* - THE FUNCTION NEEDS THE USUAL "PUSH BP / MOV BP, SP" FRAME (THE LOCAL     *|
+|*   __GO__ FORCES ONE). DON'T LET THE COMPILER INLINE SECTION FUNCTIONS.     *|
+|* - NOT REENTRANT: THE CALLER'S RETURN ADDRESS STAYS IN THE TABLE UNTIL RET. *|
+|* - OPEN WATCOM PASSES ARGUMENTS IN REGISTERS BY DEFAULT: COMPILE WITH -ecc  *|
+|*   SO THEY ARE ON THE STACK, WHERE THE ARG MACROS LOOK.                     *|
+|* - SYMBOL() CAN'T BE USED: AN ADDRESS CAN'T BE SPLIT INTO BYTES AT COMPILE  *|
+|*   TIME.                                                                    *|
+|*                                                                            *|
+|* #define CMT_ASM_REWRITE BEFORE THE INCLUDE TO USE THE SELF REWRITE         *|
+|* BACKEND.                                                                   *|
+\******************************************************************************/
+
+/* **************************** [v] INCLUDES [v] **************************** */
+#include "ENVIRONMENTS/PLATFORM.H"
+/******* """""""""""""""""""""""""
+ * #define __PLATFORM_MSDOS__
+ */
+#include "ATTRIBUTES/FAR.H"
+/******* """"""""""""""""""
+ * #define FAR
+ * #define IS__FAR__SUPPORTED
+ */
+/* **************************** [^] INCLUDES [^] **************************** */
+
+#ifndef CMT_ASM_TABLE
+#ifndef CMT_ASM_REWRITE
+#ifdef __CPU_INTEL__
+#ifdef __SYSTEM_16_BIT__
+#ifdef __PLATFORM_MSDOS__
+#ifdef IS__FAR__SUPPORTED
+#define CMT_ASM_TABLE
+#endif /* IS__FAR__SUPPORTED */
+#endif /* __PLATFORM_MSDOS__ */
+#endif /* __SYSTEM_16_BIT__ */
+#endif /* __CPU_INTEL__ */
+#endif /* !CMT_ASM_REWRITE */
+#endif /* !CMT_ASM_TABLE */
+
+#ifdef CMT_ASM_TABLE
+
+/* **************************** [v] INCLUDES [v] **************************** */
+#include "KEYWORDS/TYPES.H"
+/******* """"""""""""""""""
+ * typedef	BYTE;
+ */
+/* **************************** [^] INCLUDES [^] **************************** */
+
+/* EVERY OP CODE BECOMES ONE BYTE OF THE TABLE */
+#ifndef SEAL_ASM_OP
+#define SEAL_ASM_OP
+#endif /* !SEAL_ASM_OP */
+
+#undef __ASM__OP__
+#define __ASM__OP__(OP_CODE) ((BYTE)(OP_CODE)),
+
+/******************************************************************************\
+|* THE HEADER (37 BYTES) RUNS BEFORE YOUR CODE:                               *|
+|*                                                                            *|
+|*   v [ASM]                                                                  *|
+|*  0| POP AX                ; RETURN OFFSET INTO THE SECTION FUNCTION        *|
+|*  1| POP DX                ; ITS CODE SEGMENT                               *|
+|*  2| MOV SP, BP            ; DROP THE C FRAME OF THE SECTION FUNCTION       *|
+|*  4| POP BP                                                                 *|
+|*  5| POP AX                ; RETURN OFFSET INTO THE CALLER                  *|
+|*  6| POP DX / NOP          ; FAR CODE MODELS: THE CALLER'S CODE SEGMENT     *|
+|*  7| CALL 10               ; BX = OFFSET OF BYTE 10                         *|
+|* 10| POP BX                                                                 *|
+|* 11| MOV CS:[BX + 23], AX  ; KEEP THE CALLER'S RETURN ADDRESS (BYTE 33)     *|
+|* 15| MOV CS:[BX + 25], DX                                                   *|
+|* 19| LEA AX, [BX + 15]     ; YOUR RET GOES TO THE THUNK (BYTE 25) INSTEAD   *|
+|* 22| PUSH AX                                                                *|
+|* 23| JMP SHORT 37                                                           *|
+|* 25| CALL 28               ; THUNK: BX = OFFSET OF BYTE 28                  *|
+|* 28| POP BX                                                                 *|
+|* 29| JMP FAR CS:[BX + 5]   ; BACK TO THE CALLER                             *|
+|* 33| DW 0, 0               ; THE CALLER'S RETURN ADDRESS                    *|
+|* 37| YOUR CODE                                                              *|
+|*                                                                            *|
+\******************************************************************************/
+#define LOCALMACRO__ASM_TABLE_HEADER \
+	0X58, 0X5A, 0X8B, 0XE5, 0X5D, 0X58, \
+	(sizeof(int (*)()) == 4 ? 0X5A : 0X90), \
+	0XE8, 0X00, 0X00, 0X5B, \
+	0X2E, 0X89, 0X47, 0X17, 0X2E, 0X89, 0X57, 0X19, \
+	0X8D, 0X47, 0X0F, 0X50, 0XEB, 0X0C, \
+	0XE8, 0X00, 0X00, 0X5B, 0X2E, 0XFF, 0X6F, 0X05, \
+	0X00, 0X00, 0X00, 0X00,
+
+/******************************************************************************\
+|* FAR CODE MEMORY MODELS: THE SECTION FUNCTION IS ALWAYS FAR, SO THE HEADER  *|
+|* KNOWS WHAT IS ON THE STACK. (A COMPILER MAY MAKE A static FUNCTION NEAR ON *|
+|* ITS OWN, AS OPEN WATCOM DOES.)                                             *|
+\******************************************************************************/
+#ifndef LOCALMACRO__ASM_TABLE_FAR_CODE
+#ifdef M_I86MM /* MICROSOFT, WATCOM: MEDIUM */
+#define LOCALMACRO__ASM_TABLE_FAR_CODE
+#endif /* M_I86MM */
+#endif /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+#ifndef LOCALMACRO__ASM_TABLE_FAR_CODE
+#ifdef M_I86LM /* MICROSOFT, WATCOM: LARGE */
+#define LOCALMACRO__ASM_TABLE_FAR_CODE
+#endif /* M_I86LM */
+#endif /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+#ifndef LOCALMACRO__ASM_TABLE_FAR_CODE
+#ifdef M_I86HM /* MICROSOFT, WATCOM: HUGE */
+#define LOCALMACRO__ASM_TABLE_FAR_CODE
+#endif /* M_I86HM */
+#endif /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+#ifndef LOCALMACRO__ASM_TABLE_FAR_CODE
+#ifdef __MEDIUM__ /* BORLAND, WATCOM: MEDIUM */
+#define LOCALMACRO__ASM_TABLE_FAR_CODE
+#endif /* __MEDIUM__ */
+#endif /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+#ifndef LOCALMACRO__ASM_TABLE_FAR_CODE
+#ifdef __LARGE__ /* BORLAND, WATCOM: LARGE */
+#define LOCALMACRO__ASM_TABLE_FAR_CODE
+#endif /* __LARGE__ */
+#endif /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+#ifndef LOCALMACRO__ASM_TABLE_FAR_CODE
+#ifdef __HUGE__ /* BORLAND, WATCOM: HUGE */
+#define LOCALMACRO__ASM_TABLE_FAR_CODE
+#endif /* __HUGE__ */
+#endif /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+
+#ifdef LOCALMACRO__ASM_TABLE_FAR_CODE
+#undef LOCALMACRO__ASM_TABLE_FAR_CODE
+#define LOCALMACRO__ASM_TABLE_DISTANCE FAR
+#else /* !LOCALMACRO__ASM_TABLE_FAR_CODE */
+#define LOCALMACRO__ASM_TABLE_DISTANCE
+#endif /* LOCALMACRO__ASM_TABLE_FAR_CODE */
+
+#define LOCALMACRO__SECTION_TABLE_START \
+	{\
+		auto char FAR	*__GO__;\
+		static BYTE		__OP__[] = {\
+			LOCALMACRO__ASM_TABLE_HEADER
+
+#ifndef KNR_STYLE /* STANDARD C */
+#define SECTION(RETURN_TYPE, NAME, ARGUMENTS) \
+	EXTERN_C_START\
+	RETURN_TYPE LOCALMACRO__ASM_TABLE_DISTANCE NAME ARGUMENTS \
+	LOCALMACRO__SECTION_TABLE_START
+
+#define STATIC_SECTION(RETURN_TYPE, NAME, ARGUMENTS) \
+	EXTERN_C_START\
+	static RETURN_TYPE LOCALMACRO__ASM_TABLE_DISTANCE NAME ARGUMENTS \
+	LOCALMACRO__SECTION_TABLE_START
+#define SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS)
+#define STATIC_SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS)
+#else /* K&R */
+#define SECTION(RETURN_TYPE, NAME, ARGUMENTS)
+#define STATIC_SECTION(RETURN_TYPE, NAME, ARGUMENTS)
+#define SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS) \
+	EXTERN_C_START\
+	RETURN_TYPE LOCALMACRO__ASM_TABLE_DISTANCE NAME ARGUMENTS \
+	LOCALMACRO__SECTION_TABLE_START
+#define STATIC_SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS) \
+	EXTERN_C_START\
+	static RETURN_TYPE LOCALMACRO__ASM_TABLE_DISTANCE NAME ARGUMENTS \
+	LOCALMACRO__SECTION_TABLE_START
+#endif /* !KNR_STYLE */
+
+/******************************************************************************\
+|* THE FUNCTION NEVER COMES BACK FROM THIS CALL: THE THUNK RETURNS STRAIGHT   *|
+|* TO THE CALLER, SO THE CALL CAN BE void FOR EVERY RETURN TYPE.              *|
+\******************************************************************************/
+#define END \
+			0X00\
+		};\
+		\
+		__GO__ = (char FAR *)__OP__;\
+		(*(void (FAR *)())__GO__)();\
+	}\
+	EXTERN_C_END
+
+#ifndef INCL_CMT_ASM_MOV_PTR
+#define INCL_CMT_ASM_MOV_PTR
+#include "ASM/OP.INL" /* JUST IN CASE... */
+#endif /* INCL_CMT_ASM_MOV_PTR */
+
+#include "ASM/INLINE_ASM/OP_PURE/INTEL.INL"
+#else /* !CMT_ASM_TABLE */
+/* ************************* [^] CMT_ASM_TABLE [^] ************************** */
+
+/******************************************************************************\
+|* THE SELF REWRITE BACKEND WRITES INTO THE CODE SEGMENT. ON 16-BIT X86 A     *|
+|* NEAR DATA POINTER WOULD WRITE INTO THE DATA SEGMENT INSTEAD (SMALL AND     *|
+|* MEDIUM MEMORY MODELS), SO THE POINTER IS FAR THERE.                        *|
+\******************************************************************************/
+#define LOCALMACRO__ASM_CODE_FAR
+#ifdef __CPU_INTEL__
+#ifdef __SYSTEM_16_BIT__
+#ifdef IS__FAR__SUPPORTED
+#undef LOCALMACRO__ASM_CODE_FAR
+#define LOCALMACRO__ASM_CODE_FAR FAR
+#endif /* IS__FAR__SUPPORTED */
+#endif /* __SYSTEM_16_BIT__ */
+#endif /* __CPU_INTEL__ */
+
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "OS_API/CLEAR_INSTRUCTION_CACHE.H"
 /******* """"""""""""""""""""""""""""""""""
@@ -791,7 +1015,6 @@ Still planning PTR
  * typedef	LET;
  * typedef	BYTE;
  */
-
 #include "ENVIRONMENTS/PLATFORM.H"
 /******* """""""""""""""""""""""""
  * #define __PLATFORM_WINDOWS__
@@ -811,18 +1034,19 @@ Still planning PTR
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
-/*
-# THE SECTION FUNCTION REWRITES ITS OWN MACHINE CODE ON ITS FIRST CALL, SO THE
-# PAGE(S) IT LIVES IN MUST BECOME WRITABLE FOR A MOMENT.
-#
-# - mprotect() NEEDS A PAGE ALIGNED ADDRESS, SO WE START FROM THE PAGE THAT
-#   CONTAINS THE FUNCTION (VirtualProtect() ROUNDS BY ITSELF, BUT IT DOESN'T
-#   HURT).
-# - THE FIRST TRY COVERS TWO PAGES (A SECTION MAY CROSS ONE PAGE EDGE). IF IT
-#   FAILS, A DRY RUN COUNTS THE BYTES AND WE TRY AGAIN WITH THE EXACT SPAN.
-# - THERE IS NO "RW" FALLBACK: THIS CODE IS RUNNING FROM THE VERY SAME PAGE,
-#   SO DROPPING THE EXECUTE PERMISSION WOULD CRASH ON THE NEXT INSTRUCTION.
-*/
+/******************************************************************************\
+|* THE SECTION FUNCTION REWRITES ITS OWN MACHINE CODE ON ITS FIRST CALL, SO   *|
+|* THE PAGE(S) IT LIVES IN MUST BECOME WRITABLE FOR A MOMENT.                 *|
+|*                                                                            *|
+|* - mprotect() NEEDS A PAGE ALIGNED ADDRESS, SO WE START FROM THE PAGE THAT  *|
+|*   CONTAINS THE FUNCTION (VirtualProtect() ROUNDS BY ITSELF, BUT IT DOESN'T *|
+|*   HURT).                                                                   *|
+|* - THE FIRST TRY COVERS TWO PAGES (A SECTION MAY CROSS ONE PAGE EDGE). IF   *|
+|*   IT FAILS, A DRY RUN COUNTS THE BYTES AND WE TRY AGAIN WITH THE EXACT     *|
+|*   SPAN.                                                                    *|
+|* - THERE IS NO "RW" FALLBACK: THIS CODE IS RUNNING FROM THE VERY SAME PAGE, *|
+|*   SO DROPPING THE EXECUTE PERMISSION WOULD CRASH ON THE NEXT INSTRUCTION.  *|
+\******************************************************************************/
 #ifdef __unix__
 #define LOCALMACRO__ASM_MODERN_OS
 #else /* !__unix__ */
@@ -887,12 +1111,13 @@ Still planning PTR
 			G_ASM_MEMORY_MODE_ERROR = FALSE;\
 		\
 		INDEX = 0;
-/*
-# THE FIRST (SETUP) CALL RETURNS (RETURN_TYPE)0 ON SUCCESS AND (RETURN_TYPE)1
-# IF THE PAGE COULDN'T BE MADE WRITABLE. FOR void SECTIONS THIS IS A
-# "return (void)...;", WHICH C++ ALLOWS AND C COMPILERS ONLY WARN ABOUT
-# UNDER -pedantic.
-*/
+
+/******************************************************************************\
+|* THE FIRST (SETUP) CALL RETURNS (RETURN_TYPE)0 ON SUCCESS AND               *|
+|* (RETURN_TYPE)1 IF THE PAGE COULDN'T BE MADE WRITABLE. FOR void SECTIONS    *|
+|* THIS IS A "return (void)...;", WHICH C++ ALLOWS AND C COMPILERS ONLY WARN  *|
+|* ABOUT UNDER -pedantic.                                                     *|
+\******************************************************************************/
 #define END \
 		if (G_ASM_MEMORY_MODE_ERROR == TRUE)\
 			goto TRY_AGAIN;\
@@ -908,17 +1133,18 @@ Still planning PTR
 #define LOCALMACRO__SECTION_START(RETURN_TYPE, NAME) \
 	{\
 		REGISTER LET	INDEX = 0;\
-		BYTE			*__OP__ = (BYTE *)(NAME);
+		BYTE LOCALMACRO__ASM_CODE_FAR	*__OP__ = \
+			(BYTE LOCALMACRO__ASM_CODE_FAR *)(NAME);
 #define END \
 	}\
 	EXTERN_C_END
 #endif /* LOCALMACRO__ASM_MODERN_OS */
 
-/*
-# THE C BODY OF A SECTION IS ONLY A PLACEHOLDER THAT GETS OVERWRITTEN. THE
-# COMPILER MUST NOT LEARN ANYTHING FROM IT (E.G. "THIS FUNCTION NEVER READS
-# *POINTER"), OTHERWISE CALLERS GET OPTIMIZED WRONG AT -O2.
-*/
+/******************************************************************************\
+|* THE C BODY OF A SECTION IS ONLY A PLACEHOLDER THAT GETS OVERWRITTEN. THE   *|
+|* COMPILER MUST NOT LEARN ANYTHING FROM IT (E.G. "THIS FUNCTION NEVER READS  *|
+|* *POINTER"), OTHERWISE CALLERS GET OPTIMIZED WRONG AT -O2.                  *|
+\******************************************************************************/
 #ifdef __has_attribute
 #if (__has_attribute(__noipa__)) /* GCC 8+ */
 #define LOCALMACRO__ASM_SECTION_OPAQUE __attribute__((__noipa__))
@@ -1025,19 +1251,6 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v][v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]*[v]@@**/
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
 /*   \/   #==========================================================#   \/   */
@@ -1045,31 +1258,25 @@ EXTERN_C_END
 #undef LOCALLINKER__ASM
 #define LOCALLINKER__ASM LOCAL BOOLEAN	G_ASM_MEMORY_MODE_ERROR = FALSE;
 
-#ifdef CMT_SETUP
+/*   /\   #==========================================================#   /\   */
+/*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
+/* '""""' #==========================================================# '""""' */
 
+#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__ASM
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_SOLO_NOW */
 
-#include "CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__ASM
-#define GLOBALLINKER__ASM LOCALLINKER__ASM
+#define GLOBALLINKER__ASM \
+	LOCALLINKER__ASM
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-
-/*   /\   #==========================================================#   /\   */
-/*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
-/* '""""' #==========================================================# '""""' */
-
-#include "CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+#endif /* CMT_LINK_SOLO_AT_MAIN */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|
@@ -1081,6 +1288,7 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**/
 
+#endif /* CMT_ASM_TABLE */
 #endif /* !OP_FORCED__ASM_H */
 #endif /* !CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS */
 #endif /* INCL_CMT_ASM_INLINE */

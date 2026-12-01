@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/05/19 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -147,6 +147,14 @@ typedef LONG_PTR  SSIZE_T;
 #include "../ENVIRONMENTS/PLATFORM.H"
 /******* """"""""""""""""""""""""""""
  * #define __PLATFORM_WINDOWS__
+ */
+#include "../LINKER.H"
+/******* """""""""""""
+ * #define LINK_VARIABLE(NAME)
+ * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_NOW
+ * #define CMT_LINK_AT_MAIN
+ * #define CMT_CALL_SETUP(NAME)
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -653,16 +661,6 @@ EXTERN_C_END
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
-/* ******************* [v] LOCALMACRO__SETUP_LINKABLE [v] ******************* */
-#ifdef CMT_SETUP
-#define LOCALMACRO__SETUP_LINKABLE
-#else /* !CMT_SETUP */
-#ifndef CMT_EXTERN /* MEANS BOTH NOT DEFINED */
-#define LOCALMACRO__SETUP_LINKABLE
-#endif /* !CMT_EXTERN */
-#endif /* !CMT_SETUP */
-/* ******************* [^] LOCALMACRO__SETUP_LINKABLE [^] ******************* */
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
@@ -670,8 +668,7 @@ EXTERN_C_END
 #define LOCALMACRO__KERNEL32__EXPORT(NAME) \
 	PEB_GET_EXPORT((const unsigned char *)KERNEL32.SELF, NAME)
 
-#undef GLOBALCONSTRUCTOR__KERNEL32
-#define GLOBALCONSTRUCTOR__KERNEL32 \
+#define LOCALSETUP__KERNEL32 \
 	do\
 	{\
 		KERNEL32.SELF = PEB_GET_MODULE_BASE("KERNEL32.DLL");\
@@ -855,43 +852,41 @@ EXTERN_C_END
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef LOCALMACRO__SETUP_LINKABLE
-#undef LOCALMACRO__SETUP_LINKABLE
-
 /* .,,,,. #==========================================================# .,,,,. */
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
 #define LOCALLINKER__KERNEL32 \
-	EXTERN_C_START\
-	struct S_KERNEL32	KERNEL32;\
-	EXTERN_C_END
+	LINK_VARIABLE(KERNEL32) struct S_KERNEL32	KERNEL32 = {0};
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_SETUP
+#define LOCALLINKER__KERNEL32_SETUP LINK_SETUP(KERNEL32, LOCALSETUP__KERNEL32)
 
+#ifdef CMT_LINK_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__KERNEL32
+LOCALLINKER__KERNEL32_SETUP
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_NOW */
 
-#include "../CMT/CONSTRUCTOR.INL"
-#else /* !CMT_SETUP */
-
+#ifdef CMT_LINK_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__KERNEL32
-#define GLOBALLINKER__KERNEL32 LOCALLINKER__KERNEL32
+#define GLOBALLINKER__KERNEL32 \
+	LOCALLINKER__KERNEL32 \
+	LOCALLINKER__KERNEL32_SETUP
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* CMT_LINK_AT_MAIN */
 
-#include "../CMT/LINKER.INL"
-#endif /* CMT_SETUP */
-#else /* !LOCALMACRO__SETUP_LINKABLE */
-#include "../CMT/CONSTRUCTOR.INL"
-#endif /* LOCALMACRO__SETUP_LINKABLE */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#undef GLOBALSETUP__KERNEL32
+#define GLOBALSETUP__KERNEL32 CMT_CALL_SETUP(KERNEL32)
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

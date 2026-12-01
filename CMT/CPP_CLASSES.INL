@@ -6,16 +6,20 @@
 |*                                                                            *|
 |* A MODULE DESCRIBES ITS API IN TABLES (X-MACROS), ONE TABLE PER GROUP:      *|
 |*                                                                            *|
-|*   METHOD(UPPER, lower, KEY, (PARAMETERS), (ARGUMENTS), PROLOGUE)           *|
+|*   METHOD(UPPER, lower, KEY, (PARAMETERS), (ARGUMENTS), (INPUTS),           *|
+|*          PROLOGUE)                                                         *|
 |*     A CHAINABLE MEMBER: RETURNS THE OWNING OBJECT.                         *|
-|*   QUERY(TYPE, UPPER, lower, KEY, (PARAMETERS), (ARGUMENTS), PROLOGUE)      *|
-|*     A MEMBER THAT RETURNS TYPE; ITS CONTENT DOES THE "return" ITSELF.      *|
+|*   QUERY(TYPE, UPPER, lower, KEY, (PARAMETERS), (ARGUMENTS), (INPUTS),      *|
+|*         PROLOGUE)                                                          *|
+|*     A MEMBER THAT RETURNS TYPE; ITS CONTENT WRITES THE VALUE INTO RESULT,  *|
+|*     WHICH THE MEMBER DECLARES AND RETURNS.                                 *|
 |*   FIELD(TYPE, UPPER, lower)                                                *|
 |*     A VALUE: READ-ONLY OR WRITABLE DEPENDING ON THE HELPER THAT EXPANDS IT *|
 |*                                                                            *|
 |* KEY NAMES THE SHARED CONTENT MACRO; THE MODULE TURNS IT INTO THE MACRO     *|
-|* NAME. PROLOGUE ADAPTS PARAMETERS BEFORE THE CONTENT RUNS, OR IS            *|
-|* CMT__OOP__NOTHING.                                                         *|
+|* NAME. ARGUMENTS FORWARD THE lower CASE TWIN TO THE UPPER CASE MEMBER;      *|
+|* INPUTS ARE WHAT THE CONTENT MACRO IS CALLED WITH. PROLOGUE ADAPTS          *|
+|* PARAMETERS BEFORE THE CONTENT RUNS, OR IS CMT__OOP__NOTHING.               *|
 |*                                                                            *|
 |* EVERY UPPER CASE MEMBER GETS ITS lower CASE TWIN IN THE SAME CLASS:        *|
 |*   METHODS - AN INLINE ONE-LINE FORWARDER,                                  *|
@@ -79,6 +83,7 @@
 	UPPER, \
 	CONTENT, \
 	PARAMETERS, \
+	INPUTS, \
 	PROLOGUE\
 ) \
 	OWNER\
@@ -87,7 +92,7 @@
 		OWNER	*THIS = CMT__METHOD__OWNER();\
 		\
 		PROLOGUE\
-		CONTENT\
+		CONTENT INPUTS;\
 		\
 		return (THIS);\
 	}
@@ -99,15 +104,19 @@
 	UPPER, \
 	CONTENT, \
 	PARAMETERS, \
+	INPUTS, \
 	PROLOGUE\
 ) \
 	TYPE\
 		SCOPE::UPPER PARAMETERS\
 	{\
 		OWNER	*THIS = CMT__METHOD__OWNER();\
+		TYPE	RESULT;\
 		\
 		PROLOGUE\
-		CONTENT\
+		CONTENT INPUTS;\
+		\
+		return (RESULT);\
 	}
 /* *************************** [^] DEFINITIONS [^] ************************** */
 

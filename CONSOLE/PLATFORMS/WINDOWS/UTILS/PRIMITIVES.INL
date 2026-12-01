@@ -1,5 +1,7 @@
 #ifndef CONSOLE_HPP
+#ifndef CONSOLE_H
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
+#endif /* !CONSOLE_H */
 #endif /* !CONSOLE_HPP */
 
 #define LOCALMACRO__CMT_CONSOLE__ATTRIBUTE(COLOR_VALUE) \
@@ -21,7 +23,7 @@
 			(SECOND) = __CMT_SWAP__;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__SQRT(RESULT, VALUE) \
 	do\
@@ -52,7 +54,7 @@
 		\
 		(RESULT) = __CMT_SQRT_ROOT__;\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__PLOT(CHARACTER, COLOR_VALUE, AT_X, AT_Y) \
 	do\
@@ -68,7 +70,7 @@
 		{\
 			const char			__CMT_PLOT_CHARACTER__ = (char)(CHARACTER);\
 			const unsigned short	__CMT_PLOT_ATTRIBUTE__ =\
-				LOCALMACRO__CMT_CONSOLE__ATTRIBUTE (COLOR_VALUE);\
+				LOCALMACRO__CMT_CONSOLE__ATTRIBUTE(COLOR_VALUE);\
 			struct S_COORD		__CMT_PLOT_AT__;\
 			unsigned long		__CMT_PLOT_DONE__;\
 			\
@@ -84,7 +86,7 @@
 			);\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__RUN(\
 	CHARACTER, COLOR_VALUE, AT_X, AT_Y, LENGTH\
@@ -128,7 +130,7 @@
 			);\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__ARC_INSET(RESULT, RADIUS, DISTANCE) \
 	do\
@@ -143,7 +145,7 @@
 		);\
 		(RESULT) = (long)(__CMT_ARC_R__ - __CMT_ARC_ROOT__ + 0.5);\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__ELLIPSE_SPAN(\
 	LEFT, RIGHT, VALID, ROW, X0, Y0, X1, Y1\
@@ -195,7 +197,7 @@
 			(VALID) = 1;\
 		}\
 	}\
-	while (0);
+	while (0)
 
 #define LOCALMACRO__CMT_CONSOLE__SCRATCH(RESULT, BYTES) \
 	do\
@@ -209,9 +211,11 @@
 			if (!THIS->_SCRATCH_DATA)\
 				__CMT_SCRATCH_BLOCK__ = ALLOC((LET)__CMT_SCRATCH_NEED__);\
 			else\
+			{\
 				__CMT_SCRATCH_BLOCK__ = REALLOC(\
 					THIS->_SCRATCH_DATA, (LET)__CMT_SCRATCH_NEED__\
 				);\
+			}\
 			\
 			if (__CMT_SCRATCH_BLOCK__)\
 			{\
@@ -225,7 +229,7 @@
 		else\
 			(RESULT) = (PTR)0;\
 	}\
-	while (0);
+	while (0)
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *
