@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -55,25 +55,30 @@
 |* __________________________________________________________________________ *|
 |*| CONTENT                                                       | DOC LINE |*|
 |*|===============================================================|==========|*|
-|*| #define LINK_VARIABLE(NAME)                                   | 88       |*|
+|*| #define LINK_VARIABLE(NAME)                                   | 93       |*|
 |*| #define LINK_FUNCTION(NAME)                                   |          |*|
 |*|---------------------------------------------------------------|----------|*|
-|*| #define CMT_LINK_ONCE                                         | 127      |*|
-|*| #define CMT_LINK_NOW                                          |          |*|
-|*| #define CMT_LINK_AT_MAIN                                      |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define CMT_LINK_SOLO_NOW                                     | 181      |*|
-|*| #define CMT_LINK_SOLO_AT_MAIN                                 |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define LINK_SETUP(NAME, CODE)                                | 207      |*|
+|*| #define LINK_SETUP(NAME, CODE)                                | 260      |*|
 |*| #define LINK_SETDOWN(NAME, CODE)                              |          |*|
 |*|---------------------------------------------------------------|----------|*|
-|*| #define CMT_CALL_SETUP(NAME)                                  | 234      |*|
+|*| #define CMT_CALL_SETUP(NAME)                                  | 287      |*|
 |*| #define CMT_CALL_SETDOWN(NAME)                                |          |*|
 |*| #define CMT_RUN_SETUP(NAME)                                   |          |*|
 |*| #define CMT_RUN_SETDOWN(NAME)                                 |          |*|
 |*|---------------------------------------------------------------|----------|*|
-|*| #define EXPORT_LINKS                                          | 292      |*|
+|*| #define CMT_LINK_ONCE                                         | 132      |*|
+|*| #define CMT_LINK_NOW                                          |          |*|
+|*| #define CMT_LINK_AT_MAIN                                      |          |*|
+|*|---------------------------------------------------------------|----------|*|
+|*| #define CMT_LINK_SOLO_NOW                                     | 186      |*|
+|*| #define CMT_LINK_SOLO_AT_MAIN                                 |          |*|
+|*|---------------------------------------------------------------|----------|*|
+|*| #define LINK_LOCAL(NAME)                                      | 212      |*|
+|*| #define CMT_LINK_LOCAL_ONCE                                   |          |*|
+|*| #define CMT_LINK_LOCAL_NOW                                    |          |*|
+|*| #define CMT_LINK_LOCAL_AT_MAIN                                |          |*|
+|*|---------------------------------------------------------------|----------|*|
+|*| #define EXPORT_LINKS                                          | 345      |*|
 |*| #define EXPORT_SETUPS                                         |          |*|
 |*| #define EXPORT_SETDOWNS                                       |          |*|
 |*|---------------------------------------------------------------|----------|*|
@@ -201,6 +206,54 @@
 |* :                                                                        : *|
 |* : OBJECTS LIKE THESE ONLY EXIST IF THE FILE WITH <main> INCLUDES THEIR   : *|
 |* : HEADER (OR THERE IS A <CMT_SETUP> FILE).                               : *|
+|* :........................................................................: *|
+|*                                                                            *|
+|*                               ..............                               *|
+|* ..............................: LINK_LOCAL :.............................. *|
+|* :                             ''''''''''''''                             : *|
+|* :  v [C LANGUAGE]                                                        : *|
+|* : 1|                                                                     : *|
+|* : 2| #define LINK_LOCAL(NAME)                                            : *|
+|* : 3| #define CMT_LINK_LOCAL_ONCE                                         : *|
+|* : 4| #define CMT_LINK_LOCAL_NOW                                          : *|
+|* : 5| #define CMT_LINK_LOCAL_AT_MAIN                                      : *|
+|* : 6|                                                                     : *|
+|* :             _____________        ____________                          : *|
+|* : THE SAME AS LINK_VARIABLE, FOR A THREAD-LOCAL VARIABLE (ONE COPY       : *|
+|* : PER THREAD, NOT PER FILE):                                             : *|
+|* :                                                                        : *|
+|* :  v [C LANGUAGE]                                                        : *|
+|* : 1|                                                                     : *|
+|* : 2| extern LOCAL int    G_DEPTH;                                        : *|
+|* : 3|                                                                     : *|
+|* : 4| LINK_LOCAL(G_DEPTH) LOCAL int    G_DEPTH = 0;                       : *|
+|* : 5|                                                                     : *|
+|* :                                         ___________________            : *|
+|* : THE LINKER CAN'T DO THIS EVERYWHERE, SO CMT_LINK_LOCAL_ONCE TELLS      : *|
+|* : YOU WHERE IT CAN:                                                      : *|
+|* :  ___________________________________________________________           : *|
+|* : | COMPILER                       | LINK_LOCAL               |          : *|
+|* : |                                | ^^^^^^^^^^               |          : *|
+|* : |================================|==========================|          : *|
+|* : | GCC, CLANG (LINUX, BSD, MACOS) | weak                     |          : *|
+|* : |                                | ^^^^                     |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | TCC                            | weak                     |          : *|
+|* : |                                | ^^^^                     |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | CLANG-CL                       | __declspec(selectany)    |          : *|
+|* : |                                | ^^^^^^^^^^^^^^^^^^^^^    |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | VISUAL C++                     | EMPTY (NOT TESTED YET)   |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | MINGW                          | EMPTY (EMULATED THREADS) |          : *|
+|* : |________________________________|__________________________|          : *|
+|* :                                                                        : *|
+|* : A HEADER WITH THREAD-LOCAL VARIABLES USES <CMT_LINK_LOCAL_NOW> AND     : *|
+|* : <CMT_LINK_LOCAL_AT_MAIN> IN PLACE OF <CMT_LINK_NOW> AND                : *|
+|* : <CMT_LINK_AT_MAIN>. WHERE <LINK_LOCAL> WORKS THEY ARE THE SAME, AND    : *|
+|* : ELSEWHERE THEY FOLLOW THE OLD RULE OF <CMT_LINK_SOLO_NOW> AND          : *|
+|* : <CMT_LINK_SOLO_AT_MAIN>.                                               : *|
 |* :........................................................................: *|
 |*                                                                            *|
 |*                      ...............................                       *|
@@ -372,9 +425,9 @@
 |* | |                  | __declspec(noinline)       |  ^^^^^^^^^^^^^^     || *|
 |* | |                  | ^^^^^^^^^^^^^^^^^^^^       |                     || *|
 |* | |------------------|----------------------------|---------------------|| *|
-|* | | GCC, CLANG       | weak + .gnu.linkonce       | YES (weak)          || *|
-|* | | (LINUX, BSD)     | ^^^^   ^^^^^^^^^^^^^       |      ^^^^           || *|
-|* | |                  | SECTIONS                   |                     || *|
+|* | | GCC, CLANG       | weak (.gnu.linkonce FOR    | YES (weak)          || *|
+|* | | (LINUX, BSD)     | ^^^^  ^^^^^^^^^^^^^        |      ^^^^           || *|
+|* | |                  | VARIABLES)                 |                     || *|
 |* | |------------------|----------------------------|---------------------|| *|
 |* | | GCC (MINGW)      | .linkonce discard SECTIONS | YES (weak)          || *|
 |* | |                  | ^^^^^^^^^^^^^^^^^          |      ^^^^           || *|
@@ -392,13 +445,19 @@
 |* | | (MSC, WATCOM...) |                   ^^^^     |                     || *|
 |* | |                  | COMPILES THEM              |                     || *|
 |* | |__________________|____________________________|_____________________|| *|
-|* |                           ____                                         | *|
-|* | IN C++, SETUPS OF MODULES main NEVER INCLUDED DON'T RUN EITHER. ONLY   | *|
-|* | THE MODULES THE FILE WITH main INCLUDES RUN THEIR SETUPS THERE.        | *|
-|* |                           ^^^^                                         | *|
+|* |                                                                        | *|
+|* | IN C++, ONLY GCC AND CLANG RUN THE SETUPS OF MODULES <main> NEVER      | *|
+|* | INCLUDED. WITH VISUAL C++, ONLY THE MODULES THE FILE WITH <main>       | *|
+|* | INCLUDES RUN THEIR SETUPS THERE.                                       | *|
+|* |                                          _____                         | *|
 |* | MINGW'S LINK-ONCE SECTIONS DON'T SURVIVE -flto. IF YOU BUILD WITH      | *|
-|* | -flto ON MINGW, DEFINE CMT_LINK_SOLO.    ^^^^^                         | *|
+|* | -flto ON MINGW, DEFINE CMT_LINK_SOLO.                                  | *|
 |* | ^^^^^                  ^^^^^^^^^^^^^                                   | *|
+|* | ON LINUX AND BSD EVERY FILE KEEPS ITS COPY OF A FUNCTION, AND THE      | *|
+|* | LINKER USES ONE OF THEM. LINK WITH **<-Wl,--gc-sections>** TO DROP THE | *|
+|* | UNUSED COPIES. (A LINK-ONCE SECTION WOULD DROP THEM BY ITSELF, BUT IT  | *|
+|* | BREAKS ON ANY FUNCTION WHOSE <switch> GETS A JUMP TABLE.)              | *|
+|* |                                                                        | *|
 |* |________________________________________________________________________| *|
 |*                                                                            *|
 |*    ______________                                                          *|

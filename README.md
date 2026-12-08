@@ -237,9 +237,11 @@ If you include an `H` file in both C and C++, you just get stright functions or 
  * [![][__EXTERN_C_GIF__] **EXTERN_C**][__EXTERN_C_MD__]
  * [![][__FAR_GIF__] **FAR**][__FAR_MD__]
  * [![][__FASTCALL_GIF__] **FASTCALL**][__FASTCALL_MD__]
+ * [![][__HUGE_GIF__] **HUGE**][__HUGE_MD__]
  * [![][__INLINE_GIF__] **INLINE**][__INLINE_MD__]
  * [![][__LOCAL_GIF__] **LOCAL**][__LOCAL_MD__]
  * [![][__MAYBE_ARGS_GIF__] **MAYBE_ARGS**][__MAYBE_ARGS_MD__]
+ * [![][__NEAR_GIF__] **NEAR**][__NEAR_MD__]
  * [![][__NOINLINE_GIF__] **NOINLINE**][__NOINLINE_MD__]
  * [![][__PACK_GIF__] **PACK**][__PACK_MD__]
  * [![][__PASCAL_GIF__] **PASCAL**][__PASCAL_MD__]
@@ -473,6 +475,8 @@ List of the icons:
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARGUMENT.gif" alt="ARGUMENT" title="ARGUMENT"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDLIB.gif" alt="STDLIB" title="STDLIB"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LINKER.gif" alt="LINKER" title="LINKER"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/NEAR.gif" alt="NEAR" title="NEAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/HUGE.gif" alt="HUGE" title="HUGE"/>
 </details>
 
 <details>
@@ -546,6 +550,8 @@ List of the icons:
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARGUMENT.gif" alt="ARGUMENT" title="ARGUMENT"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDLIB.gif" alt="STDLIB" title="STDLIB"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif" alt="LINKER" title="LINKER"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/NEAR.gif" alt="NEAR" title="NEAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/HUGE.gif" alt="HUGE" title="HUGE"/>
 </details>
 
 ---
@@ -619,6 +625,8 @@ List of the icons:
 [__ARGUMENT_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/ARGUMENT.md
 [__STDLIB_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/STDLIB.md
 [__LINKER_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/LINKER.md
+[__NEAR_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/NEAR.md
+[__HUGE_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/HUGE.md
 <!-- MARKDOWNS -->
 
 <!-- ICONS -->
@@ -687,4 +695,6 @@ List of the icons:
 [__ARGUMENT_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/ARGUMENT.gif
 [__STDLIB_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/STDLIB.gif
 [__LINKER_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/LINKER.gif
+[__NEAR_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/NEAR.gif
+[__HUGE_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/HUGE.gif
 <!-- ICONS -->
