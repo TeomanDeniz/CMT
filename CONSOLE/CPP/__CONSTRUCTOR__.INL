@@ -2,37 +2,24 @@
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
 #endif /* !CONSOLE_HPP */
 
-/******************************************************************************\
-|* EVENT(), INPUT{} AND GET{} ZERO EVERY PUBLIC MEMBER BEFORE THE SHARED      *|
-|* CONTENT RUNS. WITHOUT THEM A CONSOLE CREATED ON THE STACK WOULD START WITH *|
-|* GARBAGE IN THE MEMBERS THE CONTENT DOES NOT TOUCH (ROWS, COLUMNS, ACTIVE). *|
-\******************************************************************************/
-
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__CONSTRUCTOR \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__CONSTRUCTOR)\
 	cmt::CONSOLE::CONSOLE(void) :\
-		PUT(),\
-		CURSOR(),\
-		EVENT(),\
-		INPUT{},\
-		GET{},\
-		HIGHLIGHTER(TRUE)\
+		CMT__VALUE__STATE(), \
+		PUT(this), \
+		put(PUT), \
+		CURSOR(this), \
+		cursor(CURSOR), \
+		EVENT(CMT__METHOD__STATE()), \
+		event(EVENT), \
+		INPUT(this), \
+		input(INPUT), \
+		GET(this), \
+		get(GET), \
+		HIGHLIGHTER(CMT__METHOD__STATE()->HIGHLIGHTER), \
+		highlighter(CMT__METHOD__STATE()->HIGHLIGHTER)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE__CONSTRUCTOR_CONTENT();\
-	}\
-	\
-	cmt::console::console(void) :\
-		put(),\
-		cursor(),\
-		event(),\
-		input{},\
-		get{},\
-		highlighter(TRUE)\
-	{\
-		cmt::CONSOLE	*THIS = reinterpret_cast<cmt::CONSOLE *>(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE__CONSTRUCTOR_CONTENT();\
+		CONSOLE_INIT(CMT__METHOD__STATE());\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

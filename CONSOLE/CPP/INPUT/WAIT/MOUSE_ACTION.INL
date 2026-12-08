@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__INPUT_WAIT_MOUSE_ACTION \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__INPUT_WAIT_MOUSE_ACTION)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::INPUT::WAIT::MOUSE_ACTION(void)\
+		*cmt::CONSOLE::T_INPUT_WAIT::MOUSE_ACTION(void)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_ACTION_CONTENT();\
-		\
+		CONSOLE_INPUT_WAIT_MOUSE_ACTION(THIS->CMT__METHOD__STATE());\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::input::wait::mouse_action(void)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->INPUT.WAIT.MOUSE_ACTION();\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

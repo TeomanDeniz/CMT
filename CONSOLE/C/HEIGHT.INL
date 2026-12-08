@@ -23,18 +23,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_HEIGHT \
+	LINK_FUNCTION(CONSOLE_HEIGHT)\
 	FUNCTION_HEADER__CONSOLE_HEIGHT \
 	{\
 		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT(HEIGHT_VALUE);\
 	}\
 	\
+	LINK_FUNCTION(console_height)\
 	FUNCTION_HEADER__console_height \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT(HEIGHT_VALUE);\
+		CONSOLE_HEIGHT((struct S_CONSOLE *)(PTR)__this__, HEIGHT_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -632,7 +632,7 @@ OBJECT CMT_CONSOLE
 		} CURSOR;
 	} GET;
 
-							(*__DESTRUCTOR__)();
+	void					(*__DESTRUCTOR__)();
 	BOOLEAN					HIGHLIGHTER;
 
 	LOCALMACRO__CMT_CONSOLE__PRIVATE_VARIABLES
@@ -760,10 +760,11 @@ object cmt_console
 		} cursor;
 	} get;
 
-							(*__DESTRUCTOR__)();
+	void					(*__DESTRUCTOR__)();
 	boolean					highlighter;
 
 	LOCALMACRO__CMT_CONSOLE__PRIVATE_VARIABLES
+};
 #endif /* !KNR_STYLE */
 
 /* *************************** [v] MVS LINKER [v] *************************** */
@@ -825,6 +826,7 @@ object cmt_console
 #define CMT_CONSOLE_C_OOP__INPUT_WAIT_MOUSE_MOVE MTCOPIMM
 #define CMT_CONSOLE_C_OOP__GET_LINE MTCOPGTL
 #define CMT_CONSOLE_C_OOP__GET_AREA MTCOPGTA
+#define CMT_CONSOLE_C_OOP__INJECT MTCOPINJ
 #endif /* __MVS__ */
 /* *************************** [^] MVS LINKER [^] *************************** */
 
@@ -841,6 +843,9 @@ extern object cmt_console	console;
 
 #ifndef KNR_STYLE /* STANDARD C */
 extern void					CMT_CONSOLE(void);
+extern void					CMT_CONSOLE_C_OOP__INJECT(
+	OBJECT CMT_CONSOLE *const
+);
 extern void					CMT_CONSOLE_C_OOP__DESTRUCTOR(void);
 extern OBJECT CMT_CONSOLE	*CMT_CONSOLE_C_OOP__LOG(char *);
 extern OBJECT CMT_CONSOLE	*CMT_CONSOLE_C_OOP__WARNING(char *);
@@ -968,6 +973,7 @@ extern char					**CMT_CONSOLE_C_OOP__GET_AREA(\
 );
 #else /* K&R */
 extern						CMT_CONSOLE();
+extern						CMT_CONSOLE_C_OOP__INJECT();
 extern						CMT_CONSOLE_C_OOP__DESTRUCTOR();
 extern OBJECT CMT_CONSOLE	*CMT_CONSOLE_C_OOP__LOG();
 extern OBJECT CMT_CONSOLE	*CMT_CONSOLE_C_OOP__WARNING();
@@ -1096,7 +1102,7 @@ extern char					**CMT_CONSOLE_C_OOP__GET_AREA();
 
 #undef LOCALLINKER__CONSOLE_OOP
 #define LOCALLINKER__CONSOLE_OOP \
-	object cmt_console	console;\
+	LINK_VARIABLE(console) object cmt_console	console = {0};\
 	LOCALFUNCTION__CMT_CONSOLE_C_OOP \
 	LOCALFUNCTION__CMT_CONSOLE_C_OOP__DESTRUCTOR \
 	LOCALFUNCTION__CMT_CONSOLE_C_OOP__LOG \

@@ -3,24 +3,13 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__EXPORT \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__EXPORT)\
 	PTR\
 		cmt::CONSOLE::EXPORT(void)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		PTR	RESULT;\
-		\
-		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT(RESULT);\
-		\
-		return (RESULT);\
-	}\
-	\
-	ptr\
-		cmt::console::export_(void)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		return (LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->EXPORT());\
+		return (CONSOLE_EXPORT(THIS->CMT__METHOD__STATE()));\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -15,15 +15,16 @@
 #define LOCALFUNCTION__REALLOC \
 	FUNCTION_HEADER__REALLOC \
 	{\
-		PTR			RAW;\
-		PTR			USER_PTR;\
+		PTR	RAW;\
+		PTR	USER_PTR;\
+		PTR	RESULT;\
 		\
 		if (ADDRESS)\
 			RAW = (PTR)(((BYTE *)ADDRESS) - ALIGN_UP(sizeof(LET)));\
 		else\
 			RAW = (PTR)0;\
 		\
-		const PTR	RESULT = realloc(RAW, SIZE + ALIGN_UP(sizeof(LET)));\
+		RESULT = realloc(RAW, SIZE + ALIGN_UP(sizeof(LET)));\
 		\
 		if (!RESULT)\
 			return ((PTR)0);\

@@ -8,12 +8,12 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/08/10 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
 #ifndef CONSOLE_HPP
-#define CONSOLE_HPP 202608 /* VERSION */
+#define CONSOLE_HPP 202612 /* VERSION */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "ENVIRONMENTS/KNR_STYLE.H"
@@ -65,10 +65,20 @@
 /******* """"""""""
  * #define LINK_SETUP(NAME, CODE)
  * #define LINK_SETDOWN(NAME, CODE)
- * #define CMT_LINK_SOLO_NOW
- * #define CMT_LINK_SOLO_AT_MAIN
+ * #define LINK_FUNCTION(NAME)
+ * #define LINK_VARIABLE(NAME)
+ * #define CMT_LINK_NOW
+ * #define CMT_LINK_AT_MAIN
  * #define CMT_CALL_SETUP(NAME)
  * #define CMT_CALL_SETDOWN(NAME)
+ */
+#include "CONSOLE.H"
+/******* """""""""""
+ * struct S_CONSOLE;
+ * void	CONSOLE_INIT(struct S_CONSOLE *const);
+ * void	CONSOLE_DESTROY(struct S_CONSOLE *);
+ * void	CONSOLE_VPRINT(struct S_CONSOLE *, const char *, VA_LIST);
+ * void	CONSOLE_...(struct S_CONSOLE *, ...);
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -84,13 +94,11 @@
 /* ********************* [v] METAWARE HIGH C LINKER [v] ********************* */
 /* * METAWARE LINKER DOES NOT SUPPORT LOWER CASE NAMES ON FUNCTION NAMES!!! * */
 #ifdef __HIGHC__ /* METAWARE HIGH C/C++ */
-#define LOCALLINKER__CONSOLE_HIGHC pragma Alias(console, "L_CONSOLE");
+#define LOCALLINKER__CONSOLE_OOP_HIGHC pragma Alias(console, "L_CONSOLE");
 #else /* !__HIGHC__ */
-#define LOCALLINKER__CONSOLE_HIGHC
+#define LOCALLINKER__CONSOLE_OOP_HIGHC
 #endif /* __HIGHC__ */
 /* ********************* [^] METAWARE HIGH C LINKER [^] ********************* */
-
-#include "CONSOLE/PLATFORMS.INL"
 
 #ifndef __cplusplus /* C++ */
 #include "CONSOLE/C_OOP.INL"
@@ -155,27 +163,27 @@
 #define LOCALLINKER__CONSOLE_SETDOWN \
 	LINK_SETDOWN(CONSOLE, LOCALSETDOWN__CONSOLE)
 
-#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+#ifdef CMT_LINK_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+LOCALLINKER__CONSOLE_OOP_HIGHC
+LOCALLINKER__CONSOLE_OOP /* C++: ITS OWN NAMES, NOT C ONES */
 EXTERN_C_START
-LOCALLINKER__CONSOLE_HIGHC
-LOCALLINKER__CONSOLE_OOP
 LOCALLINKER__CONSOLE_SETUP
 LOCALLINKER__CONSOLE_SETDOWN
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_NOW */
+#endif /* CMT_LINK_NOW */
 
-#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+#ifdef CMT_LINK_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__CONSOLE_OOP
 #define GLOBALLINKER__CONSOLE_OOP \
-	LOCALLINKER__CONSOLE_HIGHC \
+	LOCALLINKER__CONSOLE_OOP_HIGHC \
 	LOCALLINKER__CONSOLE_OOP \
 	LOCALLINKER__CONSOLE_SETUP \
 	LOCALLINKER__CONSOLE_SETDOWN
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* CMT_LINK_AT_MAIN */
 
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALSETUP__CONSOLE

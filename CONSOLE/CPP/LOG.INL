@@ -3,25 +3,17 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__LOG \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__LOG)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::LOG(const char *STRING_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
-		char			*STRING = const_cast<char *>(STRING_VALUE);\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(STRING);\
-		\
+		CONSOLE_LOG(\
+			THIS->CMT__METHOD__STATE(), \
+			const_cast<char *>(STRING_VALUE)\
+		);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::log(const char *STRING_VALUE)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->LOG(STRING_VALUE);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

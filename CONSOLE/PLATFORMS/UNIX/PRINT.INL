@@ -9,10 +9,10 @@
 |* ARE IN UTILS/PRINT.INL.                                                    *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(___FORMAT___) \
+/* NEEDS "ARGUMENTS" (A STARTED VA_LIST) IN THE CALLER */
+#define LOCALMACRO__CMT_CONSOLE__VPRINT_CONTENT(___FORMAT___) \
 	do\
 	{\
-		VA_LIST			ARGUMENTS;\
 		char			PRINT_BUFFER[1024];\
 		int				PRINT_FILL = 0;\
 		const char		*SCAN = (___FORMAT___);\
@@ -31,8 +31,6 @@
 		\
 		LOCALMACRO__CMT_CONSOLE__ENTER();\
 		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		VA_BEGIN(ARGUMENTS, (___FORMAT___));\
-		\
 		while (*SCAN)\
 		{\
 			if (*SCAN != '%')\
@@ -322,39 +320,10 @@
 			}\
 		}\
 		\
-		VA_END(ARGUMENTS);\
 		PRINT_BUFFER[PRINT_FILL] = (char)0;\
 		\
 		if (PRINT_FILL)\
-		{\
-			const unsigned char	*__CMT_LOG__ = \
-				(const unsigned char *)(PRINT_BUFFER);\
-			\
-			if (__CMT_LOG__)\
-			{\
-				LOCALMACRO__CMT_CONSOLE__ENTER();\
-				LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-				\
-				if (!THIS->_ACTIVE)\
-				{\
-					const unsigned char	*__CMT_LOG_RAW__ = __CMT_LOG__;\
-					\
-					while (*__CMT_LOG_RAW__)\
-					{\
-						LOCALMACRO__CMT_CONSOLE__OUT_BYTE(*__CMT_LOG_RAW__);\
-						++__CMT_LOG_RAW__;\
-					}\
-				}\
-				\
-				while (*__CMT_LOG__)\
-				{\
-					LOCALMACRO__CMT_CONSOLE__FEED(*__CMT_LOG__);\
-					++__CMT_LOG__;\
-				}\
-				\
-				LOCALMACRO__CMT_CONSOLE__BATCH_END();\
-			}\
-		}\
+			CONSOLE_LOG(THIS, PRINT_BUFFER);\
 		\
 		LOCALMACRO__CMT_CONSOLE__BATCH_END();\
 	}\

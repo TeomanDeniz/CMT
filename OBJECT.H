@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/05/25 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/02 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -866,7 +866,7 @@
 /* ****************************** [^] C++ [^] ******************************* */
 
 #ifndef OBJECT_H
-#define OBJECT_H 202610 /* VERSION */
+#define OBJECT_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__
@@ -1000,8 +1000,9 @@
  */
 #include "LINKER.H"
 /******* """"""""""
- * #define CMT_LINK_SOLO_NOW
- * #define CMT_LINK_SOLO_AT_MAIN
+ * #define LINK_LOCAL(NAME)
+ * #define CMT_LINK_LOCAL_NOW
+ * #define CMT_LINK_LOCAL_AT_MAIN
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -1345,32 +1346,37 @@ EXTERN_C_END
 
 #define LOCALLINKER__OBJECT \
 	EXTERN_C_START\
+	LINK_LOCAL(G_OBJECT_THIS_TRANSFER)\
 	LOCAL VOLATILE PTR	G_OBJECT_THIS_TRANSFER = (PTR)0;\
+	LINK_LOCAL(G_OBJECT_SIGNAL_TRANSFER)\
 	LOCAL VAR			G_OBJECT_SIGNAL_TRANSFER = (VAR)0;\
+	LINK_LOCAL(G_OBJECT_NEW_PTR_TRANSFER)\
 	LOCAL PTR			G_OBJECT_NEW_PTR_TRANSFER = (PTR)0;\
+	LINK_LOCAL(G_OBJECT_SIZE)\
 	LOCAL LET			G_OBJECT_SIZE = (LET)0;\
-	LOCAL JMP_BUF		G_OBJECT_CONSTURCTOR_JUMP;\
+	LINK_LOCAL(G_OBJECT_CONSTURCTOR_JUMP)\
+	LOCAL JMP_BUF		G_OBJECT_CONSTURCTOR_JUMP = {0};\
 	EXTERN_C_END
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+#ifdef CMT_LINK_LOCAL_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__OBJECT
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_NOW */
+#endif /* CMT_LINK_LOCAL_NOW */
 
-#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+#ifdef CMT_LINK_LOCAL_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__OBJECT
 #define GLOBALLINKER__OBJECT \
 	LOCALLINKER__OBJECT
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* CMT_LINK_LOCAL_AT_MAIN */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

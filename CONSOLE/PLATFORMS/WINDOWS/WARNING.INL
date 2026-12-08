@@ -17,17 +17,17 @@
 			);\
 			\
 			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, 13);\
-			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(" WARNING");\
+			CONSOLE_LOG(THIS, (char *)" WARNING");\
 			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, DEFAULT_COLOR);\
-			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(": ");\
+			CONSOLE_LOG(THIS, (char *)": ");\
 			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, 15);\
-			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(___STRING___);\
+			CONSOLE_LOG(THIS, (char *)(___STRING___));\
 			KERNEL32.SetConsoleTextAttribute(THIS->_OUT_HANDLE, DEFAULT_COLOR);\
 		}\
 		else\
 		{\
-			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(" WARNING: ");\
-			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(___STRING___);\
+			CONSOLE_LOG(THIS, (char *)" WARNING: ");\
+			CONSOLE_LOG(THIS, (char *)(___STRING___));\
 		}\
 	}\
 	while (0)

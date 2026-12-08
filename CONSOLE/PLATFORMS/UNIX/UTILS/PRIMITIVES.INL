@@ -63,7 +63,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__PLOT(CHARACTER, COLOR_VALUE, AT_X, AT_Y) \
+#define LOCALMACRO__CMT_CONSOLE__PLOT_BODY(CHARACTER, COLOR_VALUE, AT_X, AT_Y) \
 	do\
 	{\
 		const long	__CMT_PLOT_X__ = (long)(AT_X);\
@@ -87,7 +87,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__RUN(\
+#define LOCALMACRO__CMT_CONSOLE__RUN_BODY(\
 	CHARACTER, COLOR_VALUE, AT_X, AT_Y, LENGTH\
 ) \
 	do\

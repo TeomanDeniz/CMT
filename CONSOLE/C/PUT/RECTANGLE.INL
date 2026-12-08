@@ -43,6 +43,7 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_PUT_RECTANGLE \
+	LINK_FUNCTION(CONSOLE_PUT_RECTANGLE)\
 	FUNCTION_HEADER__CONSOLE_PUT_RECTANGLE \
 	{\
 		LOCALMACRO__CMT_CONSOLE__PUT_RECTANGLE_CONTENT(\
@@ -50,14 +51,16 @@
 		);\
 	}\
 	\
+	LINK_FUNCTION(console_put_rectangle)\
 	FUNCTION_HEADER__console_put_rectangle \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUT_RECTANGLE_CONTENT(\
-			CHARACTER, START_X, START_Y, END_X, END_Y\
+		CONSOLE_PUT_RECTANGLE(\
+			(struct S_CONSOLE *)(PTR)__this__, \
+			CHARACTER, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y\
 		);\
 	}
 

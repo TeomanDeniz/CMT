@@ -35,18 +35,21 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_ERROR_AT \
+	LINK_FUNCTION(CONSOLE_ERROR_AT)\
 	FUNCTION_HEADER__CONSOLE_ERROR_AT \
 	{\
 		LOCALMACRO__CMT_CONSOLE__ERROR_AT_CONTENT(STRING, THE_FILE, THE_LINE);\
 	}\
 	\
+	LINK_FUNCTION(console_error_at)\
 	FUNCTION_HEADER__console_error_at \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__ERROR_AT_CONTENT(STRING, THE_FILE, THE_LINE);\
+		CONSOLE_ERROR_AT(\
+			(struct S_CONSOLE *)(PTR)__this__, \
+			STRING, \
+			THE_FILE, \
+			THE_LINE\
+		);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

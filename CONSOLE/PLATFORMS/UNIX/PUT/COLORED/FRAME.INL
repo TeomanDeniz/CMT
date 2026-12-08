@@ -14,14 +14,14 @@
 ) \
 	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		\
 		long	__CMT_FRAME_LEFT__ = (long)(___START_X___);\
 		long	__CMT_FRAME_RIGHT__ = (long)(___END_X___);\
 		long	__CMT_FRAME_TOP__ = (long)(___START_Y___);\
 		long	__CMT_FRAME_BOTTOM__ = (long)(___END_Y___);\
 		long	__CMT_FRAME_ROW__;\
+		\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_FRAME_LEFT__, __CMT_FRAME_RIGHT__);\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_FRAME_TOP__, __CMT_FRAME_BOTTOM__);\

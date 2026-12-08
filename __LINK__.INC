@@ -1,5 +1,5 @@
 /******************************************************************************\
-# INC - __LINK__                                 #       Maximum Tension       #
+# __LINK__                                       #       Maximum Tension       #
 ################################################################################
 #                                                #      -__            __-     #
 # Teoman Deniz                                   #  :    :!1!-_    _-!1!:    : #
@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -16,9 +16,9 @@
 #define __LINK___INC 202611 /* VERSION */
 
 /*
-# THE OBJECTS OF EVERY MODULE THAT HANDS THEM TO main (GLOBALLINKER__NAME).
-# A MODULE REPLACES ITS EMPTY DEFAULT WHEN IT IS INCLUDED (#undef, #define).
-*/
+ * THE OBJECTS OF EVERY MODULE THAT HANDS THEM TO main (GLOBALLINKER__NAME).
+ * A MODULE REPLACES ITS EMPTY DEFAULT WHEN IT IS INCLUDED (#undef, #define).
+ */
 
 /* ************************* [v] EMPTY DEFAULTS [v] ************************* */
 #ifndef GLOBALLINKER__OBJECT

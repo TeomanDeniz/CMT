@@ -9,10 +9,10 @@
 |* ARE IN UTILS/PRINT.INL.                                                    *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(___FORMAT___) \
+/* NEEDS "ARGUMENTS" (A STARTED VA_LIST) IN THE CALLER */
+#define LOCALMACRO__CMT_CONSOLE__VPRINT_CONTENT(___FORMAT___) \
 	do\
 	{\
-		VA_LIST			ARGUMENTS;\
 		char			PRINT_BUFFER[1024];\
 		int				PRINT_FILL = 0;\
 		const char		*SCAN = (___FORMAT___);\
@@ -28,8 +28,6 @@
 		\
 		if (!SCAN)\
 			break ;\
-		\
-		VA_BEGIN(ARGUMENTS, (___FORMAT___));\
 		\
 		while (*SCAN)\
 		{\
@@ -318,11 +316,10 @@
 			}\
 		}\
 		\
-		VA_END(ARGUMENTS);\
 		PRINT_BUFFER[PRINT_FILL] = (char)0;\
 		\
 		if (PRINT_FILL)\
-			LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(PRINT_BUFFER);\
+			CONSOLE_LOG(THIS, PRINT_BUFFER);\
 	}\
 	while (0)
 

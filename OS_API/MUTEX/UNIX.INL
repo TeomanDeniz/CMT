@@ -18,6 +18,9 @@
 typedef pthread_mutex_t	T_MUTEX;
 /* **************************** [^] TYPEDEFS [^] **************************** */
 
+/* THE FIRST VALUE OF A GLOBAL T_MUTEX, BEFORE MUTEX_CREATE */
+#define LOCALMACRO__MUTEX_FIRST_VALUE PTHREAD_MUTEX_INITIALIZER
+
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__MUTEX_CREATE \
 	int\

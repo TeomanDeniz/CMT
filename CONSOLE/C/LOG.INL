@@ -21,18 +21,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_LOG \
+	LINK_FUNCTION(CONSOLE_LOG)\
 	FUNCTION_HEADER__CONSOLE_LOG \
 	{\
 		LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(STRING);\
 	}\
 	\
+	LINK_FUNCTION(console_log)\
 	FUNCTION_HEADER__console_log \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__LOG_CONTENT(STRING);\
+		CONSOLE_LOG((struct S_CONSOLE *)(PTR)__this__, STRING);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

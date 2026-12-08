@@ -39,9 +39,10 @@
 		\
 		if ((__CMT_PLACE_X__ < 0) || (__CMT_PLACE_Y__ < 0))\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - a terminal can not be sent a negative "\
-				"position, 0 is used instead\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - a terminal can not be sent a "\
+				"negative position, 0 is used instead\n"\
 			);\
 			\
 			if (__CMT_PLACE_X__ < 0)\
@@ -78,9 +79,10 @@
 		{\
 			OBJECT__INITIALIZE (THIS->GET.X, int) = __CMT_PLACE_X__;\
 			OBJECT__INITIALIZE (THIS->GET.Y, int) = __CMT_PLACE_Y__;\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - the terminal does not report where its "\
-				"window is, so the move could not be confirmed\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - the terminal does not report "\
+				"where its window is, so the move could not be confirmed\n"\
 			);\
 			break ;\
 		}\
@@ -96,9 +98,10 @@
 				(__CMT_PLACE_Y__ != __CMT_PLACE_WAS_Y__)\
 			)\
 		)\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - the terminal ignored the move (window "\
-				"operations are disabled or unsupported)\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - the terminal ignored the move "\
+				"(window operations are disabled or unsupported)\n"\
 			);\
 	}\
 	while (0)
@@ -109,7 +112,7 @@
 |* SENT AT ONCE (NOT LAZILY), SO PRINTF() AFTERWARDS STARTS AT THE NEW PLACE. *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__PLACE_CURSOR(TO_X, TO_Y) \
+#define LOCALMACRO__CMT_CONSOLE__PLACE_CURSOR_BODY(TO_X, TO_Y) \
 	do\
 	{\
 		long	__CMT_CURSOR_X__ = (long)(TO_X);\
@@ -202,9 +205,10 @@
 			(THIS->GET.HEIGHT == __CMT_RESIZE_WAS_ROWS__)\
 		)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - the terminal ignored the resize request "\
-				"(window operations are disabled or unsupported)\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - the terminal ignored the resize "\
+				"request (window operations are disabled or unsupported)\n"\
 			);\
 		}\
 		\

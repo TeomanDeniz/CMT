@@ -21,8 +21,9 @@
 			!KERNEL32.SetConsoleScreenBufferSize\
 		)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console.height() - console sizing entry points were "\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console.height() - console sizing entry points were "\
 				"never resolved\n"\
 			);\
 			break ;\
@@ -30,9 +31,10 @@
 		\
 		if (!KERNEL32.GetConsoleScreenBufferInfo(THIS->_OUT_HANDLE, &INFO))\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console.height() - GetConsoleScreenBufferInfo failed, "\
-				"output is probably redirected\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console.height() - GetConsoleScreenBufferInfo "\
+				"failed, output is probably redirected\n"\
 			);\
 			break ;\
 		}\

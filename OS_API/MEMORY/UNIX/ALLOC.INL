@@ -121,7 +121,7 @@
 				) * PAGE_SIZE\
 			);\
 			\
-			PAGE = mmap(\
+			PAGE = (struct S_MEM_PAGE *)mmap(\
 				(PTR)0, \
 				NEW_PAGE_SIZE, \
 				PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, \

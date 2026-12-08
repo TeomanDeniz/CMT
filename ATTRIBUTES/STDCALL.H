@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2023/07/11 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -51,7 +51,7 @@
 \******************************************************************************/
 
 #ifndef STDCALL_H
-#define STDCALL_H 202609 /* VERSION */
+#define STDCALL_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__
@@ -115,7 +115,16 @@
 
 #ifndef STDCALL
 #ifdef __TINYC__
+/*
+ * x86-64 HAS ONE CALLING CONVENTION, SO stdcall CHANGES NOTHING THERE. BUT
+ * THE WINDOWS TCC 0.9.27 (x86_64) GIVES A CAST WITH IT A DIFFERENT TYPE THAN
+ * A DECLARATION WITH IT: "assignment from incompatible pointer type".
+ */
+#ifdef __x86_64__
+#define STDCALL
+#else /* !__x86_64__ */
 #define STDCALL __attribute__((stdcall))
+#endif /* __x86_64__ */
 #endif /* __TINYC__ */
 #endif /* !STDCALL */
 

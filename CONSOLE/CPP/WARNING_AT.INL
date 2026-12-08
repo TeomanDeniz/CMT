@@ -3,42 +3,23 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__WARNING_AT \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__WARNING_AT)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::WARNING_AT(\
-			const char *STRING_VALUE,\
-			const char *THE_FILE_VALUE,\
+			const char *STRING_VALUE, \
+			const char *THE_FILE_VALUE, \
 			unsigned int THE_LINE\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
-		char			*STRING = const_cast<char *>(STRING_VALUE);\
-		char			*THE_FILE = const_cast<char *>(THE_FILE_VALUE);\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__WARNING_AT_CONTENT(\
-			STRING, \
-			THE_FILE, \
+		CONSOLE_WARNING_AT(\
+			THIS->CMT__METHOD__STATE(), \
+			const_cast<char *>(STRING_VALUE), \
+			const_cast<char *>(THE_FILE_VALUE), \
 			THE_LINE\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::warning_at(\
-			const char *STRING_VALUE,\
-			const char *THE_FILE_VALUE,\
-			unsigned int THE_LINE\
-		)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->WARNING_AT(\
-			STRING_VALUE,\
-			THE_FILE_VALUE,\
-			THE_LINE\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

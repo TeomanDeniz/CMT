@@ -22,17 +22,20 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CMT_CONSOLE_C_OOP__GET_LINE \
+	LINK_FUNCTION(CMT_CONSOLE_C_OOP__GET_LINE)\
 	FUNCTION_HEADER__CMT_CONSOLE_C_OOP__GET_LINE \
 	{\
-		char	*RESULT;\
-		\
 		OBJECT__CONNECT (CMT_CONSOLE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT(\
-			START_X, START_Y, END_X, END_Y, RESULT\
+		return (\
+			CONSOLE_GET_LINE(\
+				(struct S_CONSOLE *)(PTR)THIS, \
+				START_X, \
+				START_Y, \
+				END_X, \
+				END_Y\
+			)\
 		);\
-		\
-		return (RESULT);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -1,8 +1,9 @@
-# LINKER
-
 <p align="center">
-<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif"/>
+ <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/BANNERS/AUTO_LINKER_HEADER.png" alt="Header" style="width: 100%;"/>
+ <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif" width="128" height="128"/>
 </p>
+
+# LINKER
 
 > ## ⚠️ Important
 > ### File location: [**[📜 CMT/LINKER.H](https://github.com/TeomanDeniz/CMT/blob/main/LINKER.H)**]
@@ -35,16 +36,18 @@ The same header works on both. You don't write anything special per compiler.
 | -------------------------------- | ----------------------------------------------- | --------------------------------------- |
 | Visual C++ 6                     | `__declspec(selectany)`, `__inline`             | Yes (a pointer)                         |
 | Visual C++ 7 and newer, clang-cl | `__declspec(selectany)`, `__declspec(noinline)` | Yes (`/alternatename`)                  |
-| GCC, Clang (Linux, BSD)          | `weak` + `.gnu.linkonce` sections               | Yes (`weak`)                            |
+| GCC, Clang (Linux, BSD)          | `weak` (`.gnu.linkonce` for variables)          | Yes (`weak`)                            |
 | GCC (MinGW)                      | `.linkonce discard` sections                    | Yes (`weak`)                            |
 | Clang (Windows)                  | `weak`                                          | No                                      |
 | Clang (MacOS, not tested)        | `weak`                                          | No                                      |
 | TCC (not on Windows)             | `weak`                                          | Yes (`weak`)                            |
 | Anything else (MSC, Watcom...)   | No: the file with `main` compiles them          | No                                      |
 
-In C++, setups of modules `main` never included don't run either. Only the modules the file with `main` includes run their setups there.
+In C++, only GCC and Clang run the setups of modules `main` never included. With Visual C++, only the modules the file with `main` includes run their setups there.
 
 MinGW's link-once sections don't survive `-flto`. If you build with `-flto` on MinGW, define `CMT_LINK_SOLO`.
+
+On Linux and BSD every file keeps its copy of a function, and the linker uses one of them. Link with **`-Wl,--gc-sections`** to drop the unused copies. (A link-once section would drop them by itself, but it breaks on any function whose `switch` gets a jump table.)
 
 ## Contents
 
@@ -63,6 +66,10 @@ MinGW's link-once sections don't survive `-flto`. If you build with `-flto` on M
 | `#define CMT_LINK_AT_MAIN`         |
 | `#define CMT_LINK_SOLO_NOW`        |
 | `#define CMT_LINK_SOLO_AT_MAIN`    |
+| `#define LINK_LOCAL(NAME)`         |
+| `#define CMT_LINK_LOCAL_ONCE`      |
+| `#define CMT_LINK_LOCAL_NOW`       |
+| `#define CMT_LINK_LOCAL_AT_MAIN`   |
 | `#define EXPORT_LINKS`             |
 | `#define EXPORT_SETUPS`            |
 | `#define EXPORT_SETDOWNS`          |
@@ -168,6 +175,37 @@ The same, for objects that **can't take a tag**: thread-local variables, functio
 | `CMT_LINK_SOLO_AT_MAIN` | Not `CMT_SETUP`, not `CMT_EXTERN` |
 
 Objects like these only exist if the file with `main` includes their header (or there is a `CMT_SETUP` file).
+
+----
+
+### `LINK_LOCAL`
+
+```c
+#define LINK_LOCAL(NAME)
+#define CMT_LINK_LOCAL_ONCE
+#define CMT_LINK_LOCAL_NOW
+#define CMT_LINK_LOCAL_AT_MAIN
+```
+
+The same as `LINK_VARIABLE`, for a **thread-local** variable (one copy per thread, not per file):
+
+```c
+extern LOCAL int	G_DEPTH;
+
+LINK_LOCAL(G_DEPTH) LOCAL int	G_DEPTH = 0;
+```
+
+The linker can't do this everywhere, so `CMT_LINK_LOCAL_ONCE` tells you where it can:
+
+| Compiler                       | `LINK_LOCAL`             |
+| ------------------------------ | ------------------------ |
+| GCC, Clang (Linux, BSD, MacOS) | `weak`                   |
+| TCC                            | `weak`                   |
+| clang-cl                       | `__declspec(selectany)`  |
+| Visual C++                     | Empty (not tested yet)   |
+| MinGW                          | Empty (emulated threads) |
+
+A header with thread-local variables uses `CMT_LINK_LOCAL_NOW` and `CMT_LINK_LOCAL_AT_MAIN` in place of `CMT_LINK_NOW` and `CMT_LINK_AT_MAIN`. Where `LINK_LOCAL` works they are the same, and elsewhere they follow the old rule of `CMT_LINK_SOLO_NOW` and `CMT_LINK_SOLO_AT_MAIN`.
 
 ----
 

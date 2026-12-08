@@ -60,8 +60,11 @@ extern char	*malloc();
 /* *************************** [^] MVS LINKER [^] *************************** */
 
 #define LOCALMACRO__MEMORY_ALLOC \
+	LINK_VARIABLE(G_HEAP_PTRS)\
 	PTR	*G_HEAP_PTRS = (PTR *)0;\
+	LINK_VARIABLE(G_HEAP_COUNT)\
 	LET	G_HEAP_COUNT = (LET)0;\
+	LINK_VARIABLE(G_HEAP_CAPACITY)\
 	LET	G_HEAP_CAPACITY = (LET)0;
 
 #include "STDLIB/ALLOC.INL"

@@ -1,5 +1,5 @@
 /******************************************************************************\
-# INC - __SETUP__                                #       Maximum Tension       #
+# __SETUP__                                      #       Maximum Tension       #
 ################################################################################
 #                                                #      -__            __-     #
 # Teoman Deniz                                   #  :    :!1!-_    _-!1!:    : #
@@ -8,18 +8,18 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/02 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
 #ifndef __SETUP___INC
-#define __SETUP___INC 202611 /* VERSION */
+#define __SETUP___INC 202612 /* VERSION */
 
 /*
-# THE SETUP OF EVERY MODULE, IN ORDER (GLOBALSETUP__NAME). THE DEFAULT ASKS
-# THE LINKER (THE FILE WITH main NEVER INCLUDED THE MODULE). A MODULE REPLACES
-# IT WITH CMT_CALL_SETUP WHEN IT IS INCLUDED (#undef, #define).
-*/
+ * THE SETUP OF EVERY MODULE, IN ORDER (GLOBALSETUP__NAME). THE DEFAULT ASKS
+ * THE LINKER (THE FILE WITH main NEVER INCLUDED THE MODULE). A MODULE REPLACES
+ * IT WITH CMT_CALL_SETUP WHEN IT IS INCLUDED (#undef, #define).
+ */
 
 /* **************************** [v] DEFAULTS [v] **************************** */
 #ifndef GLOBALSETUP__PEB_LOADER
@@ -79,7 +79,7 @@
 #endif /* !GLOBALSETUP__CONSOLE */
 /* **************************** [^] DEFAULTS [^] **************************** */
 
-/* ******************* [v] MISSING ONES (VISUAL C++) [v] ******************** */
+/* ************************** [v] MISSING ONES [v] ************************** */
 #ifdef CMT_LINK_ALIAS
 #ifdef _M_IX86 /* 32-BIT NAMES START WITH "_" */
 #pragma comment(\
@@ -186,7 +186,29 @@ void	(*CMT_P_SETUP__THREAD)(void);
 void	(*CMT_P_SETUP__TRY_CATCH)(void);
 void	(*CMT_P_SETUP__CONSOLE)(void);
 #endif /* CMT_LINK_POINTER */
-/* ******************* [^] MISSING ONES (VISUAL C++) [^] ******************** */
+
+#ifdef CMT_LINK_WEAK
+#ifdef __cplusplus /* C++: THE MODULES DEFINE THEM IN extern "C" */
+extern "C"
+{
+extern LOCALMACRO__WEAK void	CMT_SETUP__PEB_LOADER(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__KERNEL32(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__USER32(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__MEMORY(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__MIDR(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__X17(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__CPUID(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__RAX(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__R10(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__MFSPR_287(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__CPU(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__THREAD(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__TRY_CATCH(void);
+extern LOCALMACRO__WEAK void	CMT_SETUP__CONSOLE(void);
+}
+#endif /* __cplusplus */
+#endif /* CMT_LINK_WEAK */
+/* ************************** [^] MISSING ONES [^] ************************** */
 
 /* **************************** [v] THE LIST [v] **************************** */
 #define EXPORT_CMT_SETUPS \

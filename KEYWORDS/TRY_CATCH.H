@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/04/25 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/02 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -343,7 +343,7 @@
 \******************************************************************************/
 
 #ifndef TRY_CATCH_H
-#define TRY_CATCH_H 202610 /* VERSION */
+#define TRY_CATCH_H 202612 /* VERSION */
 
 #define CMT_TRY_CATCH_MEMORY_PAGE_SIZE 32 /* CHANGE IF YOU WANT */
 
@@ -400,8 +400,9 @@
 /******* """""""""""""
  * #define LINK_SETUP(NAME, CODE)
  * #define LINK_SETDOWN(NAME, CODE)
- * #define CMT_LINK_SOLO_NOW
- * #define CMT_LINK_SOLO_AT_MAIN
+ * #define LINK_LOCAL(NAME)
+ * #define CMT_LINK_LOCAL_NOW
+ * #define CMT_LINK_LOCAL_AT_MAIN
  * #define CMT_CALL_SETUP(NAME)
  * #define CMT_CALL_SETDOWN(NAME)
  */
@@ -563,11 +564,15 @@ EXTERN_C_END
 /*   \/   #==========================================================#   \/   */
 
 #define LOCALLINKER__TRY_CATCH \
+	LINK_LOCAL(G__TRY_CATCH_BUFFER__)\
 	LOCAL JMP_BUF					*G__TRY_CATCH_BUFFER__ = (JMP_BUF *)0;\
+	LINK_LOCAL(G__TRY_CATCH_INDEX__)\
 	LOCAL LET						G__TRY_CATCH_INDEX__ = 0;\
+	LINK_LOCAL(G__TRY_CATCH_INDEX_LIMIT__)\
 	LOCAL LET						G__TRY_CATCH_INDEX_LIMIT__ = \
 		CMT_TRY_CATCH_MEMORY_PAGE_SIZE;\
-	LOCAL struct S_TRY_CATCH_STATE	G__TRY_CATCH_STATE__;
+	LINK_LOCAL(G__TRY_CATCH_STATE__)\
+	LOCAL struct S_TRY_CATCH_STATE	G__TRY_CATCH_STATE__ = {0};
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
@@ -579,7 +584,7 @@ EXTERN_C_END
 #define LOCALLINKER__TRY_CATCH_SETDOWN \
 	LINK_SETDOWN(TRY_CATCH, LOCALSETDOWN__TRY_CATCH)
 
-#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+#ifdef CMT_LINK_LOCAL_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__TRY_CATCH
@@ -587,9 +592,9 @@ LOCALLINKER__TRY_CATCH_SETUP
 LOCALLINKER__TRY_CATCH_SETDOWN
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_NOW */
+#endif /* CMT_LINK_LOCAL_NOW */
 
-#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+#ifdef CMT_LINK_LOCAL_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__TRY_CATCH
 #define GLOBALLINKER__TRY_CATCH \
@@ -597,7 +602,7 @@ EXTERN_C_END
 	LOCALLINKER__TRY_CATCH_SETUP \
 	LOCALLINKER__TRY_CATCH_SETDOWN
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* CMT_LINK_LOCAL_AT_MAIN */
 
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALSETUP__TRY_CATCH

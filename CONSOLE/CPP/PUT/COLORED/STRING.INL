@@ -3,45 +3,25 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_COLORED_STRING \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_COLORED_STRING)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::COLORED::STRING(\
-			const char *STRING_VALUE,\
-			unsigned int COLOR_VALUE,\
-			unsigned int X,\
+		*cmt::CONSOLE::T_PUT_COLORED::STRING(\
+			const char *STRING_VALUE, \
+			unsigned int COLOR_VALUE, \
+			unsigned int X, \
 			unsigned int Y\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		char			*STRING = const_cast<char *>(STRING_VALUE);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT(\
-			STRING, \
+		CONSOLE_PUT_COLORED_STRING(\
+			THIS->CMT__METHOD__STATE(), \
+			const_cast<char *>(STRING_VALUE), \
 			COLOR_VALUE, \
 			X, \
 			Y\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::colored::string(\
-			const char *STRING_VALUE,\
-			unsigned int COLOR_VALUE,\
-			unsigned int X,\
-			unsigned int Y\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.COLORED.STRING(\
-			STRING_VALUE,\
-			COLOR_VALUE,\
-			X,\
-			Y\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

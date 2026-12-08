@@ -3,48 +3,27 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_LINE \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_LINE)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::LINE(\
-			char CHARACTER,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
+		*cmt::CONSOLE::T_PUT::LINE(\
+			char CHARACTER, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
 			unsigned int END_Y\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_LINE_CONTENT(\
+		CONSOLE_PUT_LINE(\
+			THIS->CMT__METHOD__STATE(), \
 			CHARACTER, \
 			START_X, \
 			START_Y, \
 			END_X, \
 			END_Y\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::line(\
-			char CHARACTER,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.LINE(\
-			CHARACTER,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

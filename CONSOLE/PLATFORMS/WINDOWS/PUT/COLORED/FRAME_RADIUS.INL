@@ -39,7 +39,8 @@
 		\
 		if (__CMT_ROUND_RADIUS__ < (long)1)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_CONTENT(\
+			CONSOLE_PUT_COLORED_FRAME(\
+				THIS, \
 				(___CHARACTER___), \
 				(___COLOR_VALUE___), \
 				(unsigned int)__CMT_ROUND_LEFT__, \

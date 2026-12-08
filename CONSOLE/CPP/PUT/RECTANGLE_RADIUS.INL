@@ -3,19 +3,21 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_RECTANGLE_RADIUS \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_RECTANGLE_RADIUS)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::RECTANGLE_RADIUS(\
-			char CHARACTER,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y,\
+		*cmt::CONSOLE::T_PUT::RECTANGLE_RADIUS(\
+			char CHARACTER, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
+			unsigned int END_Y, \
 			unsigned int RADIUS\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_RECTANGLE_RADIUS_CONTENT(\
+		CONSOLE_PUT_RECTANGLE_RADIUS(\
+			THIS->CMT__METHOD__STATE(), \
 			CHARACTER, \
 			START_X, \
 			START_Y, \
@@ -23,32 +25,7 @@
 			END_Y, \
 			RADIUS\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::rectangle_radius(\
-			char CHARACTER,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y,\
-			unsigned int RADIUS\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.RECTANGLE_RADIUS(\
-			CHARACTER,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y,\
-			RADIUS\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

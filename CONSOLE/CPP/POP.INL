@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__POP \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__POP)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::POP(void)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__POP_CONTENT();\
-		\
+		CONSOLE_POP(THIS->CMT__METHOD__STATE());\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::pop(void)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->POP();\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

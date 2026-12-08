@@ -25,18 +25,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_CURSOR_SIZE \
+	LINK_FUNCTION(CONSOLE_CURSOR_SIZE)\
 	FUNCTION_HEADER__CONSOLE_CURSOR_SIZE \
 	{\
 		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT(SIZE_VALUE);\
 	}\
 	\
+	LINK_FUNCTION(console_cursor_size)\
 	FUNCTION_HEADER__console_cursor_size \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT(SIZE_VALUE);\
+		CONSOLE_CURSOR_SIZE((struct S_CONSOLE *)(PTR)__this__, SIZE_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

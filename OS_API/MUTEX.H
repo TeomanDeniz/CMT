@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/06/05 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -201,7 +201,7 @@
  */
 
 #ifndef MUTEX_H
-#define MUTEX_H 202611 /* VERSION */
+#define MUTEX_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__
@@ -511,6 +511,15 @@ typedef VAR	T_MUTEX;
 	"CMT - THREAD: OPERATING SYSTEM OR COMPILER DOESN'T SUPPORT MUTEXES!!!"
 #endif /* LOCALMACRO_MUTEX_FOUND */
 
+/*
+ * THE FIRST VALUE OF A GLOBAL T_MUTEX, BEFORE MUTEX_CREATE. {0} FITS EVERY
+ * T_MUTEX, BUT CLANG++ WANTS THE INNER BRACES OF "pthread_mutex_t", SO THE
+ * PLATFORM CAN GIVE ITS OWN.
+ */
+#ifndef LOCALMACRO__MUTEX_FIRST_VALUE
+#define LOCALMACRO__MUTEX_FIRST_VALUE {0}
+#endif /* !LOCALMACRO__MUTEX_FIRST_VALUE */
+
 /* *************************** [v] LOWERCASE [v] **************************** */
 typedef T_MUTEX	t_mutex;
 
@@ -519,6 +528,14 @@ typedef T_MUTEX	t_mutex;
 #define mutex_lock MUTEX_LOCK
 #define mutex_unlock MUTEX_UNLOCK
 /* *************************** [^] LOWERCASE [^] **************************** */
+
+#ifdef LATELINKER__MEMORY /* MEMORY.H LEFT ITS OBJECTS HERE, THEY USE MUTEXES */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+EXTERN_C_START
+LATELINKER__MEMORY
+EXTERN_C_END
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* LATELINKER__MEMORY */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__

@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -633,11 +633,15 @@
 #ifdef __GNUC__ /* GCC, CLANG */
 #if (__GNUC__ >= 3) /* 3.0+ (2001) */
 #ifdef __ELF__ /* LINUX, BSD */
+/*
+ * NOT ".gnu.linkonce.t." FOR FUNCTIONS: THE JUMP TABLE OF A switch GOES TO
+ * .rodata, AND THE LINKER STOPS WHEN IT THROWS AWAY THE CODE IT POINTS TO.
+ * EVERY COPY STAYS UNTIL -Wl,--gc-sections DROPS THE UNUSED ONES.
+ */
 #define CMT_LINK_ONCE
 #define LINK_VARIABLE(NAME) \
 	__attribute__((weak, section(".gnu.linkonce.d." #NAME)))
-#define LINK_FUNCTION(NAME) \
-	__attribute__((weak, section(".gnu.linkonce.t." #NAME)))
+#define LINK_FUNCTION(NAME) __attribute__((weak, section(".text." #NAME)))
 #endif /* __ELF__ */
 
 #ifdef __APPLE__ /* MAC (NOT TESTED) */
@@ -682,6 +686,55 @@
 #endif /* !CMT_LINK_ONCE */
 /* ************************* [^] KEEP ONE COPY [^] ************************** */
 
+/* *********************** [v] THREAD-LOCAL COPY [v] ************************ */
+/*
+ * THE SAME FOR A THREAD-LOCAL VARIABLE (ONE COPY PER THREAD, NOT PER FILE):
+ *
+ *     LINK_LOCAL(NAME) LOCAL int NAME = 0;
+ *
+ * CMT_LINK_LOCAL_ONCE IS DEFINED WHERE THE LINKER CAN DO IT. ELSEWHERE THE
+ * TAG IS EMPTY AND ONE FILE DEFINES THE VARIABLE, LIKE OBJECTS WITHOUT A TAG.
+ *
+ * NOT ON VISUAL C++ (ONLY CLANG-CL WAS TESTED) AND NOT ON MINGW (EMULATED
+ * THREAD-LOCAL VARIABLES).
+ */
+#ifdef CMT_LINK_ONCE
+
+#ifdef __GNUC__ /* GCC, CLANG */
+#ifdef __ELF__ /* LINUX, BSD */
+#define CMT_LINK_LOCAL_ONCE
+#define LINK_LOCAL(NAME) __attribute__((weak))
+#endif /* __ELF__ */
+
+#ifdef __APPLE__ /* MAC (NOT TESTED) */
+#define CMT_LINK_LOCAL_ONCE
+#define LINK_LOCAL(NAME) __attribute__((weak))
+#endif /* __APPLE__ */
+#endif /* __GNUC__ */
+
+#ifndef CMT_LINK_LOCAL_ONCE
+#ifdef __TINYC__ /* TCC */
+#define CMT_LINK_LOCAL_ONCE
+#define LINK_LOCAL(NAME) __attribute((weak))
+#endif /* __TINYC__ */
+#endif /* !CMT_LINK_LOCAL_ONCE */
+
+#ifndef CMT_LINK_LOCAL_ONCE
+#ifdef _MSC_VER
+#ifdef __clang__ /* CLANG-CL */
+#define CMT_LINK_LOCAL_ONCE
+#define LINK_LOCAL(NAME) __declspec(selectany)
+#endif /* __clang__ */
+#endif /* _MSC_VER */
+#endif /* !CMT_LINK_LOCAL_ONCE */
+
+#endif /* CMT_LINK_ONCE */
+
+#ifndef CMT_LINK_LOCAL_ONCE /* THE TAG DOES NOTHING */
+#define LINK_LOCAL(NAME)
+#endif /* !CMT_LINK_LOCAL_ONCE */
+/* *********************** [^] THREAD-LOCAL COPY [^] ************************ */
+
 /* ************************ [v] WHERE OBJECTS GO [v] ************************ */
 /*
  * OBJECTS WITH A TAG (LINK_VARIABLE, LINK_FUNCTION):
@@ -689,9 +742,15 @@
  *                        WITH CMT_LINK_ONCE, OR THE CMT_SETUP FILE WITHOUT IT).
  * CMT_LINK_AT_MAIN:      HAND THEM TO main (NOT NOW, NOT A CMT_EXTERN FILE).
  *
- * OBJECTS THAT CAN NOT TAKE A TAG (THREAD-LOCAL, ASSEMBLY TABLES):
+ * OBJECTS THAT CAN NOT TAKE A TAG (ASSEMBLY TABLES):
  * CMT_LINK_SOLO_NOW:     COMPILE THEM HERE (THE CMT_SETUP FILE).
  * CMT_LINK_SOLO_AT_MAIN: HAND THEM TO main (NOT CMT_SETUP, NOT CMT_EXTERN).
+ *
+ * A MODULE WITH THREAD-LOCAL VARIABLES (LINK_LOCAL):
+ * CMT_LINK_LOCAL_NOW:     CMT_LINK_NOW WITH CMT_LINK_LOCAL_ONCE, ELSE
+ *                         CMT_LINK_SOLO_NOW.
+ * CMT_LINK_LOCAL_AT_MAIN: CMT_LINK_AT_MAIN WITH CMT_LINK_LOCAL_ONCE, ELSE
+ *                         CMT_LINK_SOLO_AT_MAIN.
  *
  * NONE OF THEM:          A CMT_EXTERN FILE: THE CMT_SETUP FILE HAS THEM.
  */
@@ -712,6 +771,24 @@
 #endif /* !CMT_LINK_NOW */
 #endif /* !CMT_EXTERN */
 #endif /* CMT_SETUP */
+
+#ifdef CMT_LINK_LOCAL_ONCE
+#ifdef CMT_LINK_NOW
+#define CMT_LINK_LOCAL_NOW
+#endif /* CMT_LINK_NOW */
+
+#ifdef CMT_LINK_AT_MAIN
+#define CMT_LINK_LOCAL_AT_MAIN
+#endif /* CMT_LINK_AT_MAIN */
+#else /* !CMT_LINK_LOCAL_ONCE */
+#ifdef CMT_LINK_SOLO_NOW
+#define CMT_LINK_LOCAL_NOW
+#endif /* CMT_LINK_SOLO_NOW */
+
+#ifdef CMT_LINK_SOLO_AT_MAIN
+#define CMT_LINK_LOCAL_AT_MAIN
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* CMT_LINK_LOCAL_ONCE */
 /* ************************ [^] WHERE OBJECTS GO [^] ************************ */
 
 /* ********************** [v] SETUP AND SETDOWN [v] ************************* */
@@ -736,13 +813,14 @@
  *   (NONE)            CMT_RUN_* IS EMPTY: ONLY MODULES main INCLUDED RUN
  */
 #ifdef CMT_LINK_ONCE
-#ifndef __cplusplus /* C++ */
 #ifdef _MSC_VER /* MSVC */
+#ifndef __cplusplus /* NOT IN C++: THE NAMES ARE MANGLED THERE */
 #if (_MSC_VER >= 1300) /* 7.0+ (VISUAL STUDIO .NET 2002) */
 #define CMT_LINK_ALIAS
 #else /* _MSC_VER < 1300 */
 #define CMT_LINK_POINTER
 #endif /* _MSC_VER >= 1300 */
+#endif /* !__cplusplus */
 #else /* !_MSC_VER */
 #define CMT_LINK_WEAK
 #ifdef __APPLE__ /* NOT TESTED ON A MAC: KEEP THE OLD RULE THERE */
@@ -754,7 +832,6 @@
 #endif /* _WIN32 */
 #endif /* __clang__ */
 #endif /* _MSC_VER */
-#endif /* !__cplusplus */
 #endif /* CMT_LINK_ONCE */
 
 #ifndef KNR_STYLE /* STANDARD C */

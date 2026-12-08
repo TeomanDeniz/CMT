@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__TITLE \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__TITLE)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::TITLE(const char *STRING)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__TITLE_CONTENT(STRING);\
-		\
+		CONSOLE_TITLE(THIS->CMT__METHOD__STATE(), STRING);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::title(const char *STRING)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->TITLE(STRING);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

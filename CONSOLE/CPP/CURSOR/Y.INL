@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__CURSOR_Y \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__CURSOR_Y)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::CURSOR::Y(unsigned int Y_VALUE)\
+		*cmt::CONSOLE::T_CURSOR::Y(unsigned int Y_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_Y_CONTENT(Y_VALUE);\
-		\
+		CONSOLE_CURSOR_Y(THIS->CMT__METHOD__STATE(), Y_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::cursor::y(unsigned int Y_VALUE)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->CURSOR.Y(Y_VALUE);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

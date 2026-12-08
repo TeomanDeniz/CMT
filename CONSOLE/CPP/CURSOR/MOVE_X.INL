@@ -3,26 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__CURSOR_MOVE_X \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__CURSOR_MOVE_X)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::CURSOR::MOVE_X(int X_VALUE)\
+		*cmt::CONSOLE::T_CURSOR::MOVE_X(int X_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_MOVE_X_CONTENT(X_VALUE);\
-		\
+		CONSOLE_CURSOR_MOVE_X(THIS->CMT__METHOD__STATE(), X_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::cursor::move_x(int X_VALUE)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->CURSOR.MOVE_X(\
-			X_VALUE\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

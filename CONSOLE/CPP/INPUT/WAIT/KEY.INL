@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__INPUT_WAIT_KEY \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__INPUT_WAIT_KEY)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::INPUT::WAIT::KEY(void)\
+		*cmt::CONSOLE::T_INPUT_WAIT::KEY(void)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT();\
-		\
+		CONSOLE_INPUT_WAIT_KEY(THIS->CMT__METHOD__STATE());\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::input::wait::key(void)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->INPUT.WAIT.KEY();\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

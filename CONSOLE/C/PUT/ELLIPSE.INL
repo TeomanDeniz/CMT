@@ -47,6 +47,7 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_PUT_ELLIPSE \
+	LINK_FUNCTION(CONSOLE_PUT_ELLIPSE)\
 	FUNCTION_HEADER__CONSOLE_PUT_ELLIPSE \
 	{\
 		LOCALMACRO__CMT_CONSOLE__PUT_ELLIPSE_CONTENT(\
@@ -54,14 +55,16 @@
 		);\
 	}\
 	\
+	LINK_FUNCTION(console_put_ellipse)\
 	FUNCTION_HEADER__console_put_ellipse \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUT_ELLIPSE_CONTENT(\
-			CHARACTER, START_X, START_Y, END_X, END_Y\
+		CONSOLE_PUT_ELLIPSE(\
+			(struct S_CONSOLE *)(PTR)__this__, \
+			CHARACTER, \
+			START_X, \
+			START_Y, \
+			END_X, \
+			END_Y\
 		);\
 	}
 

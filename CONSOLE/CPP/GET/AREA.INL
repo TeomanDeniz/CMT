@@ -3,44 +3,23 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__GET_AREA \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__GET_AREA)\
 	char\
-		**cmt::CONSOLE::GET::AREA(\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
+		**cmt::CONSOLE::T_GET::AREA(\
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
 			unsigned int END_Y\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		char	**RESULT;\
-		\
-		LOCALMACRO__CMT_CONSOLE__GET_AREA_CONTENT(\
-			START_X, \
-			START_Y, \
-			END_X, \
-			END_Y, \
-			RESULT\
-		);\
-		\
-		return (RESULT);\
-	}\
-	\
-	char\
-		**cmt::console::get::area(\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
 		return (\
-			LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->GET.AREA(\
-				START_X,\
-				START_Y,\
-				END_X,\
+			CONSOLE_GET_AREA(\
+				THIS->CMT__METHOD__STATE(), \
+				START_X, \
+				START_Y, \
+				END_X, \
 				END_Y\
 			)\
 		);\

@@ -32,6 +32,8 @@
 
 `CONSOLE.HPP` provides a single object for everything a text console can do: writing text, drawing shapes into the screen buffer, colouring cells, moving and resizing the window, reading the buffer back, and receiving keyboard and mouse input. The goal is to hide the platform's console API behind one interface, so the same drawing code runs wherever CMT runs.
 
+Every method calls its plain C function, so `CONSOLE.HPP` includes `CONSOLE.H` and the [**C functions**](https://github.com/TeomanDeniz/CMT/tree/main/docs/MD/EN/CONSOLE/C.md) are there too.
+
 Every member returns the object itself, so calls chain:
 
 ```c

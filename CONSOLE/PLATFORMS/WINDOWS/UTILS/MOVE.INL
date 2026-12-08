@@ -68,9 +68,10 @@
 		\
 		if (!KERNEL32.GetConsoleWindow)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - KERNEL32.GetConsoleWindow was never "\
-				"resolved\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - KERNEL32.GetConsoleWindow was "\
+				"never resolved\n"\
 			);\
 			break ;\
 		}\
@@ -79,8 +80,9 @@
 		\
 		if (!__CMT_WIN__)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - no console window\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - no console window\n"\
 			);\
 			break ;\
 		}\
@@ -89,8 +91,9 @@
 		\
 		if (!__CMT_U32__)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - USER32 could not be connected\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - USER32 could not be connected\n"\
 			);\
 			break ;\
 		}\
@@ -108,8 +111,9 @@
 			)\
 		)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(\
-				"console." NAME "() - SetWindowPos failed\n"\
+			CONSOLE_WARNING(\
+				THIS, \
+				(char *)"console." NAME "() - SetWindowPos failed\n"\
 			);\
 			break ;\
 		}\

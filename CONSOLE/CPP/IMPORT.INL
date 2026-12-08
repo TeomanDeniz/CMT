@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__IMPORT \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__IMPORT)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::IMPORT(PTR DATA)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT(DATA);\
-		\
+		CONSOLE_IMPORT(THIS->CMT__METHOD__STATE(), DATA);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::import(ptr DATA)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->IMPORT(DATA);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

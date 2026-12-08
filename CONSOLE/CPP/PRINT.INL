@@ -2,33 +2,32 @@
 #error "ERROR - PLEASE DON'T USE THIS LIBRARY DIRECTLY!!!"
 #endif /* !CONSOLE_HPP */
 
-/******************************************************************************\
-|* VARIADIC ARGUMENTS CAN NOT BE FORWARDED, SO "print" RUNS THE SHARED        *|
-|* CONTENT ITSELF THROUGH A VIEW THAT ACTS AS A cmt::CONSOLE * FOR "->" AND   *|
-|* TURNS BACK INTO A cmt::console * FOR "return (THIS);".                     *|
-\******************************************************************************/
-
+/* VARIADIC: BOTH SPELLINGS HAND THEIR LIST TO CONSOLE_VPRINT */
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PRINT \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PRINT)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::PRINT(const char *FORMAT, VA_ARGS)\
 	VA_DECLARE\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		VA_LIST	ARGUMENTS;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(FORMAT);\
-		\
-		return (THIS);\
+		VA_BEGIN(ARGUMENTS, FORMAT);\
+		CONSOLE_VPRINT(CMT__METHOD__STATE(), FORMAT, ARGUMENTS);\
+		VA_END(ARGUMENTS);\
+		return (this);\
 	}\
 	\
-	cmt::console\
-		*cmt::console::print(const char *FORMAT, va_args)\
-	va_declare\
+	LINK_FUNCTION(CMT_CONSOLE_CPP__print)\
+	cmt::CONSOLE\
+		*cmt::CONSOLE::print(const char *FORMAT, VA_ARGS)\
+	VA_DECLARE\
 	{\
-		cmt::LOCALNAMESPACE__CONSOLE::VIEW	THIS(this);\
+		VA_LIST	ARGUMENTS;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(FORMAT);\
-		\
-		return (THIS);\
+		VA_BEGIN(ARGUMENTS, FORMAT);\
+		CONSOLE_VPRINT(CMT__METHOD__STATE(), FORMAT, ARGUMENTS);\
+		VA_END(ARGUMENTS);\
+		return (this);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

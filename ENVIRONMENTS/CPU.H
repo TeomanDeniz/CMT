@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/08/02 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -543,7 +543,7 @@
 \******************************************************************************/
 
 #ifndef CPU_H
-#define CPU_H 202610 /* VERSION */
+#define CPU_H 202612 /* VERSION */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "KNR_STYLE.H"
@@ -2600,12 +2600,26 @@ EXTERN_C_END
 #define LOCALLINKER__CPU_SETUP LINK_SETUP(CPU, LOCALSETUP__CPU)
 
 #ifdef CMT_LINK_NOW /* COMPILE THEM HERE */
+#ifdef CPUID_H
+#ifndef GET_CPUID
+/*
+ * CPUID.H IS STILL BEING READ (IT WAS INCLUDED FIRST), SO GET_CPUID DOES NOT
+ * EXIST YET. CPUID.H COMPILES THEM AT ITS END.
+ */
+#define LATELINKER__CPU \
+	LOCALLINKER__CPU \
+	LOCALLINKER__CPU_SETUP
+#endif /* !GET_CPUID */
+#endif /* CPUID_H */
+
+#ifndef LATELINKER__CPU
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__CPU
 LOCALLINKER__CPU_SETUP
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* !LATELINKER__CPU */
 #endif /* CMT_LINK_NOW */
 
 #ifdef CMT_LINK_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */

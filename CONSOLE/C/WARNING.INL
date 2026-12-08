@@ -21,18 +21,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_WARNING \
+	LINK_FUNCTION(CONSOLE_WARNING)\
 	FUNCTION_HEADER__CONSOLE_WARNING \
 	{\
 		LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(STRING);\
 	}\
 	\
+	LINK_FUNCTION(console_warning)\
 	FUNCTION_HEADER__console_warning \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(STRING);\
+		CONSOLE_WARNING((struct S_CONSOLE *)(PTR)__this__, STRING);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -16,7 +16,6 @@
 > ```cpp
 > #include "CMT/CONSOLE.HPP"
 > ```
-> ### Requires C++11 or newer.
 
 > ## 📖 Other versions of this document
 > This page documents the **C++** interface, the one you get automatically when compiling as C++.
@@ -33,7 +32,7 @@
 
 `CONSOLE.HPP` provides a single class for everything a text console can do: writing text, drawing shapes into the screen buffer, colouring cells, moving and resizing the window, reading the buffer back, and receiving keyboard and mouse input. The goal is to hide the platform's console API behind one interface, so the same drawing code runs wherever CMT runs.
 
-When the header is compiled as C++, the two C interfaces are not compiled at all; you get the class. It was shaped to read exactly like the C object interface, so a file can move between C and C++ without being rewritten.
+When the header is compiled as C++, you get the class instead of the C object. Every member calls its plain C function, so `CONSOLE.HPP` includes `CONSOLE.H` and the [**C functions**](https://github.com/TeomanDeniz/CMT/tree/main/docs/MD/EN/CONSOLE/C.md) are there too. The class was shaped to read exactly like the C object interface, so a file can move between C and C++ without being rewritten.
 
 Every member returns a **pointer** to the console, so calls chain with `->`:
 

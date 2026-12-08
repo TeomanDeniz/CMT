@@ -3,18 +3,10 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__DESTRUCTOR \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__DESTRUCTOR)\
 	cmt::CONSOLE::~CONSOLE(void)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE__DESTRUCTOR_CONTENT();\
-	}\
-	\
-	cmt::console::~console(void)\
-	{\
-		cmt::CONSOLE	*THIS = reinterpret_cast<cmt::CONSOLE *>(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE__DESTRUCTOR_CONTENT();\
+		CONSOLE_DESTROY(CMT__METHOD__STATE());\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

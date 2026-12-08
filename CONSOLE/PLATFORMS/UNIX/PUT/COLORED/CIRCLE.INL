@@ -31,9 +31,6 @@
 ) \
 	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		\
 		long	__CMT_RING_LEFT__ = (long)(___START_X___);\
 		long	__CMT_RING_RIGHT__ = (long)(___END_X___);\
 		long	__CMT_RING_TOP__ = (long)(___START_Y___);\
@@ -51,6 +48,9 @@
 		int		__CMT_RING_VALID__;\
 		int		__CMT_RING_UP_OK__;\
 		int		__CMT_RING_DOWN_OK__;\
+		\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_RING_LEFT__, __CMT_RING_RIGHT__);\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_RING_TOP__, __CMT_RING_BOTTOM__);\

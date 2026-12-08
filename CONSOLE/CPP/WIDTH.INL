@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__WIDTH \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__WIDTH)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::WIDTH(unsigned int WIDTH_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(WIDTH_VALUE);\
-		\
+		CONSOLE_WIDTH(THIS->CMT__METHOD__STATE(), WIDTH_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::width(unsigned int WIDTH_VALUE)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->WIDTH(WIDTH_VALUE);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__DEFAULT_COLOR \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__DEFAULT_COLOR)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::DEFAULT_COLOR(void)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__DEFAULT_COLOR_CONTENT();\
-		\
+		CONSOLE_DEFAULT_COLOR(THIS->CMT__METHOD__STATE());\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::default_color(void)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->DEFAULT_COLOR();\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

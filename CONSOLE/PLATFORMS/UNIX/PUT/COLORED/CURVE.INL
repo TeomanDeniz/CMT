@@ -16,9 +16,6 @@
 ) \
 	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		\
 		const double	__CMT_CURVE_AX__ = (double)(long)(___START_X___);\
 		const double	__CMT_CURVE_AY__ = (double)(long)(___START_Y___);\
 		const double	__CMT_CURVE_DX__ = (double)(long)(___END_X___);\
@@ -34,6 +31,9 @@
 		double			__CMT_CURVE_CY__;\
 		long			__CMT_CURVE_STEPS__;\
 		long			__CMT_CURVE_STEP__;\
+		\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		LOCALMACRO__CMT_CONSOLE__SQRT(\
 			__CMT_CURVE_LENGTH__, \

@@ -39,6 +39,7 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_PUT_COLORED_STRING \
+	LINK_FUNCTION(CONSOLE_PUT_COLORED_STRING)\
 	FUNCTION_HEADER__CONSOLE_PUT_COLORED_STRING \
 	{\
 		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT(\
@@ -46,14 +47,15 @@
 		);\
 	}\
 	\
+	LINK_FUNCTION(console_put_colored_string)\
 	FUNCTION_HEADER__console_put_colored_string \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_STRING_CONTENT(\
-			STRING, COLOR_VALUE, X, Y\
+		CONSOLE_PUT_COLORED_STRING(\
+			(struct S_CONSOLE *)(PTR)__this__, \
+			STRING, \
+			COLOR_VALUE, \
+			X, \
+			Y\
 		);\
 	}
 

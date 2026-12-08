@@ -25,18 +25,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_CURSOR_COLOR \
+	LINK_FUNCTION(CONSOLE_CURSOR_COLOR)\
 	FUNCTION_HEADER__CONSOLE_CURSOR_COLOR \
 	{\
 		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT(COLOR_VALUE);\
 	}\
 	\
+	LINK_FUNCTION(console_cursor_color)\
 	FUNCTION_HEADER__console_cursor_color \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT(COLOR_VALUE);\
+		CONSOLE_CURSOR_COLOR((struct S_CONSOLE *)(PTR)__this__, COLOR_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

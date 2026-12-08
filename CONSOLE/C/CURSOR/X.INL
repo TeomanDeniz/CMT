@@ -21,18 +21,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_CURSOR_X \
+	LINK_FUNCTION(CONSOLE_CURSOR_X)\
 	FUNCTION_HEADER__CONSOLE_CURSOR_X \
 	{\
 		LOCALMACRO__CMT_CONSOLE__CURSOR_X_CONTENT(X_VALUE);\
 	}\
 	\
+	LINK_FUNCTION(console_cursor_x)\
 	FUNCTION_HEADER__console_cursor_x \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_X_CONTENT(X_VALUE);\
+		CONSOLE_CURSOR_X((struct S_CONSOLE *)(PTR)__this__, X_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

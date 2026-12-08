@@ -69,6 +69,7 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_PUT_CURVE \
+	LINK_FUNCTION(CONSOLE_PUT_CURVE)\
 	FUNCTION_HEADER__CONSOLE_PUT_CURVE \
 	{\
 		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT(\
@@ -82,13 +83,11 @@
 		);\
 	}\
 	\
+	LINK_FUNCTION(console_put_curve)\
 	FUNCTION_HEADER__console_put_curve \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUT_CURVE_CONTENT(\
+		CONSOLE_PUT_CURVE(\
+			(struct S_CONSOLE *)(PTR)__this__, \
 			CHARACTER, \
 			START_X, \
 			START_Y, \

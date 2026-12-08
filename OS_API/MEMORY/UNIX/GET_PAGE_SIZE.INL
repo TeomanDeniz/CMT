@@ -25,15 +25,17 @@
 #define LOCALFUNCTION__GET_PAGE_SIZE \
 	FUNCTION_HEADER__GET_PAGE_SIZE \
 	{\
+		LET	RESULT;\
+		\
 		if (PAGE_SIZE)\
 			return (PAGE_SIZE);\
 		\
-		const LET	RESULT = (LET)LOCALMACRO__PAGE_PREPARER;\
+		RESULT = (LET)LOCALMACRO__PAGE_PREPARER;\
 		\
 		if (!RESULT)\
 			return ((LET)4096);\
 		\
-		return (LOCALMACRO__PAGE_PREPARER);\
+		return (RESULT);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

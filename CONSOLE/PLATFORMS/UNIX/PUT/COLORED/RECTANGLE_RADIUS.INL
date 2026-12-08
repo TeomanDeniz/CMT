@@ -15,9 +15,6 @@
 ) \
 	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		\
 		long	__CMT_SOFT_LEFT__ = (long)(___START_X___);\
 		long	__CMT_SOFT_RIGHT__ = (long)(___END_X___);\
 		long	__CMT_SOFT_TOP__ = (long)(___START_Y___);\
@@ -26,6 +23,9 @@
 		long	__CMT_SOFT_ROW__;\
 		long	__CMT_SOFT_WIDE__;\
 		long	__CMT_SOFT_HIGH__;\
+		\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_SOFT_LEFT__, __CMT_SOFT_RIGHT__);\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_SOFT_TOP__, __CMT_SOFT_BOTTOM__);\

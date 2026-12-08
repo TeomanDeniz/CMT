@@ -3,24 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__CURSOR_SHOW \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__CURSOR_SHOW)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::CURSOR::SHOW(BOOLEAN STATE)\
+		*cmt::CONSOLE::T_CURSOR::SHOW(BOOLEAN STATE)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_SHOW_CONTENT(STATE);\
-		\
+		CONSOLE_CURSOR_SHOW(THIS->CMT__METHOD__STATE(), STATE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::cursor::show(boolean STATE)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->CURSOR.SHOW(STATE);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

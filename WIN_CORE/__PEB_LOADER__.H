@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/05/19 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -179,7 +179,10 @@
  */
 #include "../LINKER.H"
 /******* """""""""""""
+ * #define LINK_FUNCTION(NAME)
  * #define LINK_SETUP(NAME, CODE)
+ * #define CMT_LINK_NOW
+ * #define CMT_LINK_AT_MAIN
  * #define CMT_LINK_SOLO_NOW
  * #define CMT_LINK_SOLO_AT_MAIN
  * #define CMT_CALL_SETUP(NAME)
@@ -280,6 +283,70 @@ extern unsigned long	READ_GS_QWORD();
 EXTERN_C_END
 /* **************************** [^] EXTERNS [^] ***************************** */
 
+/* *************************** [v] READ IN C [v] **************************** */
+/*
+ * READ_FS_DWORD AND READ_GS_QWORD ARE PLAIN C FUNCTIONS WHERE THE COMPILER
+ * CAN READ FS/GS ITSELF (GNU INLINE ASSEMBLY, VISUAL C++ 2005+ INTRINSICS),
+ * SO THE LINKER CAN KEEP ONE COPY OF THE WHOLE MODULE. ELSEWHERE THEY ARE
+ * SECTIONS, AND THE MODULE IS COMPILED ONCE (THE FILE WITH main).
+ */
+#ifdef __GNUC__ /* GCC, CLANG */
+#define LOCALMACRO__PEB_READ_GNU
+#endif /* __GNUC__ */
+
+#ifdef __TINYC__ /* TCC */
+#ifndef LOCALMACRO__PEB_READ_GNU
+#define LOCALMACRO__PEB_READ_GNU
+#endif /* !LOCALMACRO__PEB_READ_GNU */
+#endif /* __TINYC__ */
+
+#ifndef LOCALMACRO__PEB_READ_GNU
+#ifdef _MSC_VER
+#if (_MSC_VER >= 1400) /* 8.0+ (VISUAL STUDIO 2005), CLANG-CL */
+#define LOCALMACRO__PEB_READ_INTRINSIC
+#endif /* _MSC_VER >= 1400 */
+#endif /* _MSC_VER */
+#endif /* !LOCALMACRO__PEB_READ_GNU */
+
+#ifdef LOCALMACRO__PEB_READ_GNU
+#define LOCALMACRO__PEB_READ_IN_C
+#endif /* LOCALMACRO__PEB_READ_GNU */
+
+#ifdef LOCALMACRO__PEB_READ_INTRINSIC
+#define LOCALMACRO__PEB_READ_IN_C
+
+EXTERN_C_START
+#ifdef __SYSTEM_32_BIT__
+unsigned long	__readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
+#else /* !__SYSTEM_32_BIT__ */
+#ifdef __SYSTEM_64_BIT__
+unsigned __int64	__readgsqword(unsigned long);
+#pragma intrinsic(__readgsqword)
+#endif /* __SYSTEM_64_BIT__ */
+#endif /* __SYSTEM_32_BIT__ */
+EXTERN_C_END
+#endif /* LOCALMACRO__PEB_READ_INTRINSIC */
+
+#ifdef LOCALMACRO__PEB_READ_IN_C /* ALL C: KEEP ONE COPY */
+#ifdef CMT_LINK_NOW
+#define LOCALMACRO__PEB_LOADER_NOW
+#endif /* CMT_LINK_NOW */
+
+#ifdef CMT_LINK_AT_MAIN
+#define LOCALMACRO__PEB_LOADER_AT_MAIN
+#endif /* CMT_LINK_AT_MAIN */
+#else /* !LOCALMACRO__PEB_READ_IN_C */
+#ifdef CMT_LINK_SOLO_NOW
+#define LOCALMACRO__PEB_LOADER_NOW
+#endif /* CMT_LINK_SOLO_NOW */
+
+#ifdef CMT_LINK_SOLO_AT_MAIN
+#define LOCALMACRO__PEB_LOADER_AT_MAIN
+#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* LOCALMACRO__PEB_READ_IN_C */
+/* *************************** [^] READ IN C [^] **************************** */
+
 /**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**\
 |**@                                                                        @**|
 |**@            @@@@@@@@@   @@@@@  @@@@@ @@@@@@@@@@@    @@@@@@@             @**|
@@ -308,7 +375,7 @@ EXTERN_C_END
 
 
 #ifdef CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
-#ifndef __TINYC__
+#ifndef LOCALMACRO__PEB_READ_IN_C
 #ifdef __SYSTEM_32_BIT__
 #define LOCALSETUP__PEB_LOADER ((int (*)())READ_FS_DWORD)();
 #else /* !__SYSTEM_32_BIT__ */
@@ -316,7 +383,7 @@ EXTERN_C_END
 #define LOCALSETUP__PEB_LOADER ((int (*)())READ_GS_QWORD)();
 #endif /* __SYSTEM_64_BIT__ */
 #endif /* __SYSTEM_32_BIT__ */
-#endif /* !__TINYC__ */
+#endif /* !LOCALMACRO__PEB_READ_IN_C */
 #endif /* CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS */
 
 /*   /\   #==========================================================#   /\   */
@@ -346,7 +413,7 @@ EXTERN_C_END
 /* **************************** [^] INCLUDES [^] **************************** */
 
 #ifdef __SYSTEM_32_BIT__
-#ifndef __TINYC__
+#ifndef LOCALMACRO__PEB_READ_IN_C
 #define LOCALLINKER__READ_GS_QWORD
 #define LOCALLINKER__READ_FS_DWORD \
 	SECTION (unsigned int, READ_FS_DWORD, (unsigned int OFFSET))\
@@ -355,10 +422,18 @@ EXTERN_C_END
 		MOV_EAX_FROM_PTR_FS_EAX\
 		RET\
 	END
-#else /* __TINYC__ */
+#else /* LOCALMACRO__PEB_READ_IN_C */
 #define LOCALLINKER__READ_GS_QWORD
+#ifdef LOCALMACRO__PEB_READ_INTRINSIC
 #define LOCALLINKER__READ_FS_DWORD \
-	unsigned int\
+	LINK_FUNCTION(READ_FS_DWORD) unsigned int\
+		READ_FS_DWORD(unsigned int OFFSET)\
+	{\
+		return ((unsigned int)__readfsdword(OFFSET));\
+	}
+#else /* LOCALMACRO__PEB_READ_GNU */
+#define LOCALLINKER__READ_FS_DWORD \
+	LINK_FUNCTION(READ_FS_DWORD) unsigned int\
 		READ_FS_DWORD(unsigned int OFFSET)\
 		{\
 			unsigned int	RETURN;\
@@ -370,7 +445,8 @@ EXTERN_C_END
 			);\
 			return (RETURN);\
 		}
-#endif /* !__TINYC__ */
+#endif /* LOCALMACRO__PEB_READ_INTRINSIC */
+#endif /* !LOCALMACRO__PEB_READ_IN_C */
 
 #define LOCALMACRO__CONTAINING_RECORD(ADDRESS, TYPE, FIELD) \
 	(\
@@ -380,7 +456,7 @@ EXTERN_C_END
 #define LOCALMACRO__GET_PEB_PTR() ((struct S_PEB *)READ_FS_DWORD(0X30))
 #else /* !__SYSTEM_32_BIT__ */
 #ifdef __SYSTEM_64_BIT__
-#ifndef __TINYC__
+#ifndef LOCALMACRO__PEB_READ_IN_C
 #define LOCALLINKER__READ_FS_DWORD
 #define LOCALLINKER__READ_GS_QWORD \
 	SECTION (\
@@ -397,10 +473,18 @@ EXTERN_C_END
 		MOV_RAX_FROM_PTR_GS_RCX /* ALWAYS RCX, IT'S FOR WIN64 ANYWAY */\
 		RET\
 	END
-#else /* __TINYC__ */
+#else /* LOCALMACRO__PEB_READ_IN_C */
 #define LOCALLINKER__READ_FS_DWORD
+#ifdef LOCALMACRO__PEB_READ_INTRINSIC
 #define LOCALLINKER__READ_GS_QWORD \
-	unsigned long long\
+	LINK_FUNCTION(READ_GS_QWORD) unsigned long long\
+		READ_GS_QWORD(unsigned long long OFFSET)\
+	{\
+		return ((unsigned long long)__readgsqword((unsigned long)OFFSET));\
+	}
+#else /* LOCALMACRO__PEB_READ_GNU */
+#define LOCALLINKER__READ_GS_QWORD \
+	LINK_FUNCTION(READ_GS_QWORD) unsigned long long\
 		READ_GS_QWORD(unsigned long long OFFSET)\
 		{\
 			unsigned long long	RETURN;\
@@ -412,7 +496,8 @@ EXTERN_C_END
 			);\
 			return (RETURN);\
 		}
-#endif /* !__TINYC__ */
+#endif /* LOCALMACRO__PEB_READ_INTRINSIC */
+#endif /* !LOCALMACRO__PEB_READ_IN_C */
 
 #define LOCALMACRO__CONTAINING_RECORD(ADDRESS, TYPE, FIELD) \
 	(\
@@ -445,21 +530,23 @@ EXTERN_C_END
 #define LOCALLINKER__PEB_GET_MODULE_BASE \
 	FUNCTION_HEADER__PEB_GET_MODULE_BASE\
 	{\
-		struct S_PEB	*THE_PEB = LOCALMACRO__GET_PEB_PTR();\
+		struct S_PEB				*THE_PEB = LOCALMACRO__GET_PEB_PTR();\
+		const struct S_LIST_ENTRY	*HEAD;\
+		struct S_LIST_ENTRY			*CURSOR;\
 		\
 		if (!THE_PEB || !THE_PEB->LDR)\
 			return (0);\
 		\
-		const struct S_LIST_ENTRY	*const HEAD = \
-			&THE_PEB->LDR->IN_LOAD_ORDER_MODULE_LIST;\
-		struct S_LIST_ENTRY			*CURSOR = HEAD->FLINK;\
+		HEAD = &THE_PEB->LDR->IN_LOAD_ORDER_MODULE_LIST;\
+		CURSOR = HEAD->FLINK;\
 		\
 		while (CURSOR != HEAD)\
 		{\
-			struct S_LDR_DATA_TABLE_ENTRY	*ENTRY = \
+			struct S_LDR_DATA_TABLE_ENTRY	*ENTRY = (\
 				LOCALMACRO__CONTAINING_RECORD(\
 					CURSOR, struct S_LDR_DATA_TABLE_ENTRY, IN_LOAD_ORDER_LINKS\
-				);\
+				)\
+			);\
 			\
 			if (ENTRY->BASE_DLL_NAME.BUFFER)\
 			{\
@@ -731,8 +818,8 @@ EXTERN_C_END
 #define LOCALLINKER__PEB_LOADER \
 	LOCALLINKER__READ_FS_DWORD \
 	LOCALLINKER__READ_GS_QWORD \
-	LOCALLINKER__PEB_GET_MODULE_BASE \
-	LOCALLINKER__PEB_GET_EXPORT
+	LINK_FUNCTION(PEB_GET_MODULE_BASE) LOCALLINKER__PEB_GET_MODULE_BASE \
+	LINK_FUNCTION(PEB_GET_EXPORT) LOCALLINKER__PEB_GET_EXPORT
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
@@ -745,23 +832,23 @@ EXTERN_C_END
 #define LOCALLINKER__PEB_LOADER_SETUP
 #endif /* LOCALSETUP__PEB_LOADER */
 
-#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+#ifdef LOCALMACRO__PEB_LOADER_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__PEB_LOADER
 LOCALLINKER__PEB_LOADER_SETUP
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_NOW */
+#endif /* LOCALMACRO__PEB_LOADER_NOW */
 
-#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+#ifdef LOCALMACRO__PEB_LOADER_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__PEB_LOADER
 #define GLOBALLINKER__PEB_LOADER \
 	LOCALLINKER__PEB_LOADER \
 	LOCALLINKER__PEB_LOADER_SETUP
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* LOCALMACRO__PEB_LOADER_AT_MAIN */
 
 #ifdef LOCALSETUP__PEB_LOADER /* main CALLS IT */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */

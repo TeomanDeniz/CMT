@@ -7,16 +7,26 @@
 /******* """"""""""""""""""""""""
  * typedef	PTR;
  */
-#include "../../WIN_CORE/KERNEL32.H"
-/******* """""""""""""""""""""""""""
+#include "../../WIN_CORE/STRUCTS/CRITICAL_SECTION.H"
+/******* """""""""""""""""""""""""""""""""""""""""""
  * struct S_CRITICAL_SECTION;
- * struct S_KERNEL32	KERNEL32;
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
 /* **************************** [v] TYPEDEFS [v] **************************** */
 typedef struct S_CRITICAL_SECTION	T_MUTEX;
 /* **************************** [^] TYPEDEFS [^] **************************** */
+
+/*
+ * KERNEL32.H COMES AFTER T_MUTEX. WITHOUT INLINE ASSEMBLY (TCC, MSVC x64)
+ * KERNEL32.H GOES DOWN TO MEMORY.H, AND MEMORY.H USES T_MUTEX.
+ */
+/* **************************** [v] INCLUDES [v] **************************** */
+#include "../../WIN_CORE/KERNEL32.H"
+/******* """""""""""""""""""""""""""
+ * struct S_KERNEL32	KERNEL32;
+ */
+/* **************************** [^] INCLUDES [^] **************************** */
 
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER__MUTEX_CREATE \

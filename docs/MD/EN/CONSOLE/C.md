@@ -172,6 +172,8 @@ This is the deliberate trade of this interface: a little more typing, and in exc
 | `void console_error_at(struct s_console *, char *, char *, unsigned int);`                                                                                 |
 | `void CONSOLE_PRINT(struct S_CONSOLE *, const char *, VA_ARGS);`                                                                                           |
 | `void console_print(struct s_console *, const char *, va_args);`                                                                                           |
+| `void CONSOLE_VPRINT(struct S_CONSOLE *, const char *, VA_LIST);`                                                                                          |
+| `void console_vprint(struct s_console *, const char *, va_list);`                                                                                          |
 | `void CONSOLE_PUSH(struct S_CONSOLE *);`                                                                                                                   |
 | `void console_push(struct s_console *);`                                                                                                                   |
 | `void CONSOLE_POP(struct S_CONSOLE *);`                                                                                                                    |
@@ -460,9 +462,24 @@ console_error_at(&con, "could not open the file\n", LOG_CURRENT);
 ```c
 void	CONSOLE_PRINT(struct S_CONSOLE *, const char *, VA_ARGS);
 void	console_print(struct s_console *, const char *, va_args);
+void	CONSOLE_VPRINT(struct S_CONSOLE *, const char *, VA_LIST);
+void	console_vprint(struct s_console *, const char *, va_list);
 ```
 
 A formatter written from scratch: no C runtime, no `libm`. Output goes through `log`, so `print` honours `push` and `pop` like everything else.
+
+`vprint` takes an argument list you already started, like `vprintf`. Use it to write your own printing function on top of the console:
+
+```c
+void	MY_LOG(struct S_CONSOLE *CON, const char *FORMAT, ...)
+{
+	VA_LIST	ARGUMENTS;
+
+	VA_BEGIN(ARGUMENTS, FORMAT);
+	CONSOLE_VPRINT(CON, FORMAT, ARGUMENTS);
+	VA_END(ARGUMENTS);
+}
+```
 
 | Conversion | Meaning                                    |
 | ---------- | ------------------------------------------ |

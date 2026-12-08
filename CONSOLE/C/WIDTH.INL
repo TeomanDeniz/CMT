@@ -23,18 +23,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_WIDTH \
+	LINK_FUNCTION(CONSOLE_WIDTH)\
 	FUNCTION_HEADER__CONSOLE_WIDTH \
 	{\
 		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(WIDTH_VALUE);\
 	}\
 	\
+	LINK_FUNCTION(console_width)\
 	FUNCTION_HEADER__console_width \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__WIDTH_CONTENT(WIDTH_VALUE);\
+		CONSOLE_WIDTH((struct S_CONSOLE *)(PTR)__this__, WIDTH_VALUE);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

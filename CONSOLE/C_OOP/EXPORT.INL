@@ -13,15 +13,12 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CMT_CONSOLE_C_OOP__EXPORT \
+	LINK_FUNCTION(CMT_CONSOLE_C_OOP__EXPORT)\
 	FUNCTION_HEADER__CMT_CONSOLE_C_OOP__EXPORT \
 	{\
-		PTR	RESULT;\
-		\
 		OBJECT__CONNECT (CMT_CONSOLE);\
 		\
-		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT(RESULT);\
-		\
-		return (RESULT);\
+		return (CONSOLE_EXPORT((struct S_CONSOLE *)(PTR)THIS));\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

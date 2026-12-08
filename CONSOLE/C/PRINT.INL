@@ -15,6 +15,20 @@
 			struct s_console *const __this__, const char *FORMAT, va_args\
 		)\
 	va_declare
+#define FUNCTION_HEADER__CONSOLE_VPRINT \
+	void\
+		CONSOLE_VPRINT(\
+			struct S_CONSOLE *const THIS, \
+			const char *FORMAT, \
+			VA_LIST ARGUMENTS\
+		)
+#define FUNCTION_HEADER__console_vprint \
+	void\
+		console_vprint(\
+			struct s_console *const __this__, \
+			const char *FORMAT, \
+			va_list ARGUMENTS\
+		)
 #else /* K&R */
 #define FUNCTION_HEADER__CONSOLE_PRINT \
 	CONSOLE_PRINT(THIS, FORMAT, VA_ARGS)\
@@ -26,21 +40,53 @@
 	struct s_console	*const __this__;\
 	const char			*FORMAT;\
 	va_declare
+#define FUNCTION_HEADER__CONSOLE_VPRINT \
+	CONSOLE_VPRINT(THIS, FORMAT, ARGUMENTS)\
+	struct S_CONSOLE	*const THIS;\
+	const char			*FORMAT;\
+	VA_LIST				ARGUMENTS;
+#define FUNCTION_HEADER__console_vprint \
+	console_vprint(__this__, FORMAT, ARGUMENTS)\
+	struct s_console	*const __this__;\
+	const char			*FORMAT;\
+	va_list				ARGUMENTS;
 #endif /* !KNR_STYLE */
 
+/*
+ * THE CONTENT IS IN CONSOLE_VPRINT. THE OTHERS ONLY START THE ARGUMENT LIST
+ * AND HAND IT OVER (A VARIADIC FUNCTION CAN NOT FORWARD ITS "...").
+ */
 #define LOCALFUNCTION__CONSOLE_PRINT \
-	FUNCTION_HEADER__CONSOLE_PRINT \
+	LINK_FUNCTION(CONSOLE_VPRINT)\
+	FUNCTION_HEADER__CONSOLE_VPRINT \
 	{\
-		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(FORMAT);\
+		LOCALMACRO__CMT_CONSOLE__VPRINT_CONTENT(FORMAT);\
 	}\
 	\
+	LINK_FUNCTION(console_vprint)\
+	FUNCTION_HEADER__console_vprint \
+	{\
+		CONSOLE_VPRINT((struct S_CONSOLE *)(PTR)__this__, FORMAT, ARGUMENTS);\
+	}\
+	\
+	LINK_FUNCTION(CONSOLE_PRINT)\
+	FUNCTION_HEADER__CONSOLE_PRINT \
+	{\
+		VA_LIST	ARGUMENTS;\
+		\
+		VA_BEGIN(ARGUMENTS, FORMAT);\
+		CONSOLE_VPRINT(THIS, FORMAT, ARGUMENTS);\
+		VA_END(ARGUMENTS);\
+	}\
+	\
+	LINK_FUNCTION(console_print)\
 	FUNCTION_HEADER__console_print \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
+		VA_LIST	ARGUMENTS;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PRINT_CONTENT(FORMAT);\
+		VA_BEGIN(ARGUMENTS, FORMAT);\
+		CONSOLE_VPRINT((struct S_CONSOLE *)(PTR)__this__, FORMAT, ARGUMENTS);\
+		VA_END(ARGUMENTS);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

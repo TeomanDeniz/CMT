@@ -19,18 +19,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_INPUT_WAIT_MOUSE_ACTION \
+	LINK_FUNCTION(CONSOLE_INPUT_WAIT_MOUSE_ACTION)\
 	FUNCTION_HEADER__CONSOLE_INPUT_WAIT_MOUSE_ACTION \
 	{\
 		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_ACTION_CONTENT();\
 	}\
 	\
+	LINK_FUNCTION(console_input_wait_mouse_action)\
 	FUNCTION_HEADER__console_input_wait_mouse_action \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_MOUSE_ACTION_CONTENT();\
+		CONSOLE_INPUT_WAIT_MOUSE_ACTION((struct S_CONSOLE *)(PTR)__this__);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

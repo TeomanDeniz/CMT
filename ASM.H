@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2024/02/27 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -495,7 +495,7 @@ Still planning PTR
 \* @@@@@@@@@@@@@@@@@@@@@ TODO | PLEASE IGNORE THIS PART @@@@@@@@@@@@@@@@@@@@@ */
 
 #ifndef ASM_H
-#define ASM_H 202611 /* VERSION */
+#define ASM_H 202612 /* VERSION */
 #endif /* !ASM_H */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
@@ -661,8 +661,9 @@ Still planning PTR
  */
 #include "LINKER.H"
 /******* """"""""""
- * #define CMT_LINK_SOLO_NOW
- * #define CMT_LINK_SOLO_AT_MAIN
+ * #define LINK_LOCAL(NAME)
+ * #define CMT_LINK_LOCAL_NOW
+ * #define CMT_LINK_LOCAL_AT_MAIN
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
@@ -1075,6 +1076,7 @@ Still planning PTR
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
+#undef LOCALMACRO__ASM_FILLING_CONDITION /* "ASM/OP.INL" MAY SET AN EMPTY ONE */
 #define LOCALMACRO__ASM_FILLING_CONDITION if (G_ASM_MEMORY_MODE_ERROR == FALSE)
 #define LOCALMACRO__SECTION_START(RETURN_TYPE, NAME) \
 	{\
@@ -1256,27 +1258,29 @@ EXTERN_C_END
 /*   \/   #==========================================================#   \/   */
 
 #undef LOCALLINKER__ASM
-#define LOCALLINKER__ASM LOCAL BOOLEAN	G_ASM_MEMORY_MODE_ERROR = FALSE;
+#define LOCALLINKER__ASM \
+	LINK_LOCAL(G_ASM_MEMORY_MODE_ERROR)\
+	LOCAL BOOLEAN	G_ASM_MEMORY_MODE_ERROR = FALSE;
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                 LINKABLE MEMBER CREATION                 |  //\\  */
 /* '""""' #==========================================================# '""""' */
 
-#ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+#ifdef CMT_LINK_LOCAL_NOW /* COMPILE THEM HERE */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__ASM
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_NOW */
+#endif /* CMT_LINK_LOCAL_NOW */
 
-#ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
+#ifdef CMT_LINK_LOCAL_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 #undef GLOBALLINKER__ASM
 #define GLOBALLINKER__ASM \
 	LOCALLINKER__ASM
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
-#endif /* CMT_LINK_SOLO_AT_MAIN */
+#endif /* CMT_LINK_LOCAL_AT_MAIN */
 
 /**@@[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^][^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]*[^]@@**\
 |**@          _    _ _______ ____    _      _____ _   _ _  ________ _____   @**|

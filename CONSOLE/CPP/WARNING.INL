@@ -3,27 +3,17 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__WARNING \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__WARNING)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::WARNING(const char *STRING_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
-		char			*STRING = const_cast<char *>(STRING_VALUE);\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__WARNING_CONTENT(STRING);\
-		\
-		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::warning(const char *STRING_VALUE)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->WARNING(\
-			STRING_VALUE\
+		CONSOLE_WARNING(\
+			THIS->CMT__METHOD__STATE(), \
+			const_cast<char *>(STRING_VALUE)\
 		);\
-		\
-		return (SELF);\
+		return (THIS);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

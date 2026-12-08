@@ -3,27 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__XY \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__XY)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::XY(int X_VALUE, int Y_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__XY_CONTENT(X_VALUE, Y_VALUE);\
-		\
+		CONSOLE_XY(THIS->CMT__METHOD__STATE(), X_VALUE, Y_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::xy(int X_VALUE, int Y_VALUE)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->XY(\
-			X_VALUE,\
-			Y_VALUE\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

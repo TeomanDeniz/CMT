@@ -23,7 +23,7 @@
 |* CURSOR MOVE CANCELS IT.                                                    *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__OUT_FLUSH() \
+#define LOCALMACRO__CMT_CONSOLE__OUT_FLUSH_BODY() \
 	do\
 	{\
 		unsigned long	__CMT_FLUSH_DONE__ = (unsigned long)0;\
@@ -48,7 +48,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__OUT_BYTE(CHARACTER) \
+#define LOCALMACRO__CMT_CONSOLE__OUT_BYTE_BODY(CHARACTER) \
 	do\
 	{\
 		const char	__CMT_OUT_BYTE__ = (char)(CHARACTER);\
@@ -96,7 +96,7 @@
 |* BE MADE (OUT OF MEMORY) THE ITEM IS SKIPPED RATHER THAN OVERRUN.           *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__RESERVE(COUNT, OK) \
+#define LOCALMACRO__CMT_CONSOLE__RESERVE_BODY(COUNT, OK) \
 	do\
 	{\
 		const unsigned long	__CMT_RESERVE__ = (unsigned long)(COUNT);\
@@ -167,7 +167,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__OUT_TEXT(TEXT) \
+#define LOCALMACRO__CMT_CONSOLE__OUT_TEXT_BODY(TEXT) \
 	do\
 	{\
 		const char	*__CMT_OUT_TEXT__ = (TEXT);\
@@ -180,7 +180,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__OUT_NUMBER(VALUE) \
+#define LOCALMACRO__CMT_CONSOLE__OUT_NUMBER_BODY(VALUE) \
 	do\
 	{\
 		int	__CMT_NUMBER_ROOM__;\
@@ -297,7 +297,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__SET_PEN(ATTRIBUTE) \
+#define LOCALMACRO__CMT_CONSOLE__SET_PEN_BODY(ATTRIBUTE) \
 	do\
 	{\
 		int	__CMT_PEN_ROOM__;\
@@ -337,7 +337,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__MOVE_TO(AT_X, AT_Y) \
+#define LOCALMACRO__CMT_CONSOLE__MOVE_TO_BODY(AT_X, AT_Y) \
 	do\
 	{\
 		int	__CMT_MOVE_ROOM__;\
@@ -349,7 +349,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__CELL(AT_X, AT_Y, GLYPH, ATTRIBUTE) \
+#define LOCALMACRO__CMT_CONSOLE__CELL_BODY(AT_X, AT_Y, GLYPH, ATTRIBUTE) \
 	do\
 	{\
 		const long			__CMT_CELL_X__ = (long)(AT_X);\
@@ -405,7 +405,11 @@
 |* THE SHADOW SCREEN                                                          *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__SHADOW_RESIZE(NEW_WIDTH, NEW_HEIGHT, FILL) \
+#define LOCALMACRO__CMT_CONSOLE__SHADOW_RESIZE_BODY(\
+	NEW_WIDTH, \
+	NEW_HEIGHT, \
+	FILL\
+) \
 	do\
 	{\
 		unsigned int		__CMT_SHADOW_W__ = (unsigned int)(NEW_WIDTH);\
@@ -518,7 +522,7 @@
 	while (0)
 
 /* THE SHADOW SIDE OF A SCROLL: EVERY ROW MOVES UP ONE, THE LAST ONE IS NEW */
-#define LOCALMACRO__CMT_CONSOLE__SHADOW_SCROLL(FILL) \
+#define LOCALMACRO__CMT_CONSOLE__SHADOW_SCROLL_BODY(FILL) \
 	do\
 	{\
 		if (THIS->_CELLS && THIS->_CELLS_H)\
@@ -572,7 +576,7 @@
 |* KNOW NOTHING ABOUT (WHAT THE SHELL PRINTED ABOVE US BEFORE THE PROGRAM     *|
 |* STARTED); IT IS LEFT ALONE, SO COLOR() AND IMPORT() NEVER WIPE IT.         *|
 \******************************************************************************/
-#define LOCALMACRO__CMT_CONSOLE__REDRAW() \
+#define LOCALMACRO__CMT_CONSOLE__REDRAW_BODY() \
 	do\
 	{\
 		unsigned int	__CMT_REDRAW_ROW__;\
@@ -660,7 +664,7 @@
 	while (0)
 #endif /* TIOCGWINSZ */
 
-#define LOCALMACRO__CMT_CONSOLE__SYNC_SIZE() \
+#define LOCALMACRO__CMT_CONSOLE__SYNC_SIZE_BODY() \
 	do\
 	{\
 		unsigned int	__CMT_SIZE_COLUMNS__ = (unsigned)0;\
@@ -737,7 +741,7 @@
 |* PRINTF() LEFT ON THE LINE, JUST LIKE ON WINDOWS.                           *|
 \******************************************************************************/
 
-#define LOCALMACRO__CMT_CONSOLE__ENTER() \
+#define LOCALMACRO__CMT_CONSOLE__ENTER_BODY() \
 	do\
 	{\
 		if (!THIS->_BATCH)\
@@ -748,7 +752,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__ENTER_AT() \
+#define LOCALMACRO__CMT_CONSOLE__ENTER_AT_BODY() \
 	do\
 	{\
 		if (!THIS->_BATCH)\
@@ -760,7 +764,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__SETTLE() \
+#define LOCALMACRO__CMT_CONSOLE__SETTLE_BODY() \
 	do\
 	{\
 		if (!THIS->_BATCH)\
@@ -799,7 +803,7 @@
 	}\
 	while (0)
 
-#define LOCALMACRO__CMT_CONSOLE__BATCH_END() \
+#define LOCALMACRO__CMT_CONSOLE__BATCH_END_BODY() \
 	do\
 	{\
 		--THIS->_BATCH;\

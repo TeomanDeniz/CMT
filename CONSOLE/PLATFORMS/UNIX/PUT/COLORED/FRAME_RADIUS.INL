@@ -15,9 +15,6 @@
 ) \
 	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		\
 		long	__CMT_ROUND_LEFT__ = (long)(___START_X___);\
 		long	__CMT_ROUND_RIGHT__ = (long)(___END_X___);\
 		long	__CMT_ROUND_TOP__ = (long)(___START_Y___);\
@@ -28,6 +25,9 @@
 		long	__CMT_ROUND_PREVIOUS__;\
 		long	__CMT_ROUND_WIDE__;\
 		long	__CMT_ROUND_HIGH__;\
+		\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_ROUND_LEFT__, __CMT_ROUND_RIGHT__);\
 		LOCALMACRO__CMT_CONSOLE__SWAP(__CMT_ROUND_TOP__, __CMT_ROUND_BOTTOM__);\
@@ -42,7 +42,8 @@
 		\
 		if (__CMT_ROUND_RADIUS__ < (long)1)\
 		{\
-			LOCALMACRO__CMT_CONSOLE__PUT_COLORED_FRAME_CONTENT(\
+			CONSOLE_PUT_COLORED_FRAME(\
+				THIS, \
 				(___CHARACTER___), \
 				(___COLOR_VALUE___), \
 				(unsigned int)__CMT_ROUND_LEFT__, \

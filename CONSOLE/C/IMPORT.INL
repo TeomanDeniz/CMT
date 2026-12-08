@@ -21,18 +21,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_IMPORT \
+	LINK_FUNCTION(CONSOLE_IMPORT)\
 	FUNCTION_HEADER__CONSOLE_IMPORT \
 	{\
 		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT(DATA);\
 	}\
 	\
+	LINK_FUNCTION(console_import)\
 	FUNCTION_HEADER__console_import \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__IMPORT_CONTENT(DATA);\
+		CONSOLE_IMPORT((struct S_CONSOLE *)(PTR)__this__, DATA);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -25,37 +25,7 @@
 		if (PRINT_FILL >= 960)\
 		{\
 			PRINT_BUFFER[PRINT_FILL] = (char)0;\
-			\
-			{\
-				const unsigned char	*__CMT_LOG__ = \
-					(const unsigned char *)(PRINT_BUFFER);\
-				\
-				if (__CMT_LOG__)\
-				{\
-					LOCALMACRO__CMT_CONSOLE__ENTER();\
-					LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-					\
-					if (!THIS->_ACTIVE)\
-					{\
-						const unsigned char	*__CMT_LOG_RAW__ = __CMT_LOG__;\
-						\
-						while (*__CMT_LOG_RAW__)\
-						{\
-							LOCALMACRO__CMT_CONSOLE__OUT_BYTE(*__CMT_LOG_RAW__);\
-							++__CMT_LOG_RAW__;\
-						}\
-					}\
-					\
-					while (*__CMT_LOG__)\
-					{\
-						LOCALMACRO__CMT_CONSOLE__FEED(*__CMT_LOG__);\
-						++__CMT_LOG__;\
-					}\
-					\
-					LOCALMACRO__CMT_CONSOLE__BATCH_END();\
-				}\
-			}\
-			\
+			CONSOLE_LOG(THIS, PRINT_BUFFER);\
 			PRINT_FILL = 0;\
 		}\
 	}\

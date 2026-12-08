@@ -41,6 +41,7 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_GET_LINE \
+	LINK_FUNCTION(CONSOLE_GET_LINE)\
 	FUNCTION_HEADER__CONSOLE_GET_LINE \
 	{\
 		char	*RESULT;\
@@ -52,19 +53,18 @@
 		return (RESULT);\
 	}\
 	\
+	LINK_FUNCTION(console_get_line)\
 	FUNCTION_HEADER__console_get_line \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		char	*RESULT;\
-		\
-		LOCALMACRO__CMT_CONSOLE__GET_LINE_CONTENT(\
-			START_X, START_Y, END_X, END_Y, RESULT\
+		return (\
+			CONSOLE_GET_LINE(\
+				(struct S_CONSOLE *)(PTR)__this__, \
+				START_X, \
+				START_Y, \
+				END_X, \
+				END_Y\
+			)\
 		);\
-		\
-		return (RESULT);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

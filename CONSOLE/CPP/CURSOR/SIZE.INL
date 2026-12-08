@@ -3,26 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__CURSOR_SIZE \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__CURSOR_SIZE)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::CURSOR::SIZE(unsigned long SIZE_VALUE)\
+		*cmt::CONSOLE::T_CURSOR::SIZE(unsigned long SIZE_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_SIZE_CONTENT(SIZE_VALUE);\
-		\
+		CONSOLE_CURSOR_SIZE(THIS->CMT__METHOD__STATE(), SIZE_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::cursor::size(unsigned long SIZE_VALUE)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->CURSOR.SIZE(\
-			SIZE_VALUE\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

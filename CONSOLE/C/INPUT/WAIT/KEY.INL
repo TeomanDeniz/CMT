@@ -19,18 +19,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_INPUT_WAIT_KEY \
+	LINK_FUNCTION(CONSOLE_INPUT_WAIT_KEY)\
 	FUNCTION_HEADER__CONSOLE_INPUT_WAIT_KEY \
 	{\
 		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT();\
 	}\
 	\
+	LINK_FUNCTION(console_input_wait_key)\
 	FUNCTION_HEADER__console_input_wait_key \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__INPUT_WAIT_KEY_CONTENT();\
+		CONSOLE_INPUT_WAIT_KEY((struct S_CONSOLE *)(PTR)__this__);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

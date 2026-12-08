@@ -3,19 +3,21 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_COLORED_CIRCLE \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_COLORED_CIRCLE)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::COLORED::CIRCLE(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
+		*cmt::CONSOLE::T_PUT_COLORED::CIRCLE(\
+			char CHARACTER, \
+			unsigned int COLOR_VALUE, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
 			unsigned int END_Y\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CIRCLE_CONTENT(\
+		CONSOLE_PUT_COLORED_CIRCLE(\
+			THIS->CMT__METHOD__STATE(), \
 			CHARACTER, \
 			COLOR_VALUE, \
 			START_X, \
@@ -23,32 +25,7 @@
 			END_X, \
 			END_Y\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::colored::circle(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.COLORED.CIRCLE(\
-			CHARACTER,\
-			COLOR_VALUE,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

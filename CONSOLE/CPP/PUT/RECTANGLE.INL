@@ -3,48 +3,27 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_RECTANGLE \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_RECTANGLE)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::RECTANGLE(\
-			char CHARACTER,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
+		*cmt::CONSOLE::T_PUT::RECTANGLE(\
+			char CHARACTER, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
 			unsigned int END_Y\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_RECTANGLE_CONTENT(\
+		CONSOLE_PUT_RECTANGLE(\
+			THIS->CMT__METHOD__STATE(), \
 			CHARACTER, \
 			START_X, \
 			START_Y, \
 			END_X, \
 			END_Y\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::rectangle(\
-			char CHARACTER,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.RECTANGLE(\
-			CHARACTER,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

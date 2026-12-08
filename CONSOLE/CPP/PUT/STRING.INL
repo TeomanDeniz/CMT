@@ -3,37 +3,23 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_STRING \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_STRING)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::STRING(\
-			const char *STRING_VALUE,\
-			unsigned int X,\
+		*cmt::CONSOLE::T_PUT::STRING(\
+			const char *STRING_VALUE, \
+			unsigned int X, \
 			unsigned int Y\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		char			*STRING = const_cast<char *>(STRING_VALUE);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT(STRING, X, Y);\
-		\
-		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::string(\
-			const char *STRING_VALUE,\
-			unsigned int X,\
-			unsigned int Y\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.STRING(\
-			STRING_VALUE,\
-			X,\
+		CONSOLE_PUT_STRING(\
+			THIS->CMT__METHOD__STATE(), \
+			const_cast<char *>(STRING_VALUE), \
+			X, \
 			Y\
 		);\
-		\
-		return (SELF);\
+		return (THIS);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -15,10 +15,10 @@
 #define LOCALFUNCTION__GET_PAGE_SIZE \
 	FUNCTION_HEADER__GET_PAGE_SIZE \
 	{\
+		struct S_SYSTEM_INFO	INFO;\
+		\
 		if (PAGE_SIZE)\
 			return (PAGE_SIZE);\
-		\
-		struct S_SYSTEM_INFO	INFO;\
 		\
 		KERNEL32.GetSystemInfo(&INFO);\
 		return ((LET)INFO.PAGE_SIZE);\

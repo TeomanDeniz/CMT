@@ -1,5 +1,5 @@
 /******************************************************************************\
-# INC - __SETDOWN__                              #       Maximum Tension       #
+# __SETDOWN__                                    #       Maximum Tension       #
 ################################################################################
 #                                                #      -__            __-     #
 # Teoman Deniz                                   #  :    :!1!-_    _-!1!:    : #
@@ -8,18 +8,18 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/02 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
 #ifndef __SETDOWN___INC
-#define __SETDOWN___INC 202611 /* VERSION */
+#define __SETDOWN___INC 202612 /* VERSION */
 
 /*
-# THE SETDOWN OF EVERY MODULE, IN ORDER (GLOBALSETDOWN__NAME). THE DEFAULT
-# ASKS THE LINKER (THE FILE WITH main NEVER INCLUDED THE MODULE). A MODULE
-# REPLACES IT WITH CMT_CALL_SETDOWN WHEN IT IS INCLUDED (#undef, #define).
-*/
+ * THE SETDOWN OF EVERY MODULE, IN ORDER (GLOBALSETDOWN__NAME). THE DEFAULT
+ * ASKS THE LINKER (THE FILE WITH main NEVER INCLUDED THE MODULE). A MODULE
+ * REPLACES IT WITH CMT_CALL_SETDOWN WHEN IT IS INCLUDED (#undef, #define).
+ */
 
 /* **************************** [v] DEFAULTS [v] **************************** */
 #ifndef GLOBALSETDOWN__TRY_CATCH
@@ -35,7 +35,7 @@
 #endif /* !GLOBALSETDOWN__MEMORY */
 /* **************************** [^] DEFAULTS [^] **************************** */
 
-/* ******************* [v] MISSING ONES (VISUAL C++) [v] ******************** */
+/* ************************** [v] MISSING ONES [v] ************************** */
 #ifdef CMT_LINK_ALIAS
 #ifdef _M_IX86 /* 32-BIT NAMES START WITH "_" */
 #pragma comment(\
@@ -65,7 +65,18 @@ void	(*CMT_P_SETDOWN__TRY_CATCH)(void);
 void	(*CMT_P_SETDOWN__CONSOLE)(void);
 void	(*CMT_P_SETDOWN__MEMORY)(void);
 #endif /* CMT_LINK_POINTER */
-/* ******************* [^] MISSING ONES (VISUAL C++) [^] ******************** */
+
+#ifdef CMT_LINK_WEAK
+#ifdef __cplusplus /* C++: THE MODULES DEFINE THEM IN extern "C" */
+extern "C"
+{
+extern LOCALMACRO__WEAK void	CMT_SETDOWN__TRY_CATCH(void);
+extern LOCALMACRO__WEAK void	CMT_SETDOWN__CONSOLE(void);
+extern LOCALMACRO__WEAK void	CMT_SETDOWN__MEMORY(void);
+}
+#endif /* __cplusplus */
+#endif /* CMT_LINK_WEAK */
+/* ************************** [^] MISSING ONES [^] ************************** */
 
 /* **************************** [v] THE LIST [v] **************************** */
 #define EXPORT_CMT_SETDOWNS \

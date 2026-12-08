@@ -11,7 +11,8 @@
 	___END_X___, \
 	___END_Y___\
 ) \
-	LOCALMACRO__CMT_CONSOLE__PUT_COLORED_RECTANGLE_CONTENT(\
+	CONSOLE_PUT_COLORED_RECTANGLE(\
+		THIS, \
 		___CHARACTER___, \
 		(unsigned int)(THIS->GET.CURSOR.COLOR), \
 		___START_X___, \

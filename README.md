@@ -1,4 +1,6 @@
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/BANNERS/HEADER.png" ALT="Header" STYLE="WIDTH: 100%;"/>
+<p align="center">
+ <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/BANNERS/HEADER.png" alt="Header" style="width: 100%;"/>
+</p>
 
 **CMT (C Maximum Tension)** is a header-only ecosystem for the C language: one folder that gives C what it never had built in, and runs anywhere a C compiler exists.
 
@@ -42,7 +44,7 @@ Also if you need Highlighters, you can check [here](https://github.com/TeomanDen
   - [![][__WIN_CORE_GIF__] WINDOWS CORE](#-windows-core)
 - [Documentations](#documentations)
   - [BOUND_METHODS_IN_ISO_C_VIA_TRAMPOLINES](#-bound_methods_in_iso_c_via_trampolines)
-  - [CROSS_COMPILER_AUTO_LINKING_AND_CONSTRUCTION_METHOD_WITH_MACROS_ONLY](#-cross_compiler_auto_linking_and_construction_method_with_macros_only)
+  - [LINKER](#-linkermd)
   - [USE_ASSEMBLY_IN_PURE_C_WITHOUT_NEEDING_INLINE_ASSEMBLY](#-use_assembly_in_pure_c_without_needing_inline_assembly)
   - [THREAD_SUPPORT_IN_NON_MULTI_THREAD_PLATFORMS](#-thread_support_in_non_multi_thread_platforms)
 - [Extras](#extras)
@@ -207,7 +209,9 @@ If you include an `H` file in both C and C++, you just get stright functions or 
 
 # CMT Contents
 
-<IMG SRC="https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/BANNERS/DOC_HEADER.gif" ALT="DOC-Header" STYLE="WIDTH: 100%;"/>
+<p align="center">
+ <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/BANNERS/DOC_HEADER.gif" alt="DOC-Header" style="width: 100%;"/>
+</p>
 <p align="center">Come my child! I will show you the way.</p>
 
 ## ![][__GENERAL_GIF__] General
@@ -292,11 +296,11 @@ It explains how I managed to create real OOP ergonomics in pure C.
 
 Instead of calling `struct.member(&struct, 42);`, you can simply write: `struct.member(42);`.
 
-## [**[📜 CROSS_COMPILER_AUTO_LINKING_AND_CONSTRUCTION_METHOD_WITH_MACROS_ONLY.pdf](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/ARTICLES/EN/CROSS_COMPILER_AUTO_LINKING_AND_CONSTRUCTION_METHOD_WITH_MACROS_ONLY.pdf)**]
+## [**[📜 LINKER.md](https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/LINKER.md)**]
 
 It explains how I managed to define linkable functions and global variables only once, even though they are defined inside a header.
 
-It also explains how I created a custom constructor and destructor system that runs before and after the `main` function.
+It also explains the setup and setdown system that runs before and after the `main` function.
 
 ## [**[📜 USE_ASSEMBLY_IN_PURE_C_WITHOUT_NEEDING_INLINE_ASSEMBLY.pdf](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/ARTICLES/EN/USE_ASSEMBLY_IN_PURE_C_WITHOUT_NEEDING_INLINE_ASSEMBLY.pdf)**]
 
@@ -310,7 +314,9 @@ It explains how I implemented a custom threading system for platforms like MS-DO
 
 ## CMT Auto-Linker
 
-<IMG SRC="https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/BANNERS/AUTO_LINKER_HEADER.png" ALT="Header" STYLE="WIDTH: 100%;"/>
+<p align="center">
+ <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/BANNERS/AUTO_LINKER_HEADER.png" alt="Header" style="width: 100%;"/>
+</p>
 
 If you encounter a module marked with the **`AUTO-LINKER`** tag, it indicates that the module contains functions or global variables designed to be shared (linked) across your entire project.
 
@@ -343,7 +349,7 @@ For better control and reliability there, it is recommended to use the following
 
 ### 1. Define `CMT_EXTERN`
 
-Defined a macro named `CMT_EXTERN` at the top of "CMT.H" header or direct module include in your C files (Including the file that has `main` or `WinMain` function).
+Define a macro named `CMT_EXTERN` at the top of "CMT.H" header or direct module include in your C files (Including the file that has `main` or `WinMain` function).
 
 ```c
 #define CMT_EXTERN
@@ -383,7 +389,7 @@ Although this method may seem less elegant, it provides:
 
 In short, on old compilers, relying on a dedicated setup file like `CMT.c` is the most robust and portable way to use it. On modern compilers, you don't need it.
 
-Important note: It is not recommended to SETUP the entire CMT unless you're actually not using all modules.
+Important note: It is not recommended to SETUP the entire CMT unless you're actually using all modules.
 
 ## Icons and Headers
 
@@ -400,146 +406,146 @@ List of the icons:
 <summary>
 	<h3>32x32 (Original Size)</h3>
 </summary>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ABI.gif" ALT="ABI" TITLE="ABI"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ALIGN.gif" ALT="ALIGN" TITLE="ALIGN"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARCHITECTURE.gif" ALT="ARCHITECTURE" TITLE="ARCHITECTURE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARM_ASM.gif" ALT="ARM_ASM" TITLE="ARM_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ASM.gif" ALT="ASM" TITLE="ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ASM_CONTENT.gif" ALT="ASM_CONTENT" TITLE="ASM_CONTENT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ATTRIBUTES.gif" ALT="ATTRIBUTES" TITLE="ATTRIBUTES"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/BOOLEAN.gif" ALT="BOOLEAN" TITLE="BOOLEAN"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CDECL.gif" ALT="CDECL" TITLE="CDECL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CHECK_FEATURE.gif" ALT="CHECK_FEATURE" TITLE="CHECK_FEATURE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CLEAR_INSTRUCTION_CACHE.gif" ALT="CLEAR_INSTRUCTION_CACHE" TITLE="CLEAR_INSTRUCTION_CACHE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/COMMA_OPERATOR.gif" ALT="COMMA_OPERATOR" TITLE="COMMA_OPERATOR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CPU.gif" ALT="CPU" TITLE="CPU"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ENVIRONMENTS.gif" ALT="ENVIRONMENTS" TITLE="ENVIRONMENTS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/EXTERN_C.gif" ALT="EXTERN_C" TITLE="EXTERN_C"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/FAR.gif" ALT="FAR" TITLE="FAR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/FASTCALL.gif" ALT="FASTCALL" TITLE="FASTCALL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/GENERAL.gif" ALT="GENERAL" TITLE="GENERAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/GRAPHICS.gif" ALT="GRAPHICS" TITLE="GRAPHICS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/IGNORE_VAR.gif" ALT="IGNORE_VAR" TITLE="IGNORE_VAR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/INLINE_ASM.gif" ALT="INLINE_ASM" TITLE="INLINE_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/INTEL_ASM.gif" ALT="INTEL_ASM" TITLE="INTEL_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/KERNEL32.gif" ALT="KERNEL32" TITLE="KERNEL32"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/KEYWORDS.gif" ALT="KEYWORDS" TITLE="KEYWORDS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/KNR_STYLE.gif" ALT="KNR_STYLE" TITLE="KNR_STYLE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LIB.gif" ALT="LIB" TITLE="LIB"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LOCAL.gif" ALT="LOCAL" TITLE="LOCAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MEMORY.gif" ALT="MEMORY" TITLE="MEMORY"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MUTEX.gif" ALT="MUTEX" TITLE="MUTEX"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/OBJECT.gif" ALT="OBJECT" TITLE="OBJECT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/OBJECTS.gif" ALT="OBJECTS" TITLE="OBJECTS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/OS_API.gif" ALT="OS_API" TITLE="OS_API"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PACK.gif" ALT="PACK" TITLE="PACK"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PASCAL.gif" ALT="PASCAL" TITLE="PASCAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PLATFORM.gif" ALT="PLATFORM" TITLE="PLATFORM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/POWERPC_ASM.gif" ALT="POWERPC_ASM" TITLE="POWERPC_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PUSH_POP.gif" ALT="PUSH_POP" TITLE="PUSH_POP"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/READ_FILE.gif" ALT="READ_FILE" TITLE="READ_FILE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/REGPARM.gif" ALT="REGPARM" TITLE="REGPARM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/REGPASS.gif" ALT="REGPASS" TITLE="REGPASS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ROM.gif" ALT="ROM" TITLE="ROM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDCALL.gif" ALT="STDCALL" TITLE="STDCALL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STRINGIFICATION.gif" ALT="STRINGIFICATION" TITLE="STRINGIFICATION"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/THREAD.gif" ALT="THREAD" TITLE="THREAD"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/TOKEN_PASTING.gif" ALT="TOKEN_PASTING" TITLE="TOKEN_PASTING"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/TRY_CATCH.gif" ALT="TRY_CATCH" TITLE="TRY_CATCH"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/TYPES.gif" ALT="TYPES" TITLE="TYPES"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/UNUSED.gif" ALT="UNUSED" TITLE="UNUSED"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/USER32.gif" ALT="USER32" TITLE="USER32"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/VA_ARGS.gif" ALT="VA_ARGS" TITLE="VA_ARGS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/WIN_CORE.gif" ALT="WIN_CORE" TITLE="WIN_CORE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/W_XOR_X.gif" ALT="W_XOR_X" TITLE="W_XOR_X"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/__PEB_LOADER__.gif" ALT="__PEB_LOADER__" TITLE="__PEB_LOADER__"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/NOINLINE.gif" ALT="NOINLINE" TITLE="NOINLINE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/INLINE.gif" ALT="INLINE" TITLE="INLINE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/VOLATILE.gif" ALT="VOLATILE" TITLE="VOLATILE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MAYBE_ARGS.gif" ALT="MAYBE_ARGS" TITLE="MAYBE_ARGS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/SETJMP.gif" ALT="SETJMP" TITLE="SETJMP"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CONSOLE.gif" ALT="CONSOLE" TITLE="CONSOLE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/REGISTER.gif" ALT="REGISTER" TITLE="REGISTER"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/RESTRICT.gif" ALT="RESTRICT" TITLE="RESTRICT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/DISK.gif" ALT="DISK" TITLE="DISK"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ENV_VAR.gif" ALT="ENV_VAR" TITLE="ENV_VAR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/SIGNAL.gif" ALT="SIGNAL" TITLE="SIGNAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARGUMENT.gif" ALT="ARGUMENT" TITLE="ARGUMENT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDLIB.gif" ALT="STDLIB" TITLE="STDLIB"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LINKER.gif" ALT="LINKER" TITLE="LINKER"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ABI.gif" alt="ABI" title="ABI"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ALIGN.gif" alt="ALIGN" title="ALIGN"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARCHITECTURE.gif" alt="ARCHITECTURE" title="ARCHITECTURE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARM_ASM.gif" alt="ARM_ASM" title="ARM_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ASM.gif" alt="ASM" title="ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ASM_CONTENT.gif" alt="ASM_CONTENT" title="ASM_CONTENT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ATTRIBUTES.gif" alt="ATTRIBUTES" title="ATTRIBUTES"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/BOOLEAN.gif" alt="BOOLEAN" title="BOOLEAN"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CDECL.gif" alt="CDECL" title="CDECL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CHECK_FEATURE.gif" alt="CHECK_FEATURE" title="CHECK_FEATURE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CLEAR_INSTRUCTION_CACHE.gif" alt="CLEAR_INSTRUCTION_CACHE" title="CLEAR_INSTRUCTION_CACHE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/COMMA_OPERATOR.gif" alt="COMMA_OPERATOR" title="COMMA_OPERATOR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CPU.gif" alt="CPU" title="CPU"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ENVIRONMENTS.gif" alt="ENVIRONMENTS" title="ENVIRONMENTS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/EXTERN_C.gif" alt="EXTERN_C" title="EXTERN_C"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/FAR.gif" alt="FAR" title="FAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/FASTCALL.gif" alt="FASTCALL" title="FASTCALL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/GENERAL.gif" alt="GENERAL" title="GENERAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/GRAPHICS.gif" alt="GRAPHICS" title="GRAPHICS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/IGNORE_VAR.gif" alt="IGNORE_VAR" title="IGNORE_VAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/INLINE_ASM.gif" alt="INLINE_ASM" title="INLINE_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/INTEL_ASM.gif" alt="INTEL_ASM" title="INTEL_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/KERNEL32.gif" alt="KERNEL32" title="KERNEL32"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/KEYWORDS.gif" alt="KEYWORDS" title="KEYWORDS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/KNR_STYLE.gif" alt="KNR_STYLE" title="KNR_STYLE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LIB.gif" alt="LIB" title="LIB"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LOCAL.gif" alt="LOCAL" title="LOCAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MEMORY.gif" alt="MEMORY" title="MEMORY"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MUTEX.gif" alt="MUTEX" title="MUTEX"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/OBJECT.gif" alt="OBJECT" title="OBJECT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/OBJECTS.gif" alt="OBJECTS" title="OBJECTS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/OS_API.gif" alt="OS_API" title="OS_API"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PACK.gif" alt="PACK" title="PACK"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PASCAL.gif" alt="PASCAL" title="PASCAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PLATFORM.gif" alt="PLATFORM" title="PLATFORM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/POWERPC_ASM.gif" alt="POWERPC_ASM" title="POWERPC_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/PUSH_POP.gif" alt="PUSH_POP" title="PUSH_POP"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/READ_FILE.gif" alt="READ_FILE" title="READ_FILE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/REGPARM.gif" alt="REGPARM" title="REGPARM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/REGPASS.gif" alt="REGPASS" title="REGPASS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ROM.gif" alt="ROM" title="ROM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDCALL.gif" alt="STDCALL" title="STDCALL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STRINGIFICATION.gif" alt="STRINGIFICATION" title="STRINGIFICATION"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/THREAD.gif" alt="THREAD" title="THREAD"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/TOKEN_PASTING.gif" alt="TOKEN_PASTING" title="TOKEN_PASTING"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/TRY_CATCH.gif" alt="TRY_CATCH" title="TRY_CATCH"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/TYPES.gif" alt="TYPES" title="TYPES"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/UNUSED.gif" alt="UNUSED" title="UNUSED"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/USER32.gif" alt="USER32" title="USER32"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/VA_ARGS.gif" alt="VA_ARGS" title="VA_ARGS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/WIN_CORE.gif" alt="WIN_CORE" title="WIN_CORE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/W_XOR_X.gif" alt="W_XOR_X" title="W_XOR_X"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/__PEB_LOADER__.gif" alt="__PEB_LOADER__" title="__PEB_LOADER__"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/NOINLINE.gif" alt="NOINLINE" title="NOINLINE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/INLINE.gif" alt="INLINE" title="INLINE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/VOLATILE.gif" alt="VOLATILE" title="VOLATILE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MAYBE_ARGS.gif" alt="MAYBE_ARGS" title="MAYBE_ARGS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/SETJMP.gif" alt="SETJMP" title="SETJMP"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/CONSOLE.gif" alt="CONSOLE" title="CONSOLE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/REGISTER.gif" alt="REGISTER" title="REGISTER"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/RESTRICT.gif" alt="RESTRICT" title="RESTRICT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/DISK.gif" alt="DISK" title="DISK"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ENV_VAR.gif" alt="ENV_VAR" title="ENV_VAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/SIGNAL.gif" alt="SIGNAL" title="SIGNAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/ARGUMENT.gif" alt="ARGUMENT" title="ARGUMENT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDLIB.gif" alt="STDLIB" title="STDLIB"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LINKER.gif" alt="LINKER" title="LINKER"/>
 </details>
 
 <details>
 <summary>
 	<h3>128x128 (Extended for a better view)</h3>
 </summary>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ABI.gif" ALT="ABI" TITLE="ABI"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ALIGN.gif" ALT="ALIGN" TITLE="ALIGN"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARCHITECTURE.gif" ALT="ARCHITECTURE" TITLE="ARCHITECTURE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARM_ASM.gif" ALT="ARM_ASM" TITLE="ARM_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ASM.gif" ALT="ASM" TITLE="ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ASM_CONTENT.gif" ALT="ASM_CONTENT" TITLE="ASM_CONTENT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ATTRIBUTES.gif" ALT="ATTRIBUTES" TITLE="ATTRIBUTES"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/BOOLEAN.gif" ALT="BOOLEAN" TITLE="BOOLEAN"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CDECL.gif" ALT="CDECL" TITLE="CDECL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CHECK_FEATURE.gif" ALT="CHECK_FEATURE" TITLE="CHECK_FEATURE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CLEAR_INSTRUCTION_CACHE.gif" ALT="CLEAR_INSTRUCTION_CACHE" TITLE="CLEAR_INSTRUCTION_CACHE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/COMMA_OPERATOR.gif" ALT="COMMA_OPERATOR" TITLE="COMMA_OPERATOR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CPU.gif" ALT="CPU" TITLE="CPU"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ENVIRONMENTS.gif" ALT="ENVIRONMENTS" TITLE="ENVIRONMENTS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/EXTERN_C.gif" ALT="EXTERN_C" TITLE="EXTERN_C"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/FAR.gif" ALT="FAR" TITLE="FAR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/FASTCALL.gif" ALT="FASTCALL" TITLE="FASTCALL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/GENERAL.gif" ALT="GENERAL" TITLE="GENERAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/GRAPHICS.gif" ALT="GRAPHICS" TITLE="GRAPHICS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/IGNORE_VAR.gif" ALT="IGNORE_VAR" TITLE="IGNORE_VAR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/INLINE_ASM.gif" ALT="INLINE_ASM" TITLE="INLINE_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/INTEL_ASM.gif" ALT="INTEL_ASM" TITLE="INTEL_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/KERNEL32.gif" ALT="KERNEL32" TITLE="KERNEL32"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/KEYWORDS.gif" ALT="KEYWORDS" TITLE="KEYWORDS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/KNR_STYLE.gif" ALT="KNR_STYLE" TITLE="KNR_STYLE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LIB.gif" ALT="LIB" TITLE="LIB"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LOCAL.gif" ALT="LOCAL" TITLE="LOCAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MEMORY.gif" ALT="MEMORY" TITLE="MEMORY"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MUTEX.gif" ALT="MUTEX" TITLE="MUTEX"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/OBJECT.gif" ALT="OBJECT" TITLE="OBJECT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/OBJECTS.gif" ALT="OBJECTS" TITLE="OBJECTS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/OS_API.gif" ALT="OS_API" TITLE="OS_API"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PACK.gif" ALT="PACK" TITLE="PACK"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PASCAL.gif" ALT="PASCAL" TITLE="PASCAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PLATFORM.gif" ALT="PLATFORM" TITLE="PLATFORM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/POWERPC_ASM.gif" ALT="POWERPC_ASM" TITLE="POWERPC_ASM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PUSH_POP.gif" ALT="PUSH_POP" TITLE="PUSH_POP"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/READ_FILE.gif" ALT="READ_FILE" TITLE="READ_FILE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/REGPARM.gif" ALT="REGPARM" TITLE="REGPARM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/REGPASS.gif" ALT="REGPASS" TITLE="REGPASS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ROM.gif" ALT="ROM" TITLE="ROM"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDCALL.gif" ALT="STDCALL" TITLE="STDCALL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STRINGIFICATION.gif" ALT="STRINGIFICATION" TITLE="STRINGIFICATION"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/THREAD.gif" ALT="THREAD" TITLE="THREAD"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/TOKEN_PASTING.gif" ALT="TOKEN_PASTING" TITLE="TOKEN_PASTING"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/TRY_CATCH.gif" ALT="TRY_CATCH" TITLE="TRY_CATCH"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/TYPES.gif" ALT="TYPES" TITLE="TYPES"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/UNUSED.gif" ALT="UNUSED" TITLE="UNUSED"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/USER32.gif" ALT="USER32" TITLE="USER32"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/VA_ARGS.gif" ALT="VA_ARGS" TITLE="VA_ARGS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/WIN_CORE.gif" ALT="WIN_CORE" TITLE="WIN_CORE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/W_XOR_X.gif" ALT="W_XOR_X" TITLE="W_XOR_X"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/__PEB_LOADER__.gif" ALT="__PEB_LOADER__" TITLE="__PEB_LOADER__"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/NOINLINE.gif" ALT="NOINLINE" TITLE="NOINLINE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/INLINE.gif" ALT="INLINE" TITLE="INLINE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/VOLATILE.gif" ALT="VOLATILE" TITLE="VOLATILE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MAYBE_ARGS.gif" ALT="MAYBE_ARGS" TITLE="MAYBE_ARGS"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/SETJMP.gif" ALT="SETJMP" TITLE="SETJMP"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CONSOLE.gif" ALT="CONSOLE" TITLE="CONSOLE"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/REGISTER.gif" ALT="REGISTER" TITLE="REGISTER"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/RESTRICT.gif" ALT="RESTRICT" TITLE="RESTRICT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/DISK.gif" ALT="DISK" TITLE="DISK"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ENV_VAR.gif" ALT="ENV_VAR" TITLE="ENV_VAR"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/SIGNAL.gif" ALT="SIGNAL" TITLE="SIGNAL"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARGUMENT.gif" ALT="ARGUMENT" TITLE="ARGUMENT"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDLIB.gif" ALT="STDLIB" TITLE="STDLIB"/>
-<IMG SRC="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif" ALT="LINKER" TITLE="LINKER"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ABI.gif" alt="ABI" title="ABI"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ALIGN.gif" alt="ALIGN" title="ALIGN"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARCHITECTURE.gif" alt="ARCHITECTURE" title="ARCHITECTURE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARM_ASM.gif" alt="ARM_ASM" title="ARM_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ASM.gif" alt="ASM" title="ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ASM_CONTENT.gif" alt="ASM_CONTENT" title="ASM_CONTENT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ATTRIBUTES.gif" alt="ATTRIBUTES" title="ATTRIBUTES"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/BOOLEAN.gif" alt="BOOLEAN" title="BOOLEAN"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CDECL.gif" alt="CDECL" title="CDECL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CHECK_FEATURE.gif" alt="CHECK_FEATURE" title="CHECK_FEATURE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CLEAR_INSTRUCTION_CACHE.gif" alt="CLEAR_INSTRUCTION_CACHE" title="CLEAR_INSTRUCTION_CACHE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/COMMA_OPERATOR.gif" alt="COMMA_OPERATOR" title="COMMA_OPERATOR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CPU.gif" alt="CPU" title="CPU"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ENVIRONMENTS.gif" alt="ENVIRONMENTS" title="ENVIRONMENTS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/EXTERN_C.gif" alt="EXTERN_C" title="EXTERN_C"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/FAR.gif" alt="FAR" title="FAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/FASTCALL.gif" alt="FASTCALL" title="FASTCALL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/GENERAL.gif" alt="GENERAL" title="GENERAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/GRAPHICS.gif" alt="GRAPHICS" title="GRAPHICS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/IGNORE_VAR.gif" alt="IGNORE_VAR" title="IGNORE_VAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/INLINE_ASM.gif" alt="INLINE_ASM" title="INLINE_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/INTEL_ASM.gif" alt="INTEL_ASM" title="INTEL_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/KERNEL32.gif" alt="KERNEL32" title="KERNEL32"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/KEYWORDS.gif" alt="KEYWORDS" title="KEYWORDS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/KNR_STYLE.gif" alt="KNR_STYLE" title="KNR_STYLE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LIB.gif" alt="LIB" title="LIB"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LOCAL.gif" alt="LOCAL" title="LOCAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MEMORY.gif" alt="MEMORY" title="MEMORY"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MUTEX.gif" alt="MUTEX" title="MUTEX"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/OBJECT.gif" alt="OBJECT" title="OBJECT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/OBJECTS.gif" alt="OBJECTS" title="OBJECTS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/OS_API.gif" alt="OS_API" title="OS_API"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PACK.gif" alt="PACK" title="PACK"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PASCAL.gif" alt="PASCAL" title="PASCAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PLATFORM.gif" alt="PLATFORM" title="PLATFORM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/POWERPC_ASM.gif" alt="POWERPC_ASM" title="POWERPC_ASM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/PUSH_POP.gif" alt="PUSH_POP" title="PUSH_POP"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/READ_FILE.gif" alt="READ_FILE" title="READ_FILE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/REGPARM.gif" alt="REGPARM" title="REGPARM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/REGPASS.gif" alt="REGPASS" title="REGPASS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ROM.gif" alt="ROM" title="ROM"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDCALL.gif" alt="STDCALL" title="STDCALL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STRINGIFICATION.gif" alt="STRINGIFICATION" title="STRINGIFICATION"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/THREAD.gif" alt="THREAD" title="THREAD"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/TOKEN_PASTING.gif" alt="TOKEN_PASTING" title="TOKEN_PASTING"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/TRY_CATCH.gif" alt="TRY_CATCH" title="TRY_CATCH"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/TYPES.gif" alt="TYPES" title="TYPES"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/UNUSED.gif" alt="UNUSED" title="UNUSED"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/USER32.gif" alt="USER32" title="USER32"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/VA_ARGS.gif" alt="VA_ARGS" title="VA_ARGS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/WIN_CORE.gif" alt="WIN_CORE" title="WIN_CORE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/W_XOR_X.gif" alt="W_XOR_X" title="W_XOR_X"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/__PEB_LOADER__.gif" alt="__PEB_LOADER__" title="__PEB_LOADER__"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/NOINLINE.gif" alt="NOINLINE" title="NOINLINE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/INLINE.gif" alt="INLINE" title="INLINE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/VOLATILE.gif" alt="VOLATILE" title="VOLATILE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MAYBE_ARGS.gif" alt="MAYBE_ARGS" title="MAYBE_ARGS"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/SETJMP.gif" alt="SETJMP" title="SETJMP"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/CONSOLE.gif" alt="CONSOLE" title="CONSOLE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/REGISTER.gif" alt="REGISTER" title="REGISTER"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/RESTRICT.gif" alt="RESTRICT" title="RESTRICT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/DISK.gif" alt="DISK" title="DISK"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ENV_VAR.gif" alt="ENV_VAR" title="ENV_VAR"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/SIGNAL.gif" alt="SIGNAL" title="SIGNAL"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/ARGUMENT.gif" alt="ARGUMENT" title="ARGUMENT"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDLIB.gif" alt="STDLIB" title="STDLIB"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif" alt="LINKER" title="LINKER"/>
 </details>
 
 ---

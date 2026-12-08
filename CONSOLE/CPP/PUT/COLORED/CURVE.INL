@@ -3,21 +3,23 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__PUT_COLORED_CURVE \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__PUT_COLORED_CURVE)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::PUT::COLORED::CURVE(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y,\
-			float CURVE_START,\
+		*cmt::CONSOLE::T_PUT_COLORED::CURVE(\
+			char CHARACTER, \
+			unsigned int COLOR_VALUE, \
+			unsigned int START_X, \
+			unsigned int START_Y, \
+			unsigned int END_X, \
+			unsigned int END_Y, \
+			float CURVE_START, \
 			float CURVE_END\
 		)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__PUT_COLORED_CURVE_CONTENT(\
+		CONSOLE_PUT_COLORED_CURVE(\
+			THIS->CMT__METHOD__STATE(), \
 			CHARACTER, \
 			COLOR_VALUE, \
 			START_X, \
@@ -27,36 +29,7 @@
 			CURVE_START, \
 			CURVE_END\
 		);\
-		\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::put::colored::curve(\
-			char CHARACTER,\
-			unsigned int COLOR_VALUE,\
-			unsigned int START_X,\
-			unsigned int START_Y,\
-			unsigned int END_X,\
-			unsigned int END_Y,\
-			float CURVE_START,\
-			float CURVE_END\
-		)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->PUT.COLORED.CURVE(\
-			CHARACTER,\
-			COLOR_VALUE,\
-			START_X,\
-			START_Y,\
-			END_X,\
-			END_Y,\
-			CURVE_START,\
-			CURVE_END\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

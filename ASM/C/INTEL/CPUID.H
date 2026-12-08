@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/03/16 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -246,7 +246,7 @@
 \******************************************************************************/
 
 #ifndef CPUID_H
-#define CPUID_H 202610 /* VERSION */
+#define CPUID_H 202612 /* VERSION */
 
 /* ********************** [v] VENDOR STRINGS (CPUS) [v] ********************* */
 #define CPUID_VENDOR_AMD "AuthenticAMD"
@@ -516,16 +516,16 @@
 		BIT32	__ECX__;\
 		BIT32	__EDX__;\
 		\
-		__asm\
+		__asm /* IN A MACRO: EVERY INSTRUCTION NEEDS ITS OWN __asm */\
 		{\
-			push ebx\
-			mov eax, LEAF\
-			cpuid\
-			mov __EAX__, eax\
-			mov __EBX__, ebx\
-			mov __ECX__, ecx\
-			mov __EDX__, edx\
-			pop ebx\
+			__asm push ebx\
+			__asm mov eax, LEAF\
+			__asm cpuid\
+			__asm mov __EAX__, eax\
+			__asm mov __EBX__, ebx\
+			__asm mov __ECX__, ecx\
+			__asm mov __EDX__, edx\
+			__asm pop ebx\
 		}\
 		\
 		(ARG1) = __EAX__;\
@@ -621,9 +621,11 @@ EXTERN_C_END
 /*  \\//  |                  SETUP MEMBER CREATION                   |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
+#ifndef INLINE_ASM_TYPE__WATCOM /* WATCOM USES A PRAGMA, NOT A SECTION */
 #ifdef CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
 #define LOCALSETUP__CPUID ((int (*)())(PTR)LOCALFUNCTION__GET_CPUID)();
 #endif /* CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS */
+#endif /* !INLINE_ASM_TYPE__WATCOM */
 
 /*   /\   #==========================================================#   /\   */
 /*  //\\  |                  SETUP MEMBER CREATION                   |  //\\  */
@@ -799,13 +801,22 @@ EXTERN_C_END
 
 #define LOCALLINKER__CPUID
 
-#ifdef CMT_SETUP
+/*
+ * AN INLINE PRAGMA: EVERY FILE NEEDS TO SEE IT, AND NOTHING IS LINKED. CPUID
+ * WRITES ECX AND EDX, SO THE TWO POINTERS THERE ARE KEPT ON THE STACK.
+ */
 #pragma aux LOCALFUNCTION__GET_CPUID = \
-    "cpuid" \
-    parm [eax] /* input LEAF in EAX */ \
-    value [eax ebx ecx edx] \
-    modify [eax ebx ecx edx];
-#endif /* CMT_SETUP */
+	"push ecx" /* CX POINTER */ \
+	"push edx" /* DX POINTER */ \
+	"cpuid" \
+	"mov [esi], eax" \
+	"mov [edi], ebx" \
+	"pop esi" \
+	"mov [esi], edx" \
+	"pop esi" \
+	"mov [esi], ecx" \
+	parm [eax] [esi] [edi] [ecx] [edx] /* LEAF, AX, BX, CX, DX */ \
+	modify [eax ebx ecx edx esi];
 
 #endif /* !INLINE_ASM_TYPE__WATCOM */
 
@@ -820,12 +831,27 @@ EXTERN_C_END
 #endif /* LOCALSETUP__CPUID */
 
 #ifdef CMT_LINK_SOLO_NOW /* COMPILE THEM HERE */
+#ifdef MEMORY_H
+#ifndef LOCALLINKER__MEMORY
+/*
+ * MEMORY.H IS STILL BEING READ (IT WAS INCLUDED FIRST), SO PAGE_SIZE AND
+ * MEMORY_MODE THE SECTIONS USE DO NOT EXIST YET. MEMORY.H COMPILES THEM AT
+ * ITS END.
+ */
+#define LATELINKER__CPUID \
+	LOCALLINKER__CPUID \
+	LOCALLINKER__CPUID_SETUP
+#endif /* !LOCALLINKER__MEMORY */
+#endif /* MEMORY_H */
+
+#ifndef LATELINKER__CPUID
 /* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
 EXTERN_C_START
 LOCALLINKER__CPUID
 LOCALLINKER__CPUID_SETUP
 EXTERN_C_END
 /* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* !LATELINKER__CPUID */
 #endif /* CMT_LINK_SOLO_NOW */
 
 #ifdef CMT_LINK_SOLO_AT_MAIN /* LEAVE THEM TO THE FILE WITH main */
@@ -857,10 +883,10 @@ EXTERN_C_END
 #define GET_CPUID(LEAF, AX, BX, CX, DX) \
 	do\
 	{\
-		unsigned int	__AX__;\
-		unsigned int	__BX__;\
-		unsigned int	__CX__;\
-		unsigned int	__DX__;\
+		BIT32	__AX__;\
+		BIT32	__BX__;\
+		BIT32	__CX__;\
+		BIT32	__DX__;\
 		\
 		LOCALFUNCTION__GET_CPUID(LEAF, &__AX__, &__BX__, &__CX__, &__DX__);\
 		(AX) = __AX__;\
@@ -889,6 +915,14 @@ EXTERN_C_END
 		"ERROR - YOU'RE NOT USING AN INTEL CPU TO USE THIS COMMAND >:("\
 	)
 #endif /* __CPU_INTEL__ */
+
+#ifdef LATELINKER__CPU /* CPU.H LEFT ITS OBJECTS HERE, THEY USE GET_CPUID */
+/* [v] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+EXTERN_C_START
+LATELINKER__CPU
+EXTERN_C_END
+/* [^] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% /!\ IMPORTANT /!\ */
+#endif /* LATELINKER__CPU */
 
 /* *************************** [v] LOWERCASE [v] **************************** */
 #define get_cpuid(leaf, ax, bx, cx, dx) GET_CPUID(leaf, ax, bx, cx, dx)

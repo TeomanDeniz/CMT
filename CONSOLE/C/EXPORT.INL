@@ -21,6 +21,7 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_EXPORT \
+	LINK_FUNCTION(CONSOLE_EXPORT)\
 	FUNCTION_HEADER__CONSOLE_EXPORT \
 	{\
 		PTR	RESULT;\
@@ -30,17 +31,10 @@
 		return (RESULT);\
 	}\
 	\
+	LINK_FUNCTION(console_export)\
 	FUNCTION_HEADER__console_export \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		PTR	RESULT;\
-		\
-		LOCALMACRO__CMT_CONSOLE__EXPORT_CONTENT(RESULT);\
-		\
-		return (RESULT);\
+		return (CONSOLE_EXPORT((struct S_CONSOLE *)(PTR)__this__));\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -12,6 +12,180 @@
 #ifndef KNR_STYLE /* STANDARD C */
 struct S_CONSOLE
 {
+	struct S_CONSOLE	*(*X)(int);
+	struct S_CONSOLE	*(*Y)(int);
+	struct S_CONSOLE	*(*XY)(int, int);
+	struct S_CONSOLE	*(*WIDTH)(unsigned int);
+	struct S_CONSOLE	*(*HEIGHT)(unsigned int);
+	struct S_CONSOLE	*(*TITLE)(const char *);
+	struct S_CONSOLE	*(*COLOR)(unsigned int);
+	struct S_CONSOLE	*(*DEFAULT_COLOR)(void);
+	struct S_CONSOLE	*(*CLEAR)(void);
+	PTR					(*EXPORT)(void);
+	struct S_CONSOLE	*(*IMPORT)(PTR);
+	struct S_CONSOLE	*(*PUSH)(void);
+	struct S_CONSOLE	*(*POP)(void);
+	struct S_CONSOLE	*(*LOG)(char *);
+	struct S_CONSOLE	*(*ERROR)(char *);
+	struct S_CONSOLE	*(*ERROR_AT)(char *, char *, unsigned int);
+	struct S_CONSOLE	*(*WARNING)(char *);
+	struct S_CONSOLE	*(*WARNING_AT)(char *, char *, unsigned int);
+	struct S_CONSOLE	*(*PRINT)(const char *, VA_ARGS);
+
+	struct /* PUT */
+	{
+		struct S_CONSOLE	*(*STRING)(char *, unsigned int, unsigned int);
+		struct S_CONSOLE	*(*LINE)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+		struct S_CONSOLE	*(*CURVE)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			float,
+			float
+		);
+		struct S_CONSOLE	*(*FRAME)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+		struct S_CONSOLE	*(*FRAME_RADIUS)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+		struct S_CONSOLE	*(*RECTANGLE)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+		struct S_CONSOLE	*(*RECTANGLE_RADIUS)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+		struct S_CONSOLE	*(*CIRCLE)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+		struct S_CONSOLE	*(*ELLIPSE)(
+			char,
+			unsigned int,
+			unsigned int,
+			unsigned int,
+			unsigned int
+		);
+
+		struct /* COLORED */
+		{
+			struct S_CONSOLE	*(*STRING)(
+				char *, unsigned int, unsigned int, unsigned int
+			);
+			struct S_CONSOLE	*(*LINE)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+			struct S_CONSOLE	*(*CURVE)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				float,
+				float
+			);
+			struct S_CONSOLE	*(*FRAME)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+			struct S_CONSOLE	*(*FRAME_RADIUS)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+			struct S_CONSOLE	*(*RECTANGLE)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+			struct S_CONSOLE	*(*RECTANGLE_RADIUS)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+			struct S_CONSOLE	*(*CIRCLE)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+			struct S_CONSOLE	*(*ELLIPSE)(
+				char,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int,
+				unsigned int
+			);
+		} COLORED;
+	} PUT;
+
+	struct /* CURSOR */
+	{
+		struct S_CONSOLE	*(*COLOR)(unsigned int);
+		struct S_CONSOLE	*(*DEFAULT_COLOR)(void);
+		struct S_CONSOLE	*(*X)(unsigned int);
+		struct S_CONSOLE	*(*Y)(unsigned int);
+		struct S_CONSOLE	*(*XY)(unsigned int, unsigned int);
+		struct S_CONSOLE	*(*MOVE_X)(int);
+		struct S_CONSOLE	*(*MOVE_Y)(int);
+		struct S_CONSOLE	*(*MOVE_XY)(int, int);
+		struct S_CONSOLE	*(*SHOW)(BOOLEAN);
+		struct S_CONSOLE	*(*SIZE)(unsigned long);
+	} CURSOR;
+
 	struct /* EVENT */
 	{
 		void	(*ON_RESIZE)(unsigned int, unsigned int);
@@ -25,6 +199,15 @@ struct S_CONSOLE
 
 	struct /* INPUT */
 	{
+		struct /* WAIT */
+		{
+			struct S_CONSOLE	*(*ANY)(void);
+			struct S_CONSOLE	*(*KEY)(void);
+			struct S_CONSOLE	*(*MOUSE)(void);
+			struct S_CONSOLE	*(*MOUSE_ACTION)(void);
+			struct S_CONSOLE	*(*MOUSE_MOVE)(void);
+		} WAIT;
+
 		struct /* GET */
 		{
 			const unsigned int	KEY;
@@ -36,6 +219,13 @@ struct S_CONSOLE
 
 	struct /* GET */
 	{
+		char				*(*LINE)(\
+			unsigned int, unsigned int, unsigned int, unsigned int\
+		);
+		char				**(*AREA)(\
+			unsigned int, unsigned int, unsigned int, unsigned int\
+		);
+
 		const BOOLEAN		ACTIVE;
 		const BOOLEAN		TERMINAL;
 		const unsigned int	ROWS;
@@ -60,6 +250,7 @@ struct S_CONSOLE
 		} CURSOR;
 	} GET;
 
+	void					(*__DESTRUCTOR__)(void);
 	BOOLEAN					HIGHLIGHTER;
 
 	LOCALMACRO__CMT_CONSOLE__PRIVATE_VARIABLES
@@ -67,6 +258,180 @@ struct S_CONSOLE
 
 struct s_console
 {
+	struct s_console	*(*x)(int);
+	struct s_console	*(*y)(int);
+	struct s_console	*(*xy)(int, int);
+	struct s_console	*(*width)(unsigned int);
+	struct s_console	*(*height)(unsigned int);
+	struct s_console	*(*title)(const char *);
+	struct s_console	*(*color)(unsigned int);
+	struct s_console	*(*default_color)(void);
+	struct s_console	*(*clear)(void);
+	ptr					(*export_)(void); /* "export" IS A C++ WORD */
+	struct s_console	*(*import)(ptr);
+	struct s_console	*(*push)(void);
+	struct s_console	*(*pop)(void);
+	struct s_console	*(*log)(char *);
+	struct s_console	*(*error)(char *);
+	struct s_console	*(*error_at)(char *, char *, unsigned int);
+	struct s_console	*(*warning)(char *);
+	struct s_console	*(*warning_at)(char *, char *, unsigned int);
+	struct s_console	*(*print)(const char *, va_args);
+
+	struct /* put */
+	{
+		struct s_console	*(*string)(char *, unsigned int, unsigned int);
+		struct s_console	*(*line)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+		struct s_console	*(*curve)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			float,\
+			float\
+		);
+		struct s_console	*(*frame)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+		struct s_console	*(*frame_radius)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+		struct s_console	*(*rectangle)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+		struct s_console	*(*rectangle_radius)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+		struct s_console	*(*circle)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+		struct s_console	*(*ellipse)(\
+			char,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int,\
+			unsigned int\
+		);
+
+		struct /* colored */
+		{
+			struct s_console	*(*string)(\
+				char *, unsigned int, unsigned int, unsigned int\
+			);
+			struct s_console	*(*line)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+			struct s_console	*(*curve)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				float,\
+				float\
+			);
+			struct s_console	*(*frame)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+			struct s_console	*(*frame_radius)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+			struct s_console	*(*rectangle)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+			struct s_console	*(*rectangle_radius)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+			struct s_console	*(*circle)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+			struct s_console	*(*ellipse)(\
+				char,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int,\
+				unsigned int\
+			);
+		} colored;
+	} put;
+
+	struct /* cursor */
+	{
+		struct s_console	*(*color)(unsigned int);
+		struct s_console	*(*default_color)(void);
+		struct s_console	*(*x)(unsigned int);
+		struct s_console	*(*y)(unsigned int);
+		struct s_console	*(*xy)(unsigned int, unsigned int);
+		struct s_console	*(*move_x)(int);
+		struct s_console	*(*move_y)(int);
+		struct s_console	*(*move_xy)(int, int);
+		struct s_console	*(*show)(boolean);
+		struct s_console	*(*size)(unsigned long);
+	} cursor;
+
 	struct /* event */
 	{
 		void	(*on_resize)(unsigned int, unsigned int);
@@ -80,6 +445,15 @@ struct s_console
 
 	struct /* input */
 	{
+		struct /* wait */
+		{
+			struct s_console	*(*any)(void);
+			struct s_console	*(*key)(void);
+			struct s_console	*(*mouse)(void);
+			struct s_console	*(*mouse_action)(void);
+			struct s_console	*(*mouse_move)(void);
+		} wait;
+
 		struct /* get */
 		{
 			const unsigned int	key;
@@ -91,6 +465,13 @@ struct s_console
 
 	struct /* get */
 	{
+		char				*(*line)(\
+			unsigned int, unsigned int, unsigned int, unsigned int\
+		);
+		char				**(*area)(\
+			unsigned int, unsigned int, unsigned int, unsigned int\
+		);
+
 		const boolean		active;
 		const boolean		terminal;
 		const unsigned int	rows;
@@ -115,6 +496,7 @@ struct s_console
 		} cursor;
 	} get;
 
+	void					(*__DESTRUCTOR__)(void);
 	boolean					highlighter;
 
 	LOCALMACRO__CMT_CONSOLE__PRIVATE_VARIABLES
@@ -122,6 +504,66 @@ struct s_console
 #else /* K&R */
 struct S_CONSOLE
 {
+	struct S_CONSOLE	*(*X)();
+	struct S_CONSOLE	*(*Y)();
+	struct S_CONSOLE	*(*XY)();
+	struct S_CONSOLE	*(*WIDTH)();
+	struct S_CONSOLE	*(*HEIGHT)();
+	struct S_CONSOLE	*(*TITLE)();
+	struct S_CONSOLE	*(*COLOR)();
+	struct S_CONSOLE	*(*DEFAULT_COLOR)();
+	struct S_CONSOLE	*(*CLEAR)();
+	PTR					(*EXPORT)();
+	struct S_CONSOLE	*(*IMPORT)();
+	struct S_CONSOLE	*(*PUSH)();
+	struct S_CONSOLE	*(*POP)();
+	struct S_CONSOLE	*(*LOG)();
+	struct S_CONSOLE	*(*ERROR)();
+	struct S_CONSOLE	*(*ERROR_AT)();
+	struct S_CONSOLE	*(*WARNING)();
+	struct S_CONSOLE	*(*WARNING_AT)();
+	struct S_CONSOLE	*(*PRINT)();
+
+	struct /* PUT */
+	{
+		struct S_CONSOLE	*(*STRING)();
+		struct S_CONSOLE	*(*LINE)();
+		struct S_CONSOLE	*(*CURVE)();
+		struct S_CONSOLE	*(*FRAME)();
+		struct S_CONSOLE	*(*FRAME_RADIUS)();
+		struct S_CONSOLE	*(*RECTANGLE)();
+		struct S_CONSOLE	*(*RECTANGLE_RADIUS)();
+		struct S_CONSOLE	*(*CIRCLE)();
+		struct S_CONSOLE	*(*ELLIPSE)();
+
+		struct /* COLORED */
+		{
+			struct S_CONSOLE	*(*STRING)();
+			struct S_CONSOLE	*(*LINE)();
+			struct S_CONSOLE	*(*CURVE)();
+			struct S_CONSOLE	*(*FRAME)();
+			struct S_CONSOLE	*(*FRAME_RADIUS)();
+			struct S_CONSOLE	*(*RECTANGLE)();
+			struct S_CONSOLE	*(*RECTANGLE_RADIUS)();
+			struct S_CONSOLE	*(*CIRCLE)();
+			struct S_CONSOLE	*(*ELLIPSE)();
+		} COLORED;
+	} PUT;
+
+	struct /* CURSOR */
+	{
+		struct S_CONSOLE	*(*COLOR)();
+		struct S_CONSOLE	*(*DEFAULT_COLOR)();
+		struct S_CONSOLE	*(*X)();
+		struct S_CONSOLE	*(*Y)();
+		struct S_CONSOLE	*(*XY)();
+		struct S_CONSOLE	*(*MOVE_X)();
+		struct S_CONSOLE	*(*MOVE_Y)();
+		struct S_CONSOLE	*(*MOVE_XY)();
+		struct S_CONSOLE	*(*SHOW)();
+		struct S_CONSOLE	*(*SIZE)();
+	} CURSOR;
+
 	struct /* EVENT */
 	{
 		void	(*ON_RESIZE)();
@@ -135,6 +577,15 @@ struct S_CONSOLE
 
 	struct /* INPUT */
 	{
+		struct /* WAIT */
+		{
+			struct S_CONSOLE	*(*ANY)();
+			struct S_CONSOLE	*(*KEY)();
+			struct S_CONSOLE	*(*MOUSE)();
+			struct S_CONSOLE	*(*MOUSE_ACTION)();
+			struct S_CONSOLE	*(*MOUSE_MOVE)();
+		} WAIT;
+
 		struct /* GET */
 		{
 			const unsigned int	KEY;
@@ -146,6 +597,9 @@ struct S_CONSOLE
 
 	struct /* GET */
 	{
+		char				*(*LINE)();
+		char				**(*AREA)();
+
 		const BOOLEAN		ACTIVE;
 		const BOOLEAN		TERMINAL;
 		const unsigned int	ROWS;
@@ -170,6 +624,7 @@ struct S_CONSOLE
 		} CURSOR;
 	} GET;
 
+	void					(*__DESTRUCTOR__)();
 	BOOLEAN					HIGHLIGHTER;
 
 	LOCALMACRO__CMT_CONSOLE__PRIVATE_VARIABLES
@@ -177,6 +632,66 @@ struct S_CONSOLE
 
 struct s_console
 {
+	struct s_console	*(*x)();
+	struct s_console	*(*y)();
+	struct s_console	*(*xy)();
+	struct s_console	*(*width)();
+	struct s_console	*(*height)();
+	struct s_console	*(*title)();
+	struct s_console	*(*color)();
+	struct s_console	*(*default_color)();
+	struct s_console	*(*clear)();
+	ptr					(*export_)(); /* "export" IS A C++ WORD */
+	struct s_console	*(*import)();
+	struct s_console	*(*push)();
+	struct s_console	*(*pop)();
+	struct s_console	*(*log)();
+	struct s_console	*(*error)();
+	struct s_console	*(*error_at)();
+	struct s_console	*(*warning)();
+	struct s_console	*(*warning_at)();
+	struct s_console	*(*print)();
+
+	struct /* put */
+	{
+		struct s_console	*(*string)();
+		struct s_console	*(*line)();
+		struct s_console	*(*curve)();
+		struct s_console	*(*frame)();
+		struct s_console	*(*frame_radius)();
+		struct s_console	*(*rectangle)();
+		struct s_console	*(*rectangle_radius)();
+		struct s_console	*(*circle)();
+		struct s_console	*(*ellipse)();
+
+		struct /* colored */
+		{
+			struct s_console	*(*string)();
+			struct s_console	*(*line)();
+			struct s_console	*(*curve)();
+			struct s_console	*(*frame)();
+			struct s_console	*(*frame_radius)();
+			struct s_console	*(*rectangle)();
+			struct s_console	*(*rectangle_radius)();
+			struct s_console	*(*circle)();
+			struct s_console	*(*ellipse)();
+		} colored;
+	} put;
+
+	struct /* cursor */
+	{
+		struct s_console	*(*color)();
+		struct s_console	*(*default_color)();
+		struct s_console	*(*x)();
+		struct s_console	*(*y)();
+		struct s_console	*(*xy)();
+		struct s_console	*(*move_x)();
+		struct s_console	*(*move_y)();
+		struct s_console	*(*move_xy)();
+		struct s_console	*(*show)();
+		struct s_console	*(*size)();
+	} cursor;
+
 	struct /* event */
 	{
 		void	(*on_resize)();
@@ -190,6 +705,15 @@ struct s_console
 
 	struct /* input */
 	{
+		struct /* wait */
+		{
+			struct s_console	*(*any)();
+			struct s_console	*(*key)();
+			struct s_console	*(*mouse)();
+			struct s_console	*(*mouse_action)();
+			struct s_console	*(*mouse_move)();
+		} wait;
+
 		struct /* get */
 		{
 			const unsigned int	key;
@@ -201,6 +725,9 @@ struct s_console
 
 	struct /* get */
 	{
+		char				*(*line)();
+		char				**(*area)();
+
 		const boolean		active;
 		const boolean		terminal;
 		const unsigned int	rows;
@@ -225,23 +752,30 @@ struct s_console
 		} cursor;
 	} get;
 
+	void					(*__DESTRUCTOR__)();
 	boolean					highlighter;
 
 	LOCALMACRO__CMT_CONSOLE__PRIVATE_VARIABLES
 };
 #endif /* !KNR_STYLE */
 
+#ifndef __cplusplus /* C++ */
+/*
+ * C++98 DOES NOT ALLOW THESE TWO IN A UNION: THEIR const MEMBERS LEAVE THEM
+ * WITHOUT A COPY ASSIGNMENT. THE C++ OBJECT KEEPS ITS OWN STATE ANYWAY.
+ */
 union U_CONSOLE_STORAGE
 {
 	struct S_CONSOLE	UPPER;
 	struct s_console	lower;
 };
+#endif /* !__cplusplus */
 
 /* *************************** [v] MVS LINKER [v] *************************** */
 /* **** MVS LINKER DOES NOT SUPPORT EXTERNAL NAMES LARGER THAN 8 BYTES!! **** */
 #ifdef __MVS__ /* IBM Z/OS XL C/C++ */
 #define CONSOLE_INIT CMTCINIT
-#define CONSOLE_DESTORY CMTCCDES
+#define CONSOLE_DESTROY CMTCCDES
 #define CONSOLE_LOG CMTCCLOG
 #define CONSOLE_WARNING CMTCCWAR
 #define CONSOLE_WARNING_AT CMTCCWAT
@@ -264,6 +798,7 @@ union U_CONSOLE_STORAGE
 #define CONSOLE_PUSH CMTCCPSH
 #define CONSOLE_POP CMTCCPOP
 #define CONSOLE_PRINT CMTCCPRI
+#define CONSOLE_VPRINT CMTCCVPR
 #define CONSOLE_CURSOR_X CMTCCCX1
 #define CONSOLE_CURSOR_Y CMTCCCY1
 #define CONSOLE_CURSOR_XY CMTCCCXY
@@ -297,7 +832,7 @@ union U_CONSOLE_STORAGE
 #define CONSOLE_GET_LINE CMTCCGTL
 #define CONSOLE_GET_AREA CMTCCGTA
 #define console_init mtlcinit
-#define console_destory mtlccdes
+#define console_destroy mtlccdes
 #define console_log mtlcclog
 #define console_warning mtlccwar
 #define console_warning_at mtlccwat
@@ -320,6 +855,7 @@ union U_CONSOLE_STORAGE
 #define console_push mtlccpsh
 #define console_pop mtlccpop
 #define console_print mtlccpri
+#define console_vprint mtlccvpr
 #define console_cursor_x mtlcccx1
 #define console_cursor_y mtlcccy1
 #define console_cursor_xy mtlcccxy
@@ -360,7 +896,7 @@ union U_CONSOLE_STORAGE
 #ifdef __HIGHC__ /* METAWARE HIGH C/C++ */
 #define LOCALLINKER__CONSOLE_HIGHC \
 	pragma Alias(console_init, "L_CONSOLE_INIT");\
-	pragma Alias(console_destory, "L_CONSOLE_DESTORY");\
+	pragma Alias(console_destroy, "L_CONSOLE_DESTROY");\
 	pragma Alias(console_log, "L_CONSOLE_LOG");\
 	pragma Alias(console_warning, "L_CONSOLE_WARNING");\
 	pragma Alias(console_warning_at, "L_CONSOLE_WARNING_AT");\
@@ -385,6 +921,7 @@ union U_CONSOLE_STORAGE
 	pragma Alias(console_push, "L_CONSOLE_PUSH");\
 	pragma Alias(console_pop, "L_CONSOLE_POP");\
 	pragma Alias(console_print, "L_CONSOLE_PRINT");\
+	pragma Alias(console_vprint, "L_CONSOLE_VPRINT");\
 	pragma Alias(console_cursor_x, "L_CONSOLE_CURSOR_X");\
 	pragma Alias(console_cursor_y, "L_CONSOLE_CURSOR_Y");\
 	pragma Alias(console_cursor_xy, "L_CONSOLE_CURSOR_XY");\
@@ -436,6 +973,7 @@ union U_CONSOLE_STORAGE
 /* ********************* [^] METAWARE HIGH C LINKER [^] ********************* */
 
 /* **************************** [v] EXTERNS [v] ***************************** */
+EXTERN_C_START
 #ifndef KNR_STYLE /* STANDARD C */
 extern void	CONSOLE_INIT(struct S_CONSOLE *const);
 extern void	CONSOLE_DESTROY(struct S_CONSOLE *);
@@ -465,6 +1003,7 @@ extern void	CONSOLE_IMPORT(struct S_CONSOLE *, PTR);
 extern void	CONSOLE_PUSH(struct S_CONSOLE *);
 extern void	CONSOLE_POP(struct S_CONSOLE *);
 extern void	CONSOLE_PRINT(struct S_CONSOLE *, const char *, VA_ARGS);
+extern void	CONSOLE_VPRINT(struct S_CONSOLE *, const char *, VA_LIST);
 extern void	CONSOLE_CURSOR_X(struct S_CONSOLE *, unsigned int);
 extern void	CONSOLE_CURSOR_Y(struct S_CONSOLE *, unsigned int);
 extern void	CONSOLE_CURSOR_XY(struct S_CONSOLE *, unsigned int, unsigned int);
@@ -659,6 +1198,7 @@ extern void	console_import(struct s_console *, ptr);
 extern void	console_push(struct s_console *);
 extern void	console_pop(struct s_console *);
 extern void	console_print(struct s_console *, const char *, va_args);
+extern void	console_vprint(struct s_console *, const char *, va_list);
 extern void	console_cursor_x(struct s_console *, unsigned int);
 extern void	console_cursor_y(struct s_console *, unsigned int);
 extern void	console_cursor_xy(struct s_console *, unsigned int, unsigned int);
@@ -850,6 +1390,7 @@ extern		CONSOLE_IMPORT();
 extern		CONSOLE_PUSH();
 extern		CONSOLE_POP();
 extern		CONSOLE_PRINT();
+extern		CONSOLE_VPRINT();
 extern		CONSOLE_CURSOR_X();
 extern		CONSOLE_CURSOR_Y();
 extern		CONSOLE_CURSOR_XY();
@@ -906,6 +1447,7 @@ extern		console_import();
 extern		console_push();
 extern		console_pop();
 extern		console_print();
+extern		console_vprint();
 extern		console_cursor_x();
 extern		console_cursor_y();
 extern		console_cursor_xy();
@@ -939,6 +1481,7 @@ extern		console_input_wait_mouse_move();
 extern char	*console_get_line();
 extern char	**console_get_area();
 #endif /* !KNR_STYLE */
+EXTERN_C_END
 /* **************************** [^] EXTERNS [^] ***************************** */
 
 #include "C/INIT.INL"
@@ -1002,9 +1545,14 @@ extern char	**console_get_area();
 /*  \\//  |                 LINKABLE MEMBER CREATION                 |  \\//  */
 /*   \/   #==========================================================#   \/   */
 
+#ifndef LOCALLINKER__CMT_CONSOLE_HELPERS /* THE PLATFORM HAS NO HELPERS */
+#define LOCALLINKER__CMT_CONSOLE_HELPERS
+#endif /* !LOCALLINKER__CMT_CONSOLE_HELPERS */
+
 #undef LOCALLINKER__CONSOLE
 #define LOCALLINKER__CONSOLE \
 	LOCALLINKER__CONSOLE_HIGHC \
+	LOCALLINKER__CMT_CONSOLE_HELPERS \
 	LOCALFUNCTION__CONSOLE_INIT \
 	LOCALFUNCTION__CONSOLE_DESTRUCTOR \
 	LOCALFUNCTION__CONSOLE_LOG \

@@ -3,26 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__HEIGHT \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__HEIGHT)\
 	cmt::CONSOLE\
 		*cmt::CONSOLE::HEIGHT(unsigned int HEIGHT_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = this;\
+		cmt::CONSOLE	*const THIS = this;\
 		\
-		LOCALMACRO__CMT_CONSOLE__HEIGHT_CONTENT(HEIGHT_VALUE);\
-		\
+		CONSOLE_HEIGHT(THIS->CMT__METHOD__STATE(), HEIGHT_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::height(unsigned int HEIGHT_VALUE)\
-	{\
-		cmt::console	*SELF = this;\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->HEIGHT(\
-			HEIGHT_VALUE\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

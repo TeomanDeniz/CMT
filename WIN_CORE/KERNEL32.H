@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/05/19 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -108,7 +108,7 @@ typedef LONG_PTR  SSIZE_T;
 */
 
 #ifndef KERNEL32_H
-#define KERNEL32_H 202610 /* VERSION */
+#define KERNEL32_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__
@@ -533,9 +533,6 @@ typedef LONG_PTR  SSIZE_T;
 /******* """"""""""""""""""""""""
  * struct S_INPUT_RECORD;
  */
-
-struct S_SYSTEM_INFO test1;
-struct S_CRITICAL_SECTION test2;
 
 EXTERN_C_START
 struct S_KERNEL32

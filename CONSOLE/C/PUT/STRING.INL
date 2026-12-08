@@ -35,18 +35,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_PUT_STRING \
+	LINK_FUNCTION(CONSOLE_PUT_STRING)\
 	FUNCTION_HEADER__CONSOLE_PUT_STRING \
 	{\
 		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT(STRING, X, Y);\
 	}\
 	\
+	LINK_FUNCTION(console_put_string)\
 	FUNCTION_HEADER__console_put_string \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUT_STRING_CONTENT(STRING, X, Y);\
+		CONSOLE_PUT_STRING((struct S_CONSOLE *)(PTR)__this__, STRING, X, Y);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -3,26 +3,14 @@
 #endif /* !CONSOLE_HPP */
 
 #define LOCALFUNCTION__CMT_CONSOLE_CPP__CURSOR_COLOR \
+	LINK_FUNCTION(CMT_CONSOLE_CPP__CURSOR_COLOR)\
 	cmt::CONSOLE\
-		*cmt::CONSOLE::CURSOR::COLOR(unsigned int COLOR_VALUE)\
+		*cmt::CONSOLE::T_CURSOR::COLOR(unsigned int COLOR_VALUE)\
 	{\
-		cmt::CONSOLE	*THIS = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
+		cmt::CONSOLE	*const THIS = CMT__VALUE__OWNER;\
 		\
-		LOCALMACRO__CMT_CONSOLE__CURSOR_COLOR_CONTENT(COLOR_VALUE);\
-		\
+		CONSOLE_CURSOR_COLOR(THIS->CMT__METHOD__STATE(), COLOR_VALUE);\
 		return (THIS);\
-	}\
-	\
-	cmt::console\
-		*cmt::console::cursor::color(unsigned int COLOR_VALUE)\
-	{\
-		cmt::console	*SELF = LOCALMACRO__CMT_CONSOLE_CPP__OWNER(this);\
-		\
-		LOCALMACRO__CMT_CONSOLE_CPP__UPPER(SELF)->CURSOR.COLOR(\
-			COLOR_VALUE\
-		);\
-		\
-		return (SELF);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

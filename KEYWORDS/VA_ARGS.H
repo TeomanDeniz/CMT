@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2024/06/10 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -445,7 +445,7 @@
 \******************************************************************************/
 
 #ifndef VA_ARGS_H
-#define VA_ARGS_H 202610 /* VERSION */
+#define VA_ARGS_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
 #ifdef __TI_COMPILER_VERSION__
@@ -518,6 +518,10 @@
 #ifdef __TINYC__
 #define LOCALMACRO__VA_ARGS_EXIST
 #endif /* __TINYC__ */
+
+#ifdef __cplusplus /* EVERY C++ HAS <stdarg.h>, AND <varargs.h> CAN'T WORK */
+#define LOCALMACRO__VA_ARGS_EXIST
+#endif /* __cplusplus */
 
 #ifndef LOCALMACRO__VA_ARGS_EXIST
 #ifndef LOCALMACRO__VARARGS_EXIST
@@ -628,6 +632,16 @@
 #undef LOCALMACRO__VA_ARGS_EXIST
 
 #ifdef __cplusplus /* C++ */
+#ifdef __WATCOMC__ /* ITS <cstdarg> PUTS va_list ONLY INTO std:: */
+#include <stdarg.h>
+/******* """"""""""
+ * typedef va_list;
+ * <T>	va_arg(va_list, <T>);
+ * void	va_copy(va_list, va_list);
+ * void	va_start(va_list, ...);
+ * void	va_end(va_list);
+ */
+#else /* !__WATCOMC__ */
 #include <cstdarg>
 /******* """""""""
  * typedef va_list;
@@ -636,6 +650,7 @@
  * void	va_start(va_list, ...);
  * void	va_end(va_list);
  */
+#endif /* __WATCOMC__ */
 #else /* !__cplusplus */
 #include <stdarg.h>
 /******* """"""""""
@@ -754,11 +769,11 @@ EXTERN_C_END
 
 #ifndef KNR_STYLE /* STANDARD C */
 #define FUNCTION_HEADER____VA_ARGS_HELPER_FUNCTION__ \
-	FORCE_INLINE char\
+	static FORCE_INLINE char\
 		*__VA_ARGS_HELPER_FUNCTION__(REGISTER char **LIST, REGISTER int SIZE)
 #else /* K&R */
 #define FUNCTION_HEADER____VA_ARGS_HELPER_FUNCTION__ \
-	FORCE_INLINE char\
+	static FORCE_INLINE char\
 		*__VA_ARGS_HELPER_FUNCTION__(LIST, SIZE)\
 		REGISTER char	**LIST;\
 		REGISTER int	SIZE;

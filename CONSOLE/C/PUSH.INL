@@ -19,18 +19,16 @@
 #endif /* !KNR_STYLE */
 
 #define LOCALFUNCTION__CONSOLE_PUSH \
+	LINK_FUNCTION(CONSOLE_PUSH)\
 	FUNCTION_HEADER__CONSOLE_PUSH \
 	{\
 		LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT();\
 	}\
 	\
+	LINK_FUNCTION(console_push)\
 	FUNCTION_HEADER__console_push \
 	{\
-		union U_CONSOLE_STORAGE	*const __THIS_CONVERTER__ = \
-			(union U_CONSOLE_STORAGE *)(PTR)__this__;\
-		struct S_CONSOLE		*const THIS = &__THIS_CONVERTER__->UPPER;\
-		\
-		LOCALMACRO__CMT_CONSOLE__PUSH_CONTENT();\
+		CONSOLE_PUSH((struct S_CONSOLE *)(PTR)__this__);\
 	}
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

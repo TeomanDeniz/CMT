@@ -14,13 +14,13 @@
 ) \
 	do\
 	{\
-		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
-		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
-		\
 		long	__CMT_LINE_X0__ = (long)(___START_X___);\
 		long	__CMT_LINE_Y0__ = (long)(___START_Y___);\
 		long	__CMT_LINE_X1__ = (long)(___END_X___);\
 		long	__CMT_LINE_Y1__ = (long)(___END_Y___);\
+		\
+		LOCALMACRO__CMT_CONSOLE__ENTER_AT();\
+		LOCALMACRO__CMT_CONSOLE__BATCH_BEGIN();\
 		\
 		if (__CMT_LINE_Y0__ == __CMT_LINE_Y1__)\
 		{\
