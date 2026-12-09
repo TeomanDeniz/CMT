@@ -276,6 +276,9 @@ If you include an `H` file in both C and C++, you just get stright functions or 
 
 ## ![][__LIB_GIF__] LIB
  * [![][__SETJMP_GIF__] **SETJMP**][__SETJMP_MD__]
+ * [![][__MATH_GIF__] **MATH**][__MATH_MD__]
+ * [![][__STDIO_GIF__] **STDIO**][__STDIO_MD__]
+ * [![][__STDLIB_GIF__] **STDLIB**][__STDLIB_MD__]
 
 ## ![][__OS_API_GIF__] OS_API
  * [![][__CLEAR_INSTRUCTION_CACHE_GIF__] **CLEAR_INSTRUCTION_CACHE**][__CLEAR_INSTRUCTION_CACHE_MD__]
@@ -477,6 +480,8 @@ List of the icons:
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/LINKER.gif" alt="LINKER" title="LINKER"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/NEAR.gif" alt="NEAR" title="NEAR"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/HUGE.gif" alt="HUGE" title="HUGE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/STDIO.gif" alt="STDIO" title="STDIO"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/32/MATH.gif" alt="MATH" title="MATH"/>
 </details>
 
 <details>
@@ -552,6 +557,8 @@ List of the icons:
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/LINKER.gif" alt="LINKER" title="LINKER"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/NEAR.gif" alt="NEAR" title="NEAR"/>
 <img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/HUGE.gif" alt="HUGE" title="HUGE"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/STDIO.gif" alt="STDIO" title="STDIO"/>
+<img src="https://raw.githubusercontent.com/TeomanDeniz/CMT/main/docs/IMAGES/128/MATH.gif" alt="MATH" title="MATH"/>
 </details>
 
 ---
@@ -627,6 +634,8 @@ List of the icons:
 [__LINKER_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/LINKER.md
 [__NEAR_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/NEAR.md
 [__HUGE_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/HUGE.md
+[__STDIO_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/STDIO.md
+[__MATH_MD__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/MD/EN/MATH.md
 <!-- MARKDOWNS -->
 
 <!-- ICONS -->
@@ -697,4 +706,6 @@ List of the icons:
 [__LINKER_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/LINKER.gif
 [__NEAR_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/NEAR.gif
 [__HUGE_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/HUGE.gif
+[__STDIO_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/STDIO.gif
+[__MATH_GIF__]: https://github.com/TeomanDeniz/CMT/blob/main/docs/IMAGES/32/MATH.gif
 <!-- ICONS -->
