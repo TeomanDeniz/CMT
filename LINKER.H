@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/09 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -55,38 +55,23 @@
 |* __________________________________________________________________________ *|
 |*| CONTENT                                                       | DOC LINE |*|
 |*|===============================================================|==========|*|
-|*| #define LINK_VARIABLE(NAME)                                   | 93       |*|
+|*| #define LINK_VARIABLE(NAME)                                   | 78       |*|
 |*| #define LINK_FUNCTION(NAME)                                   |          |*|
 |*|---------------------------------------------------------------|----------|*|
-|*| #define LINK_SETUP(NAME, CODE)                                | 260      |*|
+|*| #define CMT_LINK_NOW                                          | 117      |*|
+|*| #define CMT_LINK_AT_MAIN                                      |          |*|
+|*|---------------------------------------------------------------|----------|*|
+|*| #define LINK_SETUP(NAME, CODE)                                | 167      |*|
 |*| #define LINK_SETDOWN(NAME, CODE)                              |          |*|
 |*|---------------------------------------------------------------|----------|*|
-|*| #define CMT_CALL_SETUP(NAME)                                  | 287      |*|
+|*| #define CMT_CALL_SETUP(NAME)                                  | 194      |*|
 |*| #define CMT_CALL_SETDOWN(NAME)                                |          |*|
 |*| #define CMT_RUN_SETUP(NAME)                                   |          |*|
 |*| #define CMT_RUN_SETDOWN(NAME)                                 |          |*|
 |*|---------------------------------------------------------------|----------|*|
-|*| #define CMT_LINK_ONCE                                         | 132      |*|
-|*| #define CMT_LINK_NOW                                          |          |*|
-|*| #define CMT_LINK_AT_MAIN                                      |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define CMT_LINK_SOLO_NOW                                     | 186      |*|
-|*| #define CMT_LINK_SOLO_AT_MAIN                                 |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define LINK_LOCAL(NAME)                                      | 212      |*|
-|*| #define CMT_LINK_LOCAL_ONCE                                   |          |*|
-|*| #define CMT_LINK_LOCAL_NOW                                    |          |*|
-|*| #define CMT_LINK_LOCAL_AT_MAIN                                |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define EXPORT_LINKS                                          | 345      |*|
+|*| #define EXPORT_LINKS                                          | 252      |*|
 |*| #define EXPORT_SETUPS                                         |          |*|
 |*| #define EXPORT_SETDOWNS                                       |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define EXPORT_CMT_LINKS                                      |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define EXPORT_CMT_SETUPS                                     |          |*|
-|*|---------------------------------------------------------------|----------|*|
-|*| #define EXPORT_CMT_SETDOWNS                                   |          |*|
 |*|_______________________________________________________________|__________|*|
 |*                                                                            *|
 |*                    ...................................                     *|
@@ -133,18 +118,14 @@
 |* :                 '''''''''''''''''''''''''''''''''''''                  : *|
 |* :  v [C LANGUAGE]                                                        : *|
 |* : 1|                                                                     : *|
-|* : 2| #define CMT_LINK_ONCE                                               : *|
-|* : 3| #define CMT_LINK_NOW                                                : *|
-|* : 4| #define CMT_LINK_AT_MAIN                                            : *|
-|* : 5|                                                                     : *|
+|* : 2| #define CMT_LINK_NOW                                                : *|
+|* : 3| #define CMT_LINK_AT_MAIN                                            : *|
+|* : 4|                                                                     : *|
 |* :                                                                        : *|
 |* : THESE TELL YOUR HEADER WHERE ITS OBJECTS MUST BE COMPILED:             : *|
 |* :  _____________________________________________________________________ : *|
 |* : | MACRO            | DEFINED WHEN               | YOUR HEADER         |: *|
 |* : |==================|============================|=====================|: *|
-|* : | CMT_LINK_ONCE    | THE COMPILER CAN KEEP ONE  | NOTHING TO DO       |: *|
-|* : | ^^^^^^^^^^^^^    | COPY                       |                     |: *|
-|* : |------------------|----------------------------|---------------------|: *|
 |* : | CMT_LINK_NOW     | KEEP ONE COPY WORKS, OR    | COMPILES THEM HERE  |: *|
 |* : | ^^^^^^^^^^^^     | THIS IS THE CMT_SETUP FILE |                     |: *|
 |* : |                  |             ^^^^^^^^^      |                     |: *|
@@ -180,80 +161,6 @@
 |* : ____            _____________              ____________                : *|
 |* : main WRITES OUT MYLIB_AT_MAIN THROUGH YOUR EXPORT_LINKS LIST           : *|
 |* : (SEE BELOW).                                                           : *|
-|* :........................................................................: *|
-|*                                                                            *|
-|*              ...............................................               *|
-|* .............: CMT_LINK_SOLO_NOW and CMT_LINK_SOLO_AT_MAIN :.............. *|
-|* :            '''''''''''''''''''''''''''''''''''''''''''''''             : *|
-|* :  v [C LANGUAGE]                                                        : *|
-|* : 1|                                                                     : *|
-|* : 2| #define CMT_LINK_SOLO_NOW                                           : *|
-|* : 3| #define CMT_LINK_SOLO_AT_MAIN                                       : *|
-|* : 4|                                                                     : *|
-|* :                            ________________                            : *|
-|* : THE SAME, FOR OBJECTS THAT CAN'T TAKE A TAG: THREAD-LOCAL VARIABLES,   : *|
-|* : FUNCTIONS WRITTEN IN ASSEMBLY, AND SUCH. THESE ARE ALWAYS COMPILED     : *|
-|* : ONCE, BY THE OLD RULE:                                                 : *|
-|* :  _______________________________________________________               : *|
-|* : | MACRO                 | DEFINED WHEN                  |              : *|
-|* : |=======================|===============================|              : *|
-|* : | CMT_LINK_SOLO_NOW     | THIS IS THE CMT_SETUP FILE    |              : *|
-|* : | ^^^^^^^^^^^^^^^^^     |             ^^^^^^^^^         |              : *|
-|* : |-----------------------|-------------------------------|              : *|
-|* : | CMT_LINK_SOLO_AT_MAIN | NOT CMT_SETUP, NOT CMT_EXTERN |              : *|
-|* : | ^^^^^^^^^^^^^^^^^^^^^ |     ^^^^^^^^^      ^^^^^^^^^^ |              : *|
-|* : |_______________________|_______________________________|              : *|
-|* :                                                                        : *|
-|* : OBJECTS LIKE THESE ONLY EXIST IF THE FILE WITH <main> INCLUDES THEIR   : *|
-|* : HEADER (OR THERE IS A <CMT_SETUP> FILE).                               : *|
-|* :........................................................................: *|
-|*                                                                            *|
-|*                               ..............                               *|
-|* ..............................: LINK_LOCAL :.............................. *|
-|* :                             ''''''''''''''                             : *|
-|* :  v [C LANGUAGE]                                                        : *|
-|* : 1|                                                                     : *|
-|* : 2| #define LINK_LOCAL(NAME)                                            : *|
-|* : 3| #define CMT_LINK_LOCAL_ONCE                                         : *|
-|* : 4| #define CMT_LINK_LOCAL_NOW                                          : *|
-|* : 5| #define CMT_LINK_LOCAL_AT_MAIN                                      : *|
-|* : 6|                                                                     : *|
-|* :             _____________        ____________                          : *|
-|* : THE SAME AS LINK_VARIABLE, FOR A THREAD-LOCAL VARIABLE (ONE COPY       : *|
-|* : PER THREAD, NOT PER FILE):                                             : *|
-|* :                                                                        : *|
-|* :  v [C LANGUAGE]                                                        : *|
-|* : 1|                                                                     : *|
-|* : 2| extern LOCAL int    G_DEPTH;                                        : *|
-|* : 3|                                                                     : *|
-|* : 4| LINK_LOCAL(G_DEPTH) LOCAL int    G_DEPTH = 0;                       : *|
-|* : 5|                                                                     : *|
-|* :                                         ___________________            : *|
-|* : THE LINKER CAN'T DO THIS EVERYWHERE, SO CMT_LINK_LOCAL_ONCE TELLS      : *|
-|* : YOU WHERE IT CAN:                                                      : *|
-|* :  ___________________________________________________________           : *|
-|* : | COMPILER                       | LINK_LOCAL               |          : *|
-|* : |                                | ^^^^^^^^^^               |          : *|
-|* : |================================|==========================|          : *|
-|* : | GCC, CLANG (LINUX, BSD, MACOS) | weak                     |          : *|
-|* : |                                | ^^^^                     |          : *|
-|* : |--------------------------------|--------------------------|          : *|
-|* : | TCC                            | weak                     |          : *|
-|* : |                                | ^^^^                     |          : *|
-|* : |--------------------------------|--------------------------|          : *|
-|* : | CLANG-CL                       | __declspec(selectany)    |          : *|
-|* : |                                | ^^^^^^^^^^^^^^^^^^^^^    |          : *|
-|* : |--------------------------------|--------------------------|          : *|
-|* : | VISUAL C++                     | EMPTY (NOT TESTED YET)   |          : *|
-|* : |--------------------------------|--------------------------|          : *|
-|* : | MINGW                          | EMPTY (EMULATED THREADS) |          : *|
-|* : |________________________________|__________________________|          : *|
-|* :                                                                        : *|
-|* : A HEADER WITH THREAD-LOCAL VARIABLES USES <CMT_LINK_LOCAL_NOW> AND     : *|
-|* : <CMT_LINK_LOCAL_AT_MAIN> IN PLACE OF <CMT_LINK_NOW> AND                : *|
-|* : <CMT_LINK_AT_MAIN>. WHERE <LINK_LOCAL> WORKS THEY ARE THE SAME, AND    : *|
-|* : ELSEWHERE THEY FOLLOW THE OLD RULE OF <CMT_LINK_SOLO_NOW> AND          : *|
-|* : <CMT_LINK_SOLO_AT_MAIN>.                                               : *|
 |* :........................................................................: *|
 |*                                                                            *|
 |*                      ...............................                       *|
@@ -404,6 +311,78 @@
 |* :                                                                        : *|
 |* : THE ORDER OF THE INCLUDES DOESN'T MATTER. EVERYTHING IS WRITTEN OUT AT : *|
 |* : <main>.                                                                : *|
+|* :........................................................................: *|
+|*                                                                            *|
+|*              ...............................................               *|
+|* .............: CMT_LINK_SOLO_NOW and CMT_LINK_SOLO_AT_MAIN :.............. *|
+|* :            '''''''''''''''''''''''''''''''''''''''''''''''             : *|
+|* :  v [C LANGUAGE]                                                        : *|
+|* : 1|                                                                     : *|
+|* : 2| #define CMT_LINK_SOLO_NOW                                           : *|
+|* : 3| #define CMT_LINK_SOLO_AT_MAIN                                       : *|
+|* : 4|                                                                     : *|
+|* :      ____________     ________________                                 : *|
+|* : LIKE CMT_LINK_NOW AND CMT_LINK_AT_MAIN, BUT FOR OBJECTS THAT           : *|
+|* : <CAN'T TAKE A TAG>: THREAD-LOCAL VARIABLES, FUNCTIONS WRITTEN IN       : *|
+|* : ASSEMBLY, AND SUCH. THESE ARE ALWAYS COMPILED ONCE, BY THE OLD RULE:   : *|
+|* :  _______________________________________________________               : *|
+|* : | MACRO                 | DEFINED WHEN                  |              : *|
+|* : |=======================|===============================|              : *|
+|* : | CMT_LINK_SOLO_NOW     | THIS IS THE CMT_SETUP FILE    |              : *|
+|* : | ^^^^^^^^^^^^^^^^^     |             ^^^^^^^^^         |              : *|
+|* : |-----------------------|-------------------------------|              : *|
+|* : | CMT_LINK_SOLO_AT_MAIN | NOT CMT_SETUP, NOT CMT_EXTERN |              : *|
+|* : | ^^^^^^^^^^^^^^^^^^^^^ |     ^^^^^^^^^      ^^^^^^^^^^ |              : *|
+|* : |_______________________|_______________________________|              : *|
+|* :                                                                        : *|
+|* : OBJECTS LIKE THESE ONLY EXIST IF THE FILE WITH <main> INCLUDES THEIR   : *|
+|* : HEADER (OR THERE IS A <CMT_SETUP> FILE).                               : *|
+|* :........................................................................: *|
+|*                                                                            *|
+|*                               ..............                               *|
+|* ..............................: LINK_LOCAL :.............................. *|
+|* :                             ''''''''''''''                             : *|
+|* :  v [C LANGUAGE]                                                        : *|
+|* : 1|                                                                     : *|
+|* : 2| #define LINK_LOCAL(NAME)                                            : *|
+|* : 3| #define CMT_LINK_LOCAL_NOW                                          : *|
+|* : 4| #define CMT_LINK_LOCAL_AT_MAIN                                      : *|
+|* : 5|                                                                     : *|
+|* :             _____________        ____________                          : *|
+|* : THE SAME AS LINK_VARIABLE, FOR A THREAD-LOCAL VARIABLE (ONE COPY       : *|
+|* : PER THREAD, NOT PER FILE):                                             : *|
+|* :                                                                        : *|
+|* :  v [C LANGUAGE]                                                        : *|
+|* : 1|                                                                     : *|
+|* : 2| extern LOCAL int    G_DEPTH;                                        : *|
+|* : 3|                                                                     : *|
+|* : 4| LINK_LOCAL(G_DEPTH) LOCAL int    G_DEPTH = 0;                       : *|
+|* : 5|                                                                     : *|
+|* :                                                                        : *|
+|* : THE LINKER CAN'T DO THIS EVERYWHERE:                                   : *|
+|* :  ___________________________________________________________           : *|
+|* : | COMPILER                       | LINK_LOCAL               |          : *|
+|* : |                                | ^^^^^^^^^^               |          : *|
+|* : |================================|==========================|          : *|
+|* : | GCC, CLANG (LINUX, BSD, MACOS) | weak                     |          : *|
+|* : |                                | ^^^^                     |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | TCC                            | weak                     |          : *|
+|* : |                                | ^^^^                     |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | CLANG-CL                       | __declspec(selectany)    |          : *|
+|* : |                                | ^^^^^^^^^^^^^^^^^^^^^    |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | VISUAL C++                     | EMPTY (NOT TESTED YET)   |          : *|
+|* : |--------------------------------|--------------------------|          : *|
+|* : | MINGW                          | EMPTY (EMULATED THREADS) |          : *|
+|* : |________________________________|__________________________|          : *|
+|* :                                                                        : *|
+|* : A HEADER WITH THREAD-LOCAL VARIABLES USES <CMT_LINK_LOCAL_NOW> AND     : *|
+|* : <CMT_LINK_LOCAL_AT_MAIN> IN PLACE OF <CMT_LINK_NOW> AND                : *|
+|* : <CMT_LINK_AT_MAIN>. WHERE <LINK_LOCAL> WORKS THEY ARE THE SAME, AND    : *|
+|* : ELSEWHERE THEY FOLLOW THE OLD RULE OF <CMT_LINK_SOLO_NOW> AND          : *|
+|* : <CMT_LINK_SOLO_AT_MAIN>.                                               : *|
 |* :........................................................................: *|
 |*                                                                            *|
 |*    ___________                                                             *|
@@ -639,6 +618,14 @@
 |* | THE ONE WITH main INCLUDED.                                            | *|
 |* |              ^^^^                                                      | *|
 |* | ON MODERN COMPILERS YOU DON'T NEED ANY OF THIS.                        | *|
+|* |                                                                        | *|
+|* |________________________________________________________________________| *|
+|*                                                                            *|
+|*    __________                                                              *|
+|*  _| ADVANCED |___________________________________________________________  *|
+|* | '""""""""""'                                                           | *|
+|* |                                                                        | *|
+|* | YOU ONLY NEED THESE FOR OBJECTS THE MACROS ABOVE CAN'T HANDLE.         | *|
 |* |                                                                        | *|
 |* |________________________________________________________________________| *|
 |*                                                                            *|

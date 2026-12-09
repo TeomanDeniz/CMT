@@ -55,27 +55,17 @@ On Linux and BSD every file keeps its copy of a function, and the linker uses on
 | ---------------------------------- |
 | `#define LINK_VARIABLE(NAME)`      |
 | `#define LINK_FUNCTION(NAME)`      |
+| `#define CMT_LINK_NOW`             |
+| `#define CMT_LINK_AT_MAIN`         |
 | `#define LINK_SETUP(NAME, CODE)`   |
 | `#define LINK_SETDOWN(NAME, CODE)` |
 | `#define CMT_CALL_SETUP(NAME)`     |
 | `#define CMT_CALL_SETDOWN(NAME)`   |
 | `#define CMT_RUN_SETUP(NAME)`      |
 | `#define CMT_RUN_SETDOWN(NAME)`    |
-| `#define CMT_LINK_ONCE`            |
-| `#define CMT_LINK_NOW`             |
-| `#define CMT_LINK_AT_MAIN`         |
-| `#define CMT_LINK_SOLO_NOW`        |
-| `#define CMT_LINK_SOLO_AT_MAIN`    |
-| `#define LINK_LOCAL(NAME)`         |
-| `#define CMT_LINK_LOCAL_ONCE`      |
-| `#define CMT_LINK_LOCAL_NOW`       |
-| `#define CMT_LINK_LOCAL_AT_MAIN`   |
 | `#define EXPORT_LINKS`             |
 | `#define EXPORT_SETUPS`            |
 | `#define EXPORT_SETDOWNS`          |
-| `#define EXPORT_CMT_LINKS`         |
-| `#define EXPORT_CMT_SETUPS`        |
-| `#define EXPORT_CMT_SETDOWNS`      |
 
 Switches you can define before the first include:
 
@@ -84,6 +74,8 @@ Switches you can define before the first include:
 | `CMT_LINK_SOLO` | Never ask the linker to keep one copy, act like a plain compiler |
 | `CMT_SETUP`     | This file compiles every object (one file of the project)        |
 | `CMT_EXTERN`    | This file compiles nothing, the `CMT_SETUP` file has them        |
+
+Objects that can't take a tag and thread-local variables have their own macros, in [Advanced](#advanced). Most headers never need them.
 
 ----
 
@@ -122,7 +114,6 @@ LINK_FUNCTION(NEXT) int
 ### `CMT_LINK_NOW` and `CMT_LINK_AT_MAIN`
 
 ```c
-#define CMT_LINK_ONCE
 #define CMT_LINK_NOW
 #define CMT_LINK_AT_MAIN
 ```
@@ -131,7 +122,6 @@ These tell your header where its objects must be compiled:
 
 | Macro              | Defined when                                         | Your header           |
 | ------------------ | ---------------------------------------------------- | --------------------- |
-| `CMT_LINK_ONCE`    | The compiler can keep one copy                       | Nothing to do         |
 | `CMT_LINK_NOW`     | Keep one copy works, or this is the `CMT_SETUP` file | Compiles them here    |
 | `CMT_LINK_AT_MAIN` | Not now, and not a `CMT_EXTERN` file                 | Leaves them to `main` |
 
@@ -157,55 +147,6 @@ MYLIB_LINKS
 ```
 
 `main` writes out `MYLIB_AT_MAIN` through your `EXPORT_LINKS` list (see below).
-
-----
-
-### `CMT_LINK_SOLO_NOW` and `CMT_LINK_SOLO_AT_MAIN`
-
-```c
-#define CMT_LINK_SOLO_NOW
-#define CMT_LINK_SOLO_AT_MAIN
-```
-
-The same, for objects that **can't take a tag**: thread-local variables, functions written in assembly, and such. These are always compiled once, by the old rule:
-
-| Macro                   | Defined when                      |
-| ----------------------- | --------------------------------- |
-| `CMT_LINK_SOLO_NOW`     | This is the `CMT_SETUP` file      |
-| `CMT_LINK_SOLO_AT_MAIN` | Not `CMT_SETUP`, not `CMT_EXTERN` |
-
-Objects like these only exist if the file with `main` includes their header (or there is a `CMT_SETUP` file).
-
-----
-
-### `LINK_LOCAL`
-
-```c
-#define LINK_LOCAL(NAME)
-#define CMT_LINK_LOCAL_ONCE
-#define CMT_LINK_LOCAL_NOW
-#define CMT_LINK_LOCAL_AT_MAIN
-```
-
-The same as `LINK_VARIABLE`, for a **thread-local** variable (one copy per thread, not per file):
-
-```c
-extern LOCAL int	G_DEPTH;
-
-LINK_LOCAL(G_DEPTH) LOCAL int	G_DEPTH = 0;
-```
-
-The linker can't do this everywhere, so `CMT_LINK_LOCAL_ONCE` tells you where it can:
-
-| Compiler                       | `LINK_LOCAL`             |
-| ------------------------------ | ------------------------ |
-| GCC, Clang (Linux, BSD, MacOS) | `weak`                   |
-| TCC                            | `weak`                   |
-| clang-cl                       | `__declspec(selectany)`  |
-| Visual C++                     | Empty (not tested yet)   |
-| MinGW                          | Empty (emulated threads) |
-
-A header with thread-local variables uses `CMT_LINK_LOCAL_NOW` and `CMT_LINK_LOCAL_AT_MAIN` in place of `CMT_LINK_NOW` and `CMT_LINK_AT_MAIN`. Where `LINK_LOCAL` works they are the same, and elsewhere they follow the old rule of `CMT_LINK_SOLO_NOW` and `CMT_LINK_SOLO_AT_MAIN`.
 
 ----
 
@@ -476,6 +417,58 @@ CMT_SETUP
 And define `CMT_EXTERN` before the includes in every other `.c` file, the one with `main` included.
 
 On modern compilers you don't need any of this.
+
+----
+
+## Advanced
+
+You only need these for objects the macros above can't handle.
+
+### `CMT_LINK_SOLO_NOW` and `CMT_LINK_SOLO_AT_MAIN`
+
+```c
+#define CMT_LINK_SOLO_NOW
+#define CMT_LINK_SOLO_AT_MAIN
+```
+
+Like `CMT_LINK_NOW` and `CMT_LINK_AT_MAIN`, but for objects that **can't take a tag**: thread-local variables, functions written in assembly, and such. These are always compiled once, by the old rule:
+
+| Macro                   | Defined when                      |
+| ----------------------- | --------------------------------- |
+| `CMT_LINK_SOLO_NOW`     | This is the `CMT_SETUP` file      |
+| `CMT_LINK_SOLO_AT_MAIN` | Not `CMT_SETUP`, not `CMT_EXTERN` |
+
+Objects like these only exist if the file with `main` includes their header (or there is a `CMT_SETUP` file).
+
+----
+
+### `LINK_LOCAL`
+
+```c
+#define LINK_LOCAL(NAME)
+#define CMT_LINK_LOCAL_NOW
+#define CMT_LINK_LOCAL_AT_MAIN
+```
+
+The same as `LINK_VARIABLE`, for a **thread-local** variable (one copy per thread, not per file):
+
+```c
+extern LOCAL int	G_DEPTH;
+
+LINK_LOCAL(G_DEPTH) LOCAL int	G_DEPTH = 0;
+```
+
+The linker can't do this everywhere:
+
+| Compiler                       | `LINK_LOCAL`             |
+| ------------------------------ | ------------------------ |
+| GCC, Clang (Linux, BSD, MacOS) | `weak`                   |
+| TCC                            | `weak`                   |
+| clang-cl                       | `__declspec(selectany)`  |
+| Visual C++                     | Empty (not tested yet)   |
+| MinGW                          | Empty (emulated threads) |
+
+A header with thread-local variables uses `CMT_LINK_LOCAL_NOW` and `CMT_LINK_LOCAL_AT_MAIN` in place of `CMT_LINK_NOW` and `CMT_LINK_AT_MAIN`. Where `LINK_LOCAL` works they are the same, and elsewhere they follow the old rule of `CMT_LINK_SOLO_NOW` and `CMT_LINK_SOLO_AT_MAIN`.
 
 ## References
 
