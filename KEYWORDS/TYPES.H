@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/11/27 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -128,11 +128,37 @@
 \******************************************************************************/
 
 #ifndef TYPES_H
-#define TYPES_H 202609 /* VERSION */
+#define TYPES_H 202612 /* VERSION */
+
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: long long, __int64
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ENVIRONMENTS/ARCHITECTURE.H"
-/******* """"""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __HAS_128_BIT__
  * #define __HAS_64_BIT__
  * #define __SYSTEM_64_BIT__
@@ -141,12 +167,12 @@
  * #define __SYSTEM_8_BIT__
  */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define void
  * #define unsigned
  */
 #include "BOOLEAN.H"
-/******* """""""""""
+/******* "^^^^^^^^^"
  * #define BOOLEAN
  * #define boolean
  * #define TRUE
@@ -156,7 +182,7 @@
  * #define __bool_true_false_are_defined
  */
 #include "../ATTRIBUTES/FAR.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define FAR
  * #define IS__FAR__SUPPORTED
  */
@@ -389,6 +415,12 @@ typedef __float128	FLOAT128;
 #endif /* __SIZEOF_FLOAT128__ */
 #endif /* __SIZEOF_LONG_DOUBLE__ */
 #endif /* __GNUC__ */
+
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !TYPES_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

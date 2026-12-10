@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/05/25 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -869,13 +869,49 @@
 #define OBJECT_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __has_include
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * INCL_CMT_ASM_DISABLE_AUTO_DOWNGRADER
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
@@ -900,7 +936,7 @@
 #define INCL_CMT_ASM_JMP
 #define INCL_CMT_ASM_PUSH
 #include "ASM.H"
-/******* """""""
+/******* "^^^^^"
  * #define _ENDBR64
  * #define _MOVABS_R10_(IMM64)
  * #define _MOVABS_R11_(IMM64)
@@ -933,59 +969,59 @@
  * #define SIZEOF_RET
  */
 #include "ATTRIBUTES/STDCALL.H"
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define STDCALL
  */
 #include "ATTRIBUTES/REGPASS.H"
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define REGPASS
  */
 #include "ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "ATTRIBUTES/VOLATILE.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define VOLATILE
  */
 #include "ATTRIBUTES/LOCAL.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define LOCAL
  */
 #include "ATTRIBUTES/MAYBE_ARGS.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define MAYBE_ARGS
  */
 #include "ATTRIBUTES/REGISTER.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 #include "ENVIRONMENTS/KNR_STYLE.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define void
  * #define const
  */
 #include "ENVIRONMENTS/CPU.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define __CPU_INTEL__
  */
 #include "ENVIRONMENTS/ARCHITECTURE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __SYSTEM_64_BIT__
  * #define __SYSTEM_32_BIT__
  * #define __SYSTEM_16_BIT__
  */
 #include "KEYWORDS/TYPES.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	VAR;
  * typedef	LET;
  * typedef	BYTE;
  */
 #include "OS_API/MEMORY.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * PTR		ALLOC(LET);
  * PTR		ALLOC_EXE(PTR, LET);
  * void		FREE(PTR);
@@ -993,13 +1029,13 @@
  * BOOLEAN	IS_HEAP(PTR);
  */
 #include "LIB/SETJMP.H"
-/******* """"""""""""""
+/******* "^^^^^^^^^^^^"
  * #define JMP_BUF
  * #define SETJMP(ENV)
  * #define LONGJMP(ENV, VAL)
  */
 #include "LINKER.H"
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define LINK_LOCAL(NAME)
  * #define CMT_LINK_LOCAL_NOW
  * #define CMT_LINK_LOCAL_AT_MAIN
@@ -1026,7 +1062,7 @@
 #ifdef LOCALMACRO__STDLIB
 #ifndef CMT_OBJECT_DEFAULT_ALLOC
 #include <stdlib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * void	*malloc(size_t);
  */
 #define CMT_OBJECT_DEFAULT_ALLOC malloc
@@ -1034,7 +1070,7 @@
 
 #ifndef CMT_OBJECT_DEFAULT_FREE
 #include <stdlib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * void	free(void *);
  */
 #define CMT_OBJECT_DEFAULT_FREE free
@@ -1389,8 +1425,8 @@ EXTERN_C_END
 \**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**/
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 

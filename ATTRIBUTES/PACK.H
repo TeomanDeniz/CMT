@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2023/07/11 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -211,7 +211,7 @@
 \******************************************************************************/
 
 #ifndef PACK_H
-#define PACK_H 202609 /* VERSION */
+#define PACK_H 202612 /* VERSION */
 
 #ifdef __WATCOMC__ /* WATCOM C++ */
 #ifndef _ENABLE_AUTODEPEND /* IF AUTO DEPENDENCY TRACKING IS OFF */
@@ -220,13 +220,32 @@
 #endif /* __WATCOMC__ */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
@@ -260,8 +279,8 @@
 #endif /* _MSC_VER */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 

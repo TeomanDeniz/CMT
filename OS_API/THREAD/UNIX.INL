@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <pthread.h>
-/******* """""""""""
+/******* "^^^^^^^^^"
  * typedef	pthread_t;
  * typedef	pthread_attr_t;
  * int		pthread_create(pthread_t *, pthread_attr_t *, (void (*)(void *)),
@@ -12,7 +12,7 @@
  * int		pthread_join(pthread_t, void **);
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 /* **************************** [^] INCLUDES [^] **************************** */

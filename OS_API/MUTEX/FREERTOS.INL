@@ -4,11 +4,11 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "FreeRTOS.h"
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * @for "semphr.h"
  */
 #include "semphr.h"
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define xSemaphoreCreateMutex(void)
  * #define vSemaphoreDelete(xSemaphore)
  * #define xSemaphoreTake(xSemaphore, xBlockTime)
@@ -16,7 +16,7 @@
  * typedef SemaphoreHandle_t;
  */
 #include "portmacro.h"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define portMAX_DELAY
  */
 /* **************************** [^] INCLUDES [^] **************************** */

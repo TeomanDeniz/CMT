@@ -5,7 +5,7 @@
 /* **************************** [v] INCLUDES [v] **************************** */
 #define INCL_DOSPROCESS
 #include <os2.h>
-/******* """""""
+/******* "^^^^^"
  * *** INCL_DOSPROCESS
  * * typedef	TID;
  * * typedef	ULONG;
@@ -15,7 +15,7 @@
  * *** INCL_DOSPROCESS
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 /* **************************** [^] INCLUDES [^] **************************** */

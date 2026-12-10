@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/08/02 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -547,18 +547,18 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "KNR_STYLE.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define const
  * #define unsigned
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define LINK_VARIABLE(NAME)
  * #define LINK_SETUP(NAME, CODE)
  * #define CMT_LINK_NOW
@@ -568,13 +568,33 @@
 /* **************************** [^] INCLUDES [^] **************************** */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THIS FILE USES "//" COMMENTS
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CPU_AMD_X86__, __CPU_INTEL__,
+ * __CPU_ARM__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
@@ -956,11 +976,11 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ASM/C/INTEL/CPUID.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * #define GET_CPUID(LEAF, EAX, EBX, ECX, EDX)
  */
 #include "../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -1001,15 +1021,15 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ASM/C/ARM/MIDR.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define GET_MIDR(__VARIABLE__)
  */
 #include "../KEYWORDS/TYPES.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * typedef VAR;
  */
 #include "../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -1094,11 +1114,11 @@
 #ifdef IS__INLINE_ASM__SUPPORTED
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ASM/C/POWERPC/MFSPR_287.H"
-/******* """"""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define GET_MFSPR_287(VARIABLE)
  */
 #include "../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -2647,8 +2667,8 @@ EXTERN_C_END
 \**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**/
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 

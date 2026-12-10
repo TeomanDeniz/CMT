@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2024/02/27 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -499,13 +499,71 @@ Still planning PTR
 #endif /* !ASM_H */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __has_attribute, __has_include, __asm__
+ */
+#pragma CHECK_MISRA("-2.1")
+/****** """"""""""""""^^^""
+ * THIS FILE HAS INLINE ASSEMBLY
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS, LOCALMACRO__ASM_FILLING_CONDITION,
+ * INCL_CMT_ASM_DISABLE_AUTO_DOWNGRADER
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-14.4")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES goto
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-19.13")
+/****** """"""""""""""^^^^^""
+ * THIS FILE USES THE # / ## OPERATORS
+ */
+#pragma CHECK_MISRA("-19.15")
+/****** """"""""""""""^^^^^""
+ * THIS FILE IS MEANT TO BE INCLUDED MORE THAN ONCE
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __ASM__OP__,
+ * __CMT__END_OF_FILE__, __ASM__IMM8__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
@@ -632,35 +690,35 @@ Still planning PTR
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "ENVIRONMENTS/CPU.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define __CPU_INTEL__
  * #define __CPU_ARM__
  * #define __CPU_POWERPC__
  */
 #include "ENVIRONMENTS/KNR_STYLE.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define unsigned
  */
 #include "ENVIRONMENTS/ARCHITECTURE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __SYSTEM_64_BIT__
  * #define __SYSTEM_32_BIT__
  * #define __SYSTEM_16_BIT__
  */
 #include "ATTRIBUTES/EXTERN_C.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "CHECK_FEATURE/INLINE_ASM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__INLINE_ASM__SUPPORTED
  * #define INLINE_ASM_TYPE__GNU
  * #define INLINE_ASM_TYPE__MSVC
  */
 #include "LINKER.H"
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define LINK_LOCAL(NAME)
  * #define CMT_LINK_LOCAL_NOW
  * #define CMT_LINK_LOCAL_AT_MAIN
@@ -727,7 +785,7 @@ Still planning PTR
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "KEYWORDS/TYPES.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	BYTE;
  */
@@ -820,11 +878,11 @@ Still planning PTR
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "ENVIRONMENTS/PLATFORM.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_MSDOS__
  */
 #include "ATTRIBUTES/FAR.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * #define FAR
  * #define IS__FAR__SUPPORTED
  */
@@ -848,7 +906,7 @@ Still planning PTR
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "KEYWORDS/TYPES.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * typedef	BYTE;
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -1007,21 +1065,21 @@ Still planning PTR
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "OS_API/CLEAR_INSTRUCTION_CACHE.H"
-/******* """"""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define CLEAR_INSTRUCTION_CACHE(ADDRESS, SIZE)
  */
 #include "KEYWORDS/TYPES.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	LET;
  * typedef	BYTE;
  */
 #include "ENVIRONMENTS/PLATFORM.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_WINDOWS__
  */
 #include "OS_API/MEMORY.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * #define PTR_MODE_RWX
  * #define PTR_MODE_RW
  * #define PTR_MODE_RX
@@ -1030,7 +1088,7 @@ Still planning PTR
  * LET		GET_PAGE_SIZE(void);
  */
 #include "ATTRIBUTES/NOINLINE.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define NOINLINE
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -1061,17 +1119,17 @@ Still planning PTR
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "KEYWORDS/BOOLEAN.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define TRUE
  * #define FALSE
  * #define BOOLEAN
  */
 #include "ATTRIBUTES/LOCAL.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define LOCAL
  */
 #include "ATTRIBUTES/REGISTER.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -1312,7 +1370,7 @@ EXTERN_C_END
 #endif /* !__ABI__PASS_REG_WINDOWS__ */
 #else /* !ABI_H */
 #include "ENVIRONMENTS/ABI.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define __ABI__PASS_REG_WINDOWS__
  * #define __ABI__PASS_REG_UNIX__
  * #define __ABI__PASS_STACK__
@@ -1322,8 +1380,8 @@ EXTERN_C_END
 #include "ASM/ABI.INL"
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 

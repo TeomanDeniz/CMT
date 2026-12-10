@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2024/06/10 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -448,13 +448,51 @@
 #define VA_ARGS_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __has_include
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * FUNCTION_HEADER____VA_ARGS_HELPER_FUNCTION__,
+ * LOCALFUNCTION____VA_ARGS_HELPER_FUNCTION__
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __VA_ARGS_HELPER_FUNCTION__,
+ * __CMT__END_OF_FILE__
+ */
+#pragma CHECK_MISRA("-20.2")
+/****** """"""""""""""^^^^""
+ * THIS FILE REUSES NAMES OF THE STANDARD LIBRARY: va_arg, va_end
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
@@ -634,7 +672,7 @@
 #ifdef __cplusplus /* C++ */
 #ifdef __WATCOMC__ /* ITS <cstdarg> PUTS va_list ONLY INTO std:: */
 #include <stdarg.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * typedef va_list;
  * <T>	va_arg(va_list, <T>);
  * void	va_copy(va_list, va_list);
@@ -643,7 +681,7 @@
  */
 #else /* !__WATCOMC__ */
 #include <cstdarg>
-/******* """""""""
+/******* "^^^^^^^"
  * typedef va_list;
  * <T>	va_arg(va_list, <T>);
  * void	va_copy(va_list, va_list);
@@ -653,7 +691,7 @@
 #endif /* __WATCOMC__ */
 #else /* !__cplusplus */
 #include <stdarg.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * typedef va_list;
  * <T>	va_arg(va_list, <T>);
  * void	va_copy(va_list, va_list);
@@ -671,7 +709,7 @@
 #ifdef LOCALMACRO__VARARGS_EXIST
 
 #include <varargs.h>
-/******* """"""""""
+/******* "^^^^^^^^^"
  * #define va_alist
  * #define va_dcl
  * typedef	va_list;
@@ -688,30 +726,30 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ENVIRONMENTS/ARCHITECTURE.H"
-/******* """"""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __SYSTEM_32_BIT__
  * #define __SYSTEM_16_BIT__
  * #define __SYSTEM_8_BIT__
  */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  */
 #include "../ATTRIBUTES/INLINE.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * #define FORCE_INLINE
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define CMT_LINK_SOLO_NOW
  * #define CMT_LINK_SOLO_AT_MAIN
  */
@@ -870,8 +908,8 @@ typedef va_list	VA_LIST;
 /* **************************** [^] UPPERCASE [^] *************************** */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 

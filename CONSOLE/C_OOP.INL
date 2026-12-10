@@ -7,7 +7,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../OBJECT.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define object
  * #define OBJECT
  * #define OBJECT__CONNECT(OBJECT_TYPE_NAME)

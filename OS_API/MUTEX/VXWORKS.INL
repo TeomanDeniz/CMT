@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <semLib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define SEM_Q_PRIORITY
  * #define SEM_INVERSION_SAFE
  * #define ERROR
@@ -15,7 +15,7 @@
  * STATUS	semGive(SEM_ID);
  */
 #include <sysLib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define WAIT_FOREVER
  */
 /* **************************** [^] INCLUDES [^] **************************** */

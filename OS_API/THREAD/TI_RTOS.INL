@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <ti/sysbios/knl/Task.h>
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * typedef Task_Handle;
  * typedef Task_Params;
  * typedef Task_FuncPtr;
@@ -12,19 +12,19 @@
  * Task_Handle Task_create(Task_FuncPtr, Task_Params *, Error_Block *);
  */
 #include <xdc/std.h>
-/******* """""""""""
+/******* "^^^^^^^^^"
  * typedef UArg;
  */
 #include <xdc/runtime/Error.h>
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * typedef Error_Block;
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 #include "../../MUTEX.H"
-/******* """""""""""""""
+/******* "^^^^^^^^^^^^^"
  * #define MUTEX_LOCK(MUTEX)
  * #define MUTEX_UNLOCK(MUTEX)
  * int		MUTEX_CREATE(T_MUTEX *);
@@ -32,7 +32,7 @@
  * typedef	T_MUTEX;
  */
 #include "../../MEMORY.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * PTR	ALLOC(LET);
  * void	FREE(PTR);
  */

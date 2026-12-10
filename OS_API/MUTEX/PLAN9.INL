@@ -4,16 +4,16 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <u.h>
-/******* """""
+/******* "^^^"
  * @for <libc.h>
  */
 #include <libc.h>
-/******* """"""""
+/******* "^^^^^^"
  * void	free(void *);
  * void	*malloc(ulong);
  */
 #include <thread.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * typedef	Channel;
  * Channel	*chancreate(int, int);
  * void		chanfree(Channel *);

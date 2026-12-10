@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/09/15 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -511,11 +511,42 @@
 \******************************************************************************/
 
 #ifndef ABI_H
-#define ABI_H 202609 /* VERSION */
+#define ABI_H 202612 /* VERSION */
+
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __has_include
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __ABI__CALLEE_SAVED_WINDOWS__,
+ * __ABI__CALLER_SAVED_WINDOWS__, __ABI__PASS_REG_WINDOWS__
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "PLATFORM.H"
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * #define __PLATFORM_BSD_ENVIRONMENT__
  * #define __PLATFORM_BSD_OS__
  * #define __PLATFORM_DRAGONFLY__
@@ -537,12 +568,12 @@
  * #define __PLATFORM_WINDU_ENVIRONMENT__
  */
 #include "ARCHITECTURE.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * #define __CPU_INTEL__
  * #define __CPU_POWERPC__
  */
 #include "CPU.H"
-/******* """""""
+/******* "^^^^^"
  * #define __SYSTEM_64_BIT__
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -710,7 +741,7 @@
 #undef LOCALMACRO__INCLUDE_BYTE_ORDER
 
 #include <endian.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define __BYTE_ORDER
  * #define __BIG_ENDIAN
  * #define __LITTLE_ENDIAN
@@ -748,7 +779,7 @@
 
 #ifdef LOCALMACRO__INCLUDE_BYTE_ORDER
 #include <sys/param.h>
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define BYTE_ORDER
  * #define BIG_ENDIAN
  * #define LITTLE_ENDIAN
@@ -1001,6 +1032,12 @@
 #undef LOCALMACRO__ENDIAN
 #endif /* !LOCALMACRO__ENDIAN */
 /* *************************** [^] ENDIANNESS [^] *************************** */
+
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !ABI_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/03/05 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/09/28 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -167,7 +167,30 @@
 \******************************************************************************/
 
 #ifndef PLATFORM_H
-#define PLATFORM_H 202609 /* VERSION */
+#define PLATFORM_H 202612 /* VERSION */
+
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS: __PLATFORM_INTERIX_ENVIRONMENT__
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __PLATFORM_AIX__,
+ * __PLATFORM_ANDROID__, __PLATFORM_AMDAHL_UTS__
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 #ifdef __WATCOMC__ /* WATCOM C++ */
 #ifndef _ENABLE_AUTODEPEND /* IF AUTO DEPENDENCY TRACKING IS OFF */
@@ -1030,6 +1053,12 @@
 #else /* LOCALMACRO__PLATFORM_FOUND */
 #undef LOCALMACRO__PLATFORM_FOUND
 #endif /* !LOCALMACRO__PLATFORM_FOUND */
+
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !PLATFORM_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

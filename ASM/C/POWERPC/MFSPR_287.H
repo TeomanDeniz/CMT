@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/03/23 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -116,15 +116,62 @@
 \******************************************************************************/
 
 #ifndef MFSPR_287_H
-#define MFSPR_287_H 202610 /* VERSION */
+#define MFSPR_287_H 202612 /* VERSION */
+
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __asm__, __volatile__, asm
+ */
+#pragma CHECK_MISRA("-2.1")
+/****** """"""""""""""^^^""
+ * THIS FILE HAS INLINE ASSEMBLY
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../../../ENVIRONMENTS/CPU.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __CPU_POWERPC__
  */
 #include "../../../LINKER.H"
-/******* """""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^"
  * #define LINK_SETUP(NAME, CODE)
  * #define CMT_LINK_SOLO_NOW
  * #define CMT_LINK_SOLO_AT_MAIN
@@ -135,7 +182,7 @@
 #ifdef __CPU_POWERPC__
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../../../CHECK_FEATURE/INLINE_ASM.H"
-/******* """""""""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__INLINE_ASM__SUPPORTED
  * #define INLINE_ASM_TYPE__GNU_EXTENDED
  * #define INLINE_ASM_TYPE__GNU
@@ -143,17 +190,17 @@
  * #define INLINE_ASM_TYPE__VBCC
  */
 #include "../../../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define unsigned
  */
 #include "../../../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../../../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -221,12 +268,12 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../../../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define unsigned
  */
 #include "../../../ASM/CAN_CMT_USE_INLINE_ASM_FOR_SECTIONS.INL"
-/******* """"""""""""""""""""""""""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -319,7 +366,7 @@ EXTERN_C_END
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../../../ASM.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * #define SECTION(RETURN_TYPE, NAME, ARGUMENTS)
  * #define SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS)
  * #define END
@@ -406,6 +453,12 @@ EXTERN_C_END
 /* *************************** [v] LOWERCASE [v] **************************** */
 #define get_mfspr_287(variable) GET_MFSPR_287(variable)
 /* *************************** [^] LOWERCASE [^] **************************** */
+
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !MFSPR_287_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

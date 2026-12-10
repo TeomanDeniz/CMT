@@ -5,7 +5,7 @@
 /* **************************** [v] INCLUDES [v] **************************** */
 #define INCL_DOS
 #include <os2.h>
-/******* """""""
+/******* "^^^^^"
  * *** INCL_DOS
  * * #define SEM_INDEFINITE_WAIT
  * * typedef	HMTX;

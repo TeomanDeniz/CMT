@@ -12,21 +12,21 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <unistd.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define _SC_PAGESIZE
  * #define _SC_PAGE_SIZE
  * long	sysconf(int);
  * int	getpagesize(void);
  */
 #include <sys/mman.h>
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * #define PROT_READ
  * #define PROT_WRITE
  * #define PROT_EXEC
  * #define PROT_NONE
  */
 #include <stddef.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * typedef	size_t;
  */
 /* **************************** [^] INCLUDES [^] **************************** */

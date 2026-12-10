@@ -4,18 +4,18 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <stdlib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * int	mkstemp(char *);
  */
 #include <unistd.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * int	close(int);
  * int	unlink(const char *);
  * int	ftruncate(int, off_t);
  * long	syscall(long, ...);
  */
 #include <sys/mman.h>
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * #define PROT_READ
  * #define PROT_WRITE
  * #define PROT_EXEC
@@ -28,13 +28,13 @@
  * void	*mmap(void *, size_t, int, int, int, off_t);
  */
 #include <sys/types.h>
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * typedef	off_t;
  */
 
 #ifdef __linux__
 #include <sys/syscall.h>
-/******* """""""""""""""
+/******* "^^^^^^^^^^^^^"
  * #define SYS_memfd_create
  */
 

@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/04/25 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/02 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -348,56 +348,80 @@
 #define CMT_TRY_CATCH_MEMORY_PAGE_SIZE 32 /* CHANGE IF YOU WANT */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __TRY_CATCH_SHRINK__,
+ * __CMT__END_OF_FILE__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define unsigned
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../LIB/SETJMP.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * #define JMP_BUF
  * #define SETJMP(ENV)
  * #define LONGJMP(ENV, VAL)
  */
 #include "../ATTRIBUTES/LOCAL.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define LOCAL
  */
 #include "../ATTRIBUTES/UNUSED.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * #define UNUSED
  */
 #include "../OS_API/MEMORY.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * PTR	ALLOC(LET);
  * void	FREE(PTR);
  * PTR	REALLOC(PTR, LET);
  */
 #include "TYPES.H"
-/******* """""""""
+/******* "^^^^^^^"
  * typedef	PTR;
  * typedef	BOOLEAN;
  * typedef	VAR;
  * typedef	var;
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define LINK_SETUP(NAME, CODE)
  * #define LINK_SETDOWN(NAME, CODE)
  * #define LINK_LOCAL(NAME)
@@ -689,8 +713,8 @@ UNUSED static int
 /* **************************** [^] LOWERCASE [^] *************************** */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !TRY_CATCH_H */

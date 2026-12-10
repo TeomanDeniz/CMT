@@ -4,13 +4,13 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "FreeRTOS.h"
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * @for "task.h"
  * #define configMINIMAL_STACK_SIZE
  * #define pdPASS
  */
 #include "task.h"
-/******* """"""""
+/******* "^^^^^^"
  * #define tskIDLE_PRIORITY
  * typedef	TaskHandle_t;
  * typedef	TaskFunction_t;
@@ -19,11 +19,11 @@
  * void			vTaskDelete(TaskHandle_t);
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 #include "../../MUTEX.H"
-/******* """""""""""""""
+/******* "^^^^^^^^^^^^^"
  * #define MUTEX_LOCK(MUTEX)
  * #define MUTEX_UNLOCK(MUTEX)
  * int		MUTEX_CREATE(T_MUTEX *);
@@ -31,7 +31,7 @@
  * typedef	T_MUTEX;
  */
 #include "../../MEMORY.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * PTR	ALLOC(LET);
  * void	FREE(PTR);
  */

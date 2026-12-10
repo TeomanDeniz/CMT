@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/05/19 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/01 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -111,45 +111,82 @@ typedef LONG_PTR  SSIZE_T;
 #define KERNEL32_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: long long
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * T_KERNEL32__QueryPerformanceCounter, T_KERNEL32__QueryPerformanceFrequency,
+ * T_KERNEL32__FlushInstructionCache
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ATTRIBUTES/STDCALL.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define STDCALL
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define void
  * #define unsigned
  * #define const
  */
 #include "../KEYWORDS/TYPES.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	LET;
  * typedef	VAR;
  */
 #include "../ENVIRONMENTS/PLATFORM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_WINDOWS__
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define LINK_VARIABLE(NAME)
  * #define LINK_SETUP(NAME, CODE)
  * #define CMT_LINK_NOW
@@ -510,27 +547,27 @@ typedef LONG_PTR  SSIZE_T;
 
 /* **************************** [v] STRUCTS [v] ***************************** */
 #include "STRUCTS/SYSTEM_INFO.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * struct S_SYSTEM_INFO;
  */
 #include "STRUCTS/CRITICAL_SECTION.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * struct S_CRITICAL_SECTION;
  */
 #include "STRUCTS/CONSOLE_SCREEN_BUFFER_INFO.H"
-/******* """"""""""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * struct S_CONSOLE_SCREEN_BUFFER_INFO;
  */
 #include "STRUCTS/COORD.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * struct S_COORD;
  */
 #include "STRUCTS/CONSOLE_CURSOR_INFO.H"
-/******* """""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * struct S_CONSOLE_CURSOR_INFO;
  */
 #include "STRUCTS/INPUT_RECORD.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * struct S_INPUT_RECORD;
  */
 
@@ -652,7 +689,7 @@ EXTERN_C_END
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "__PEB_LOADER__.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * void	*PEB_GET_MODULE_BASE(unsigned char *); 
  * void	*PEB_GET_EXPORT(const unsigned char *, const char *);
  */
@@ -897,8 +934,8 @@ EXTERN_C_END
 #endif /* !__PLATFORM_WINDOWS__ */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !KERNEL32_H */

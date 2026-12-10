@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <zephyr/kernel.h>
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * #define K_FOREVER
  * struct k_mutex;
  * int k_mutex_init(struct k_mutex *);
@@ -12,7 +12,7 @@
  * int k_mutex_unlock(struct k_mutex *);
  */
 #include "../../KEYWORDS/IGNORE_VAR.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IGNORE_VAR(VARIABLE)
  */
 /* **************************** [^] INCLUDES [^] **************************** */

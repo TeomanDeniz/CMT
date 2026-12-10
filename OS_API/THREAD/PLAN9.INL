@@ -4,16 +4,16 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <u.h>
-/******* """""
+/******* "^^^"
  * @for <libc.h>
  */
 #include <libc.h>
-/******* """"""""
+/******* "^^^^^^"
  * void	free(void *);
  * void	*malloc(ulong);
  */
 #include <thread.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * typedef	Channel;
  * int		sendp(Channel *, void *);
  * void		threadexits(char *);
@@ -23,7 +23,7 @@
  * void		chanfree(Channel *);
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 /* **************************** [^] INCLUDES [^] **************************** */

@@ -8,13 +8,39 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2025/06/22 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/10/13 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
 #ifndef CMT_H
-#define CMT_H 202610 /* VERSION */
+#define CMT_H 202612 /* VERSION */
 #endif /* !CMT_H */
+
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS: INCL_CMT_CLEAR_INSTRUCTION_CACHE
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.15")
+/****** """"""""""""""^^^^^""
+ * THIS FILE IS MEANT TO BE INCLUDED MORE THAN ONCE
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* ****************** [v] LOCALMACRO_DEFINE_ALL_TRY_1 [v] ******************* */
 #ifndef INCL_CMT_KNR_STYLE
@@ -22,6 +48,8 @@
 #ifndef INCL_CMT_ROM
 #ifndef INCL_CMT_OBJECT
 #ifndef INCL_CMT_FAR
+#ifndef INCL_CMT_NEAR
+#ifndef INCL_CMT_HUGE
 #ifndef INCL_CMT_PACK
 #ifndef INCL_CMT_REGPARM
 #ifndef INCL_CMT_ARCHITECTURE
@@ -115,6 +143,8 @@
 #endif /* !INCL_CMT_ARCHITECTURE */
 #endif /* !INCL_CMT_REGPARM */
 #endif /* !INCL_CMT_PACK */
+#endif /* !INCL_CMT_HUGE */
+#endif /* !INCL_CMT_NEAR */
 #endif /* !INCL_CMT_FAR */
 #endif /* !INCL_CMT_OBJECT */
 #endif /* !INCL_CMT_ROM */
@@ -168,6 +198,14 @@
 #ifndef INCL_CMT_FAR
 #define INCL_CMT_FAR
 #endif /* !INCL_CMT_FAR */
+
+#ifndef INCL_CMT_NEAR
+#define INCL_CMT_NEAR
+#endif /* !INCL_CMT_NEAR */
+
+#ifndef INCL_CMT_HUGE
+#define INCL_CMT_HUGE
+#endif /* !INCL_CMT_HUGE */
 
 #ifndef INCL_CMT_STDCALL
 #define INCL_CMT_STDCALL
@@ -363,7 +401,7 @@
 /* ****************************** [v] ASM [v] ******************************* */
 #ifdef INCL_CMT_ASM
 #include "ASM.H"
-/******* """""""
+/******* "^^^^^"
  * #define SECTION(RETURN_TYPE, NAME, ARGUMENTS)
  * #define STATIC_SECTION(RETURN_TYPE, NAME, ARGUMENTS)
  * #define SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS)
@@ -377,7 +415,7 @@
 /* **************************** [v] GENERAL [v] ***************************** */
 #ifdef INCL_CMT_OBJECT
 #include "OBJECT.H"
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define OBJECT
  * #define object
  * #define OBJ(OBJECT_NAME, VARIABLE_NAME)
@@ -410,7 +448,7 @@
 /* ********************* [v] SUPER MASSIVE MODULES [v] ********************** */
 #ifdef INCL_CMT_CONSOLE
 #include "CONSOLE.H"
-/******* """""""""""
+/******* "^^^^^^^^^"
  * struct s_console;
  */
 #undef INCL_CMT_CONSOLE
@@ -418,7 +456,7 @@
 
 #ifdef INCL_CMT_CONSOLE_OOP
 #include "CONSOLE.HPP"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * class cmt::console;
  * class cmt::CONSOLE;
  * object cmt_console;
@@ -433,7 +471,7 @@
 /* ****************************** [v] ASM [v] ******************************* */
 #ifdef INCL_CMT_RAX
 #include "ASM/C/INTEL/RAX.H"
-/******* """""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^"
  * #define GET_RAX(VARIABLE)
  * #define get_rax(variable)
  * #define SET_RAX(VALUE)
@@ -444,7 +482,7 @@
 
 #ifdef INCL_CMT_R10
 #include "ASM/C/INTEL/R10.H"
-/******* """""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^"
  * #define GET_R10(VARIABLE)
  * #define get_r10(variable)
  * #define SET_R10(VALUE)
@@ -455,7 +493,7 @@
 
 #ifdef INCL_CMT_CPUID
 #include "ASM/C/INTEL/CPUID.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define GET_CPUID(LEAF, AX, BX, CX, DX)
  * #define get_cpuid(leaf, ax, bx, cx, dx)
  * #define CPUID_VENDOR_AMD
@@ -558,7 +596,7 @@
 
 #ifdef INCL_CMT_X17
 #include "ASM/C/ARM/X17.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * #define GET_X17(VARIABLE)
  * #define get_x17(variable)
  * #define SET_X17(VALUE)
@@ -569,7 +607,7 @@
 
 #ifdef INCL_CMT_MIDR
 #include "ASM/C/ARM/MIDR.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * #define GET_MIDR(VARIABLE)
  * #define get_midr(variable)
  */
@@ -578,7 +616,7 @@
 
 #ifdef INCL_CMT_MFSPR_287
 #include "ASM/C/POWERPC/MFSPR_287.H"
-/******* """""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define GET_MFSPR_287(VARIABLE)
  * #define get_mfspr_287(variable)
  */
@@ -589,7 +627,7 @@
 /* *************************** [v] ATTRIBUTES [v] *************************** */
 #ifdef INCL_CMT_ALIGN
 #include "ATTRIBUTES/ALIGN.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define MAX_ALIGNMENT
  * #define ALIGN_UP(VALUE)
  * #define align_up(value)
@@ -605,7 +643,7 @@
 
 #ifdef INCL_CMT_EXTERN_C
 #include "ATTRIBUTES/EXTERN_C.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  * #define extern_c_start
@@ -616,16 +654,34 @@
 
 #ifdef INCL_CMT_FAR
 #include "ATTRIBUTES/FAR.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * #define FAR
  * #define IS__FAR__SUPPORTED
  */
 #undef INCL_CMT_FAR
 #endif /* INCL_CMT_FAR */
 
+#ifdef INCL_CMT_NEAR
+#include "ATTRIBUTES/NEAR.H"
+/******* "^^^^^^^^^^^^^^^^^"
+ * #define NEAR
+ * #define IS__NEAR__SUPPORTED
+ */
+#undef INCL_CMT_NEAR
+#endif /* INCL_CMT_NEAR */
+
+#ifdef INCL_CMT_HUGE
+#include "ATTRIBUTES/HUGE.H"
+/******* "^^^^^^^^^^^^^^^^^"
+ * #define HUGE
+ * #define IS__HUGE__SUPPORTED
+ */
+#undef INCL_CMT_HUGE
+#endif /* INCL_CMT_HUGE */
+
 #ifdef INCL_CMT_FASTCALL
 #include "ATTRIBUTES/FASTCALL.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define FASTCALL
  * #define fastcall
  * #define IS__FASTCALL__SUPPORTED
@@ -635,7 +691,7 @@
 
 #ifdef INCL_CMT_PACK
 #include "ATTRIBUTES/PACK.H"
-/******* """""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^"
  * #define PRAGMA_PACK_PUSH
  * #define PRAGMA_PACK_POP
  * #define PACK
@@ -645,7 +701,7 @@
 
 #ifdef INCL_CMT_REGPARM
 #include "ATTRIBUTES/REGPARM.H"
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define REGPARM(ARGS)
  * #define regparm(args)
  * #define IS__REGPARM__SUPPORTED
@@ -655,7 +711,7 @@
 
 #ifdef INCL_CMT_REGPASS
 #include "ATTRIBUTES/REGPASS.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define REGPASS
  * #define regpass
  */
@@ -664,7 +720,7 @@
 
 #ifdef INCL_CMT_CDECL
 #include "ATTRIBUTES/CDECL.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define CDECL
  */
 #undef INCL_CMT_CDECL
@@ -672,7 +728,7 @@
 
 #ifdef INCL_CMT_STDCALL
 #include "ATTRIBUTES/STDCALL.H"
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define STDCALL
  * #define PASCAL
  */
@@ -681,7 +737,7 @@
 
 #ifdef INCL_CMT_PASCAL
 #include "ATTRIBUTES/PASCAL.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define PASCAL
  * #define STDCALL
  */
@@ -690,7 +746,7 @@
 
 #ifdef INCL_CMT_NOINLINE
 #include "ATTRIBUTES/NOINLINE.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define NOINLINE
  */
 #undef INCL_CMT_NOINLINE
@@ -698,7 +754,7 @@
 
 #ifdef INCL_CMT_LOCAL
 #include "ATTRIBUTES/LOCAL.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define LOCAL
  * #define local
  */
@@ -707,7 +763,7 @@
 
 #ifdef INCL_CMT_UNUSED
 #include "ATTRIBUTES/UNUSED.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define UNUSED
  */
 #undef INCL_CMT_UNUSED
@@ -715,7 +771,7 @@
 
 #ifdef INCL_CMT_INLINE
 #include "ATTRIBUTES/INLINE.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define INLINE
  * #define FORCE_INLINE
  */
@@ -724,7 +780,7 @@
 
 #ifdef INCL_CMT_VOLATILE
 #include "ATTRIBUTES/VOLATILE.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define VOLATILE
  * #define IS__VOLATILE__SUPPORTED
  */
@@ -733,7 +789,7 @@
 
 #ifdef INCL_CMT_MAYBE_ARGS
 #include "ATTRIBUTES/MAYBE_ARGS.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define MAYBE_ARGS
  * #define maybe_args
  */
@@ -742,7 +798,7 @@
 
 #ifdef INCL_CMT_REGISTER
 #include "ATTRIBUTES/REGISTER.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  * #define register
  */
@@ -751,7 +807,7 @@
 
 #ifdef INCL_CMT_RESTRICT
 #include "ATTRIBUTES/RESTRICT.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define RESTRICT
  * #define restrict
  * #define IS__RESTRICT__SUPPORTED
@@ -763,7 +819,7 @@
 /* ************************* [v] CHECK FEATURE [v] ************************** */
 #ifdef INCL_CMT_COMMA_OPERATOR
 #include "CHECK_FEATURE/COMMA_OPERATOR.H"
-/******* """"""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__COMMA_OPERATOR__SUPPORTED
  */
 #undef INCL_CMT_COMMA_OPERATOR
@@ -771,7 +827,7 @@
 
 #ifdef INCL_CMT_INLINE_ASM
 #include "CHECK_FEATURE/INLINE_ASM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__INLINE_ASM__SUPPORTED
  * #define INLINE_ASM_TYPE__AZTEC
  * #define INLINE_ASM_TYPE__BORLAND
@@ -797,7 +853,7 @@
 
 #ifdef INCL_CMT_STRINGIFICATION
 #include "CHECK_FEATURE/STRINGIFICATION.H"
-/******* """""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__STRINGIFICATION__SUPPORTED
  */
 #undef INCL_CMT_STRINGIFICATION
@@ -805,7 +861,7 @@
 
 #ifdef INCL_CMT_TOKEN_PASTING
 #include "CHECK_FEATURE/TOKEN_PASTING.H"
-/******* """""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__TOKEN_PASTING__SUPPORTED
  */
 #undef INCL_CMT_TOKEN_PASTING
@@ -815,7 +871,7 @@
 /* ************************** [v] ENVIRONMENTS [v] ************************** */
 #ifdef INCL_CMT_ABI
 #include "ENVIRONMENTS/ABI.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define __ABI__LITTLE_ENDIAN__
  * #define __ABI__BIG_ENDIAN__
  * #define __ABI__ENDIAN__
@@ -832,7 +888,7 @@
 
 #ifdef INCL_CMT_ARCHITECTURE
 #include "ENVIRONMENTS/ARCHITECTURE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __SYSTEM_64_BIT__
  * #define __SYSTEM_32_BIT__
  * #define __SYSTEM_31_BIT__
@@ -850,7 +906,7 @@
 
 #ifdef INCL_CMT_CPU
 #include "ENVIRONMENTS/CPU.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define __CPU_INTEL__
  * #define __CPU_ARM__
  * #define __CPU_AMD_X86__
@@ -878,7 +934,7 @@
 
 #ifdef INCL_CMT_KNR_STYLE
 #include "ENVIRONMENTS/KNR_STYLE.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define void
  * #define const
@@ -891,7 +947,7 @@
 
 #ifdef INCL_CMT_PLATFORM
 #include "ENVIRONMENTS/PLATFORM.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_AIX__
  * #define __PLATFORM_ANDROID__
  * #define __PLATFORM_AMDAHL_UTS__
@@ -962,7 +1018,7 @@
 
 #ifdef INCL_CMT_W_XOR_X
 #include "ENVIRONMENTS/W_XOR_X.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * #define W_XOR_X
  * #define W_NOT_TO_X
  * #define IS_W_XOR_X
@@ -975,7 +1031,7 @@
 /* **************************** [v] KEYWORDS [v] **************************** */
 #ifdef INCL_CMT_IGNORE_VAR
 #include "KEYWORDS/IGNORE_VAR.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define IGNORE_VAR(VARIABLE)
  * #define ignore_var(variable)
  */
@@ -984,7 +1040,7 @@
 
 #ifdef INCL_CMT_TYPES
 #include "KEYWORDS/TYPES.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * #define SUPPORTED__BIT64
  * #define SUPPORTED__BIT128
  * #define SUPPORTED__FLOAT64
@@ -1021,7 +1077,7 @@
 
 #ifdef INCL_CMT_BOOLEAN
 #include "KEYWORDS/BOOLEAN.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define BOOLEAN
  * #define boolean
  * #define TRUE
@@ -1036,7 +1092,7 @@
 
 #ifdef INCL_CMT_TRY_CATCH
 #include "KEYWORDS/TRY_CATCH.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define TRY
  * #define try
  * #define CATCH(ERROR_VARIABLE)
@@ -1053,7 +1109,7 @@
 
 #ifdef INCL_CMT_VA_ARGS
 #include "KEYWORDS/VA_ARGS.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define VA_ARG
  * #define va_arg
  * #define VA_COPY
@@ -1076,7 +1132,7 @@
 /* ****************************** [v] LIB [v] ******************************* */
 #ifdef INCL_CMT_SETJMP
 #include "LIB/SETJMP.H"
-/******* """"""""""""""
+/******* "^^^^^^^^^^^^"
  * #define jmp_buf
  * #define JMP_BUF
  * #define setjmp(env)
@@ -1091,7 +1147,7 @@
 /* ***************************** [v] OS_API [v] ***************************** */
 #ifdef INCL_CMT_CLEAR_INSTRUCTION_CACHE
 #include "OS_API/CLEAR_INSTRUCTION_CACHE.H"
-/******* """"""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define CLEAR_INSTRUCTION_CACHE(BEGIN, END)
  * #define clear_instruction_cache(begin, end)
  */
@@ -1100,7 +1156,7 @@
 
 #ifdef INCL_CMT_MUTEX
 #include "OS_API/MUTEX.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * int		MUTEX_CREATE(T_MUTEX *);
  * int		mutex_create(t_mutex *);
  * int		MUTEX_DESTROY(T_MUTEX *);
@@ -1117,7 +1173,7 @@
 
 #ifdef INCL_CMT_THREAD
 #include "OS_API/THREAD.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * T_THREAD	THREAD_CREATE(void *(*) (void *), void *);
  * t_thread	thread_create(void *(*) (void *), void *);
  * int		THREAD_JOIN(T_THREAD, void **);
@@ -1130,7 +1186,7 @@
 
 #ifdef INCL_CMT_MEMORY
 #include "OS_API/MEMORY.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * #define PTR_MODE_NONE
  * #define PTR_MODE_R
  * #define PTR_MODE_W
@@ -1173,7 +1229,7 @@
 /* **************************** [v] WIN_CORE [v] **************************** */
 #ifdef INCL_CMT_PEB_LOADER
 #include "WIN_CORE/__PEB_LOADER__.H"
-/******* """""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^"
  * void	*PEB_GET_MODULE_BASE(const char *);
  * void	*peb_get_module_base(const char *);
  * void	*PEB_GET_EXPORT(const unsigned char *, const char *);
@@ -1184,7 +1240,7 @@
 
 #ifdef INCL_CMT_KERNEL32
 #include "WIN_CORE/KERNEL32.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * struct S_KERNEL32;
  * struct S_KERNEL32	KERNEL32;
  */
@@ -1193,7 +1249,7 @@
 
 #ifdef INCL_CMT_USER32
 #include "WIN_CORE/USER32.H"
-/******* """""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^"
  * struct S_USER32;
  * struct S_USER32	USER32;
  */
@@ -1202,6 +1258,12 @@
 /* **************************** [^] WIN_CORE [^] **************************** */
 
 #undef LOCALMACRO_DEFINE_ALL
+
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\
  * * AT THE ALL END OF FILES, I AM ADDING A SPECIAL BYTE <0X1A> TO END THE  * *

@@ -41,58 +41,58 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <unistd.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * int		isatty(int);
  * ssize_t	read(int, void *, size_t);
  * ssize_t	write(int, const void *, size_t);
  * int		close(int);
  */
 #include <fcntl.h>
-/******* """""""""
+/******* "^^^^^^^"
  * int	open(const char *, int, ...);
  * #define O_RDWR
  * #define O_NOCTTY
  */
 #include <termios.h>
-/******* """""""""""
+/******* "^^^^^^^^^"
  * struct termios;
  * int	tcgetattr(int, struct termios *);
  * int	tcsetattr(int, int, const struct termios *);
  */
 #include <sys/ioctl.h>
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * struct winsize;
  * #define TIOCGWINSZ
  */
 #include <sys/time.h>
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * struct timeval;
  */
 #include <sys/select.h>
-/******* """"""""""""""
+/******* "^^^^^^^^^^^^"
  * fd_set;
  * int	select(int, fd_set *, fd_set *, fd_set *, struct timeval *);
  */
 #include <signal.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * int	raise(int);
  */
 #include <errno.h>
-/******* """""""""
+/******* "^^^^^^^"
  * #define errno
  * #define EINTR
  * #define EAGAIN
  */
 #include <stdlib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * char	*getenv(const char *);
  */
 #include <time.h>
-/******* """"""""
+/******* "^^^^^^"
  * int	clock_gettime(clockid_t, struct timespec *); (DOUBLE CLICKS ONLY)
  */
 #include "../../ATTRIBUTES/REGISTER.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 /* **************************** [^] INCLUDES [^] **************************** */

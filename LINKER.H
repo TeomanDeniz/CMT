@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/11/30 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/09 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -634,20 +634,79 @@
 #ifndef LINKER_H
 #define LINKER_H 202612 /* VERSION */
 
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __declspec, __inline, __attribute__
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * LOCALMACRO__LINK_MAIN_TAKES_ARGUMENTS
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-19.12")
+/****** """"""""""""""^^^^^""
+ * SOME MACROS USE # / ## MORE THAN ONCE
+ */
+#pragma CHECK_MISRA("-19.13")
+/****** """"""""""""""^^^^^""
+ * THIS FILE USES THE # / ## OPERATORS
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__,
+ * __LINK___INC, __SETUP___INC
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
+
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "ENVIRONMENTS/KNR_STYLE.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define void
  */
 #include "ATTRIBUTES/STDCALL.H"
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * #define STDCALL
  */
 /* **************************** [^] INCLUDES [^] **************************** */
 
-/* ************************* [v] KEEP ONE COPY [v] ************************** */
-/*
+/* ************************* [v] KEEP ONE COPY [v] ************************** *\
  * CAN THE LINKER KEEP ONE COPY WHEN MANY FILES DEFINE THE SAME OBJECT?
  *
  * YES: CMT_LINK_ONCE IS DEFINED AND THE TWO TAGS MEAN "KEEP ONE COPY":
@@ -660,7 +719,7 @@
  * VALUE (VISUAL C++ REFUSES THE TAG WITHOUT ONE).
  *
  * #define CMT_LINK_SOLO BEFORE THE FIRST INCLUDE TO SWITCH THIS OFF.
- */
+\* ************************* [v] KEEP ONE COPY [v] ************************** */
 #ifndef CMT_LINK_SOLO
 
 #ifdef _MSC_VER /* VISUAL C++ 6 AND NEWER, CLANG-CL */
@@ -732,8 +791,7 @@
 #endif /* !CMT_LINK_ONCE */
 /* ************************* [^] KEEP ONE COPY [^] ************************** */
 
-/* *********************** [v] THREAD-LOCAL COPY [v] ************************ */
-/*
+/* *********************** [v] THREAD-LOCAL COPY [v] ************************ *\
  * THE SAME FOR A THREAD-LOCAL VARIABLE (ONE COPY PER THREAD, NOT PER FILE):
  *
  *     LINK_LOCAL(NAME) LOCAL int NAME = 0;
@@ -743,7 +801,7 @@
  *
  * NOT ON VISUAL C++ (ONLY CLANG-CL WAS TESTED) AND NOT ON MINGW (EMULATED
  * THREAD-LOCAL VARIABLES).
- */
+\* *********************** [v] THREAD-LOCAL COPY [v] ************************ */
 #ifdef CMT_LINK_ONCE
 
 #ifdef __GNUC__ /* GCC, CLANG */
@@ -781,8 +839,7 @@
 #endif /* !CMT_LINK_LOCAL_ONCE */
 /* *********************** [^] THREAD-LOCAL COPY [^] ************************ */
 
-/* ************************ [v] WHERE OBJECTS GO [v] ************************ */
-/*
+/* ************************ [v] WHERE OBJECTS GO [v] ************************ *\
  * OBJECTS WITH A TAG (LINK_VARIABLE, LINK_FUNCTION):
  * CMT_LINK_NOW:          COMPILE THEM WHERE THE MODULE IS INCLUDED (EVERY FILE
  *                        WITH CMT_LINK_ONCE, OR THE CMT_SETUP FILE WITHOUT IT).
@@ -799,7 +856,7 @@
  *                         CMT_LINK_SOLO_AT_MAIN.
  *
  * NONE OF THEM:          A CMT_EXTERN FILE: THE CMT_SETUP FILE HAS THEM.
- */
+\* ************************ [v] WHERE OBJECTS GO [v] ************************ */
 #ifdef CMT_LINK_ONCE
 #define CMT_LINK_NOW
 #endif /* CMT_LINK_ONCE */
@@ -837,8 +894,7 @@
 #endif /* CMT_LINK_LOCAL_ONCE */
 /* ************************ [^] WHERE OBJECTS GO [^] ************************ */
 
-/* ********************** [v] SETUP AND SETDOWN [v] ************************* */
-/*
+/* ********************** [v] SETUP AND SETDOWN [v] ************************* *\
  * A MODULE'S SETUP AND SETDOWN CODE IS COMPILED AS TWO FUNCTIONS. PUT THEM
  * WITH THE MODULE'S OBJECTS, SO THEY ARE COMPILED WHERE THE OBJECTS ARE:
  *
@@ -857,7 +913,7 @@
  *   CMT_LINK_POINTER  VISUAL C++ 6: A POINTER THAT STAYS 0 IF NOBODY SETS IT
  *                     (THE EMPTY POINTER IS IN THE .INC FILES)
  *   (NONE)            CMT_RUN_* IS EMPTY: ONLY MODULES main INCLUDED RUN
- */
+\* ********************** [v] SETUP AND SETDOWN [v] ************************* */
 #ifdef CMT_LINK_ONCE
 #ifdef _MSC_VER /* MSVC */
 #ifndef __cplusplus /* NOT IN C++: THE NAMES ARE MANGLED THERE */
@@ -984,8 +1040,7 @@ LOCALMACRO__LINK_HEAD(CMT_LINK_NOTHING) /* WHAT A MISSING ONE BECOMES */
 #endif /* !CMT_RUN_SETUP */
 /* ********************** [^] SETUP AND SETDOWN [^] ************************* */
 
-/* **************************** [v] THE LISTS [v] *************************** */
-/*
+/* **************************** [v] THE LISTS [v] *************************** *\
  * WHAT main COMPILES AND RUNS:
  *
  *     EXPORT_CMT_LINKS     EXPORT_LINKS     OBJECTS HANDED TO main
@@ -995,7 +1050,7 @@ LOCALMACRO__LINK_HEAD(CMT_LINK_NOTHING) /* WHAT A MISSING ONE BECOMES */
  * THE EXPORT_CMT_* LISTS ARE CMT'S OWN (CMT/LINK.INL). THE EXPORT_* LISTS ARE
  * YOURS: #undef AND #define THEM IN THE FILE WITH main. THEY ARE ONLY USED AT
  * main, SO THE ORDER OF THE INCLUDES DOES NOT MATTER.
- */
+\* **************************** [v] THE LISTS [v] *************************** */
 #ifndef EXPORT_LINKS
 #define EXPORT_LINKS
 #endif /* !EXPORT_LINKS */
@@ -1009,15 +1064,14 @@ LOCALMACRO__LINK_HEAD(CMT_LINK_NOTHING) /* WHAT A MISSING ONE BECOMES */
 #endif /* !EXPORT_SETDOWNS */
 
 #include "CMT/LINK.INL"
-/******* """"""""""""""
+/******* "^^^^^^^^^^^^"
  * #define EXPORT_CMT_LINKS
  * #define EXPORT_CMT_SETUPS
  * #define EXPORT_CMT_SETDOWNS
  */
 /* **************************** [^] THE LISTS [^] *************************** */
 
-/* ************************** [v] main WRAPPER [v] ************************** */
-/*
+/* ************************** [v] main WRAPPER [v] ************************** *\
  * YOUR "int main(...)" BECOMES "int __MAIN__(...)", AND A NEW main RUNS THE
  * SETUPS, YOUR main, THEN THE SETDOWNS. THE "int" YOU WROTE BEFORE main LANDS
  * ON A DUMMY VARIABLE:
@@ -1030,7 +1084,7 @@ LOCALMACRO__LINK_HEAD(CMT_LINK_NOTHING) /* WHAT A MISSING ONE BECOMES */
  *
  * THE CMT_SETUP FILE: PUT CMT_SETUP AT ITS END. IT BECOMES THE TWO FUNCTIONS
  * THAT RUN THE LISTS, AND THE main OF EVERY CMT_EXTERN FILE CALLS THEM.
- */
+\* ************************** [v] main WRAPPER [v] ************************** */
 #ifdef CMT_SETUP
 #undef CMT_SETUP
 #define CMT_SETUP \
@@ -1234,6 +1288,12 @@ extern LOCALMACRO__LINK_TYPE(__CMT_DESTRUCTOR__);
 #endif /* !KNR_STYLE */
 #endif /* LOCALMACRO__LINK_MAIN_TAKES_ARGUMENTS */
 /* ************************** [^] main WRAPPER [^] ************************** */
+
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !LINKER_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

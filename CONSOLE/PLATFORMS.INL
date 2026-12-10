@@ -7,7 +7,7 @@
 #ifndef LOCALMACRO__CMT_CONSOLE_PLATFORM_FOUND
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ENVIRONMENTS/PLATFORM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_AIX__
  * #define __PLATFORM_ANDROID__
  * #define __PLATFORM_BSD_ENVIRONMENT__

@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <OS.h>
-/******* """"""
+/******* "^^^^"
  * #define B_NORMAL_PRIORITY
  * typedef		thread_id;
  * typedef		int32;
@@ -14,7 +14,7 @@
  * status_t		wait_for_thread(thread_id, status_t *);
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 /* **************************** [^] INCLUDES [^] **************************** */

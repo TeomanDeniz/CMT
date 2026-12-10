@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <zephyr/kernel.h>
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * #define K_THREAD_STACK_SIZEOF(sym)
  * #define K_PRIO_PREEMPT(x)
  * #define K_NO_WAIT
@@ -17,12 +17,12 @@
  * int k_thread_join(struct k_thread *, k_timeout_t);
  */
 #include <stdlib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * void *malloc(size_t);
  * void free(void *);
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	BYTE;
  */

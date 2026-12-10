@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <sys/mman.h>
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * #define PROT_READ
  * #define PROT_WRITE
  * #define MAP_PRIVATE

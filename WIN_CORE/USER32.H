@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/07/28 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/11/30 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -52,48 +52,80 @@
 \******************************************************************************/
 
 #ifndef USER32_H
-#define USER32_H 202610 /* VERSION */
+#define USER32_H 202612 /* VERSION */
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * T_USER32__SetLayeredWindowAttributes, T_USER32__IsClipboardFormatAvailable
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ATTRIBUTES/STDCALL.H"
-/******* """""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^"
  * #define STDCALL
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define void
  * #define unsigned
  * #define const
  */
 #include "../KEYWORDS/TYPES.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	LET;
  * typedef	VAR;
  */
 #include "../ENVIRONMENTS/PLATFORM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_WINDOWS__
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define LINK_VARIABLE(NAME)
  * #define LINK_SETUP(NAME, CODE)
  * #define CMT_LINK_NOW
@@ -395,7 +427,7 @@
 
 /* **************************** [v] STRUCTS [v] ***************************** */
 #include "STRUCTS/RECT.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * struct S_RECT;
  */
 
@@ -519,7 +551,7 @@ EXTERN_C_END
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "KERNEL32.H"
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * struct S_KERNEL32	KERNEL32;
  */
 /* **************************** [^] INCLUDES [^] **************************** */
@@ -754,8 +786,8 @@ EXTERN_C_END
 #endif /* !__PLATFORM_WINDOWS__ */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !USER32_H */

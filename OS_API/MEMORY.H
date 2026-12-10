@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/06/12 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/08 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -1089,9 +1089,65 @@
 #ifndef MEMORY_H
 #define MEMORY_H 202612 /* VERSION */
 
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: __has_include
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS: __PLATFORM_INTERIX_ENVIRONMENT__,
+ * LOCALMACRO__MEMORY_QUICKLIST_LIMIT, LOCALCONSTRUCTOR__MEMORY_ALLOC_EXE
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-14.4")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES goto
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__,
+ * _POSIX_C_SOURCE, _DEFAULT_SOURCE
+ */
+#pragma CHECK_MISRA("-20.4")
+/****** """"""""""""""^^^^""
+ * THIS FILE ALLOCATES MEMORY AT RUN TIME: free, realloc, calloc
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
+
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ENVIRONMENTS/PLATFORM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __PLATFORM_AIX__
  * #define __PLATFORM_ANDROID__
  * #define __PLATFORM_BSD_ENVIRONMENT__
@@ -1129,24 +1185,24 @@
  * #define __PLATFORM_MSDOS__
  */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../ATTRIBUTES/ALIGN.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define ALIGN_UP(VALUE)
  */
 #include "../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 #include "../KEYWORDS/TYPES.H"
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * #define BOOLEAN
  * typedef	BIT32;
  * typedef	BYTE;
@@ -1156,11 +1212,11 @@
  * typedef	FAR_PTR;
  */
 #include "CLEAR_INSTRUCTION_CACHE.H"
-/******* """""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define CLEAR_INSTRUCTION_CACHE(BEGIN, END)
  */
 #include "MUTEX.H"
-/******* """""""""
+/******* "^^^^^^^"
  * #define MUTEX_LOCK(MUTEX)
  * #define MUTEX_UNLOCK(MUTEX)
  * int		MUTEX_CREATE(T_MUTEX *);
@@ -1168,7 +1224,7 @@
  * typedef	T_MUTEX;
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define LINK_VARIABLE(NAME)
  * #define LINK_FUNCTION(NAME)
  * #define LINK_SETUP(NAME, CODE)
@@ -1859,6 +1915,11 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**/
 
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !MEMORY_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

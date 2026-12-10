@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <OS.h>
-/******* """"""
+/******* "^^^^"
  * typedef	sem_id;
  * sem_id		create_sem(int32, char *);
  * status_t		delete_sem(sem_id);

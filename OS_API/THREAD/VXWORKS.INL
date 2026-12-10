@@ -4,18 +4,18 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <taskLib.h>
-/******* """""""""""
+/******* "^^^^^^^^^"
  * #define FUNCPTR
  * int	taskSpawn(char *, int, int, int, FUNCPTR, int, int, int, int, int, int,
  * 	              int, int, int, int);
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  * typedef	LET;
  */
 #include "../../MUTEX.H"
-/******* """""""""""""""
+/******* "^^^^^^^^^^^^^"
  * #define MUTEX_LOCK(MUTEX)
  * #define MUTEX_UNLOCK(MUTEX)
  * int		MUTEX_CREATE(T_MUTEX *);
@@ -23,7 +23,7 @@
  * typedef	T_MUTEX;
  */
 #include "../../MEMORY.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * PTR	ALLOC(LET);
  * void	FREE(PTR);
  */

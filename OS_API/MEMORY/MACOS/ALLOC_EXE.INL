@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <sys/mman.h>
-/******* """"""""""""
+/******* "^^^^^^^^^^"
  * #define PROT_READ
  * #define PROT_WRITE
  * #define PROT_EXEC
@@ -17,12 +17,12 @@
  * void	*mmap(void *, size_t, int, int, int, off_t);
  */
 #include <AvailabilityMacros.h>
-/******* """"""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^"
  * @FOR <pthread.h>
  * @FOR <sys/mman.h>
  */
 #include <pthread.h>
-/******* """""""""""
+/******* "^^^^^^^^^"
  * void	pthread_jit_write_protect_np(int);
  */
 /* **************************** [^] INCLUDES [^] **************************** */

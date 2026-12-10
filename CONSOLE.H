@@ -8,34 +8,99 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/08/10 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
 #ifndef CONSOLE_H
 #define CONSOLE_H 202612 /* VERSION */
 
+/* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * LOCALMACRO__CMT_CONSOLE_PLATFORM_FOUND, LOCALMACRO__CONSOLE_PLATFORM_UNIX,
+ * __PLATFORM_INTERIX_ENVIRONMENT__
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-18.4")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES union
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__,
+ * _DARWIN_C_SOURCE
+ */
+#pragma CHECK_MISRA("-20.5")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES errno
+ */
+#pragma CHECK_MISRA("-20.8")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES signal
+ */
+#pragma CHECK_MISRA("-20.11")
+/****** """"""""""""""^^^^^""
+ * THIS FILE USES abort / exit / getenv / system: getenv
+ */
+#pragma CHECK_MISRA("-20.12")
+/****** """"""""""""""^^^^^""
+ * THIS FILE USES TIME FUNCTIONS
+ */
+#endif /* __TI_COMPILER_VERSION__ */
+/* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
+
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "ENVIRONMENTS/KNR_STYLE.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define KNR_STYLE
  * #define const
  * #define unsigned
  */
 #include "ATTRIBUTES/EXTERN_C.H"
-/******* """""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "KEYWORDS/BOOLEAN.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define BOOLEAN
  * #define boolean
  * #define TRUE
  * #define FALSE
  */
 #include "KEYWORDS/TYPES.H"
-/******* """"""""""""""""""
+/******* "^^^^^^^^^^^^^^^^"
  * typedef	BIT32;
  * typedef	BYTE;
  * typedef	LET;
@@ -44,7 +109,7 @@
  * typedef	ptr;
  */
 #include "KEYWORDS/VA_ARGS.H"
-/******* """"""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^"
  * #define VA_ARG
  * #define VA_COPY
  * #define VA_BEGIN
@@ -56,13 +121,13 @@
  * typedef	VA_LIST;
  */
 #include "OS_API/MEMORY.H"
-/******* """""""""""""""""
+/******* "^^^^^^^^^^^^^^^"
  * PTR	ALLOC(LET);
  * void	FREE(PTR);
  * PTR	REALLOC(PTR, LET);
  */
 #include "LINKER.H"
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define LINK_FUNCTION(NAME)
  * #define CMT_LINK_NOW
  * #define CMT_LINK_AT_MAIN
@@ -125,6 +190,11 @@ EXTERN_C_END
 |**@                                                                        @**|
 \**@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**/
 
+/* ************************ [v] TI CGT CCS (POP) [v] ************************ */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
+#endif /* __TI_COMPILER_VERSION__ */
+/* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 #endif /* !CONSOLE_H */
 
 /* * * * * * * * * * * /!\ AUTOMATIC EOF TREATMENT! /!\ * * * * * * * * * * * *\

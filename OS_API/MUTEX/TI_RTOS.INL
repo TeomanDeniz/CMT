@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <ti/sysbios/knl/Semaphore.h>
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define Semaphore_Mode_BINARY
  * typedef	Semaphore_Handle;
  * typedef	Semaphore_Params;
@@ -15,11 +15,11 @@
  * void				Semaphore_post(Semaphore_Handle);
  */
 #include <xdc/runtime/Error.h>
-/******* """""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^"
  * typedef	Error_Block;
  */
 #include <ti/sysbios/BIOS.h>
-/******* """""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^"
  * #define BIOS_WAIT_FOREVER
  */
 /* **************************** [^] INCLUDES [^] **************************** */

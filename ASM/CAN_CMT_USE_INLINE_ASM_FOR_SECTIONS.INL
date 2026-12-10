@@ -1,6 +1,6 @@
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../CHECK_FEATURE/INLINE_ASM.H"
-/******* """"""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define IS__INLINE_ASM__SUPPORTED
  * #define INLINE_ASM_TYPE__WATCOM
  * #define INLINE_ASM_TYPE__AZTEC

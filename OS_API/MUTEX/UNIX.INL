@@ -4,7 +4,7 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <pthread.h>
-/******* """""""""""
+/******* "^^^^^^^^^"
  * typedef	pthread_mutex_t;
  * typedef	pthread_mutexattr_t;
  * int	pthread_mutex_init(pthread_mutex_t *, pthread_mutexattr_t *);

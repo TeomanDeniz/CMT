@@ -8,7 +8,7 @@
 # +.....................++.....................+ #   :!:: :!:!1:!:!::1:::!!!:  #
 # : C - Maximum Tension :: Create - 2026/05/19 : #   ::!::!!1001010!:!11!!::   #
 # :---------------------::---------------------: #   :!1!!11000000000011!!:    #
-# : License - Apache2.0 :: Update - 2026/12/07 : #    ::::!!!1!!1!!!1!!!::     #
+# : License - Apache2.0 :: Update - 2026/12/10 : #    ::::!!!1!!1!!!1!!!::     #
 # +.....................++.....................+ #       ::::!::!:::!::::      #
 \******************************************************************************/
 
@@ -141,44 +141,89 @@
 #define LOCALMACRO__MAX_FORWARD_DEPTH 4
 
 /* *********************** [v] TI CGT CCS (PUSH) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_push /* TI CGT CCS COMPILER DIRECTIVES */
-#pragma CHECK_MISRA("5.4") /* TAG NAMES SHALL BE A UNIQUE IDENTIFIER */
-#pragma CHECK_MISRA("19.3") /*
-# THE #INCLUDE DIRECTIVE SHALL BE FOLLOWED BY EITHER A <FILENAME> OR "FILENAME"
-# SEQUENCE
-# */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_push
+#pragma CHECK_MISRA("-1.1")
+/****** """"""""""""""^^^""
+ * THIS FILE USES COMPILER EXTENSIONS: long long, __int64, __asm__
+ */
+#pragma CHECK_MISRA("-2.1")
+/****** """"""""""""""^^^""
+ * THIS FILE HAS INLINE ASSEMBLY
+ */
+#pragma CHECK_MISRA("-2.2")
+/****** """"""""""""""^^^""
+ * THE END OF FILE TREATMENT USES "//"
+ */
+#pragma CHECK_MISRA("-5.1")
+/****** """"""""""""""^^^""
+ * SOME NAMES ARE LONGER THAN 31 CHARACTERS:
+ * IN_INITIALIZATION_ORDER_MODULE_LIST, CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS,
+ * FUNCTION_HEADER__PEB_GET_MODULE_BASE
+ */
+#pragma CHECK_MISRA("-8.5")
+/****** """"""""""""""^^^""
+ * THIS HEADER-ONLY MODULE DEFINES ITS OBJECTS HERE
+ */
+#pragma CHECK_MISRA("-19.1")
+/****** """"""""""""""^^^^""
+ * SOME #include LINES COME AFTER CODE
+ */
+#pragma CHECK_MISRA("-19.4")
+/****** """"""""""""""^^^^""
+ * SOME MACROS EXPAND TO KEYWORDS, NAMES OR STATEMENTS
+ */
+#pragma CHECK_MISRA("-19.6")
+/****** """"""""""""""^^^^""
+ * THIS FILE USES #undef
+ */
+#pragma CHECK_MISRA("-19.7")
+/****** """"""""""""""^^^^""
+ * THIS FILE HAS FUNCTION-LIKE MACROS
+ */
+#pragma CHECK_MISRA("-19.10")
+/****** """"""""""""""^^^^^""
+ * SOME MACRO PARAMETERS ARE NOT IN PARENTHESES
+ */
+#pragma CHECK_MISRA("-19.11")
+/****** """"""""""""""^^^^^""
+ * SOME #if LINES TEST MACROS THAT MAY NOT BE DEFINED
+ */
+#pragma CHECK_MISRA("-20.1")
+/****** """"""""""""""^^^^""
+ * THIS FILE DEFINES NAMES THAT START WITH "_": __CMT__END_OF_FILE__
+ */
 #endif /* __TI_COMPILER_VERSION__ */
 /* *********************** [^] TI CGT CCS (PUSH) [^] ************************ */
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include "../ENVIRONMENTS/KNR_STYLE.H"
-/******* """""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define unsigned
  * #define const
  * #define void
  * #define KNR_STYLE
  */
 #include "../ASM/CAN_CMT_USE_INLINE_ASM_FOR_SECTIONS.INL"
-/******* """"""""""""""""""""""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define CMT_CANT_USE_INLINE_ASM_FOR_SECTIONS
  */
 #include "../ENVIRONMENTS/ARCHITECTURE.H"
-/******* """"""""""""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define __SYSTEM_32_BIT__
  * #define __SYSTEM_64_BIT__
  */
 #include "../ATTRIBUTES/EXTERN_C.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define EXTERN_C_START
  * #define EXTERN_C_END
  */
 #include "../ATTRIBUTES/REGISTER.H"
-/******* """"""""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^^^"
  * #define REGISTER
  */
 #include "../LINKER.H"
-/******* """""""""""""
+/******* "^^^^^^^^^^^"
  * #define LINK_FUNCTION(NAME)
  * #define LINK_SETUP(NAME, CODE)
  * #define CMT_LINK_NOW
@@ -283,13 +328,12 @@ extern unsigned long	READ_GS_QWORD();
 EXTERN_C_END
 /* **************************** [^] EXTERNS [^] ***************************** */
 
-/* *************************** [v] READ IN C [v] **************************** */
-/*
+/* *************************** [v] READ IN C [v] **************************** *\
  * READ_FS_DWORD AND READ_GS_QWORD ARE PLAIN C FUNCTIONS WHERE THE COMPILER
  * CAN READ FS/GS ITSELF (GNU INLINE ASSEMBLY, VISUAL C++ 2005+ INTRINSICS),
  * SO THE LINKER CAN KEEP ONE COPY OF THE WHOLE MODULE. ELSEWHERE THEY ARE
  * SECTIONS, AND THE MODULE IS COMPILED ONCE (THE FILE WITH main).
- */
+\* *************************** [v] READ IN C [v] **************************** */
 #ifdef __GNUC__ /* GCC, CLANG */
 #define LOCALMACRO__PEB_READ_GNU
 #endif /* __GNUC__ */
@@ -401,7 +445,7 @@ EXTERN_C_END
 #define INCL_CMT_ASM_MOV_ABI
 #define INCL_CMT_ASM_MOV_PTR_SEGMENT
 #include "../ASM.H"
-/******* """"""""""
+/******* "^^^^^^^^"
  * #define SECTION(RETURN_TYPE, NAME, ARGUMENTS)
  * #define SECTION_KNR(RETURN_TYPE, NAME, ARGUMENTS)
  * #define MOV_EAX_ARG1
@@ -873,8 +917,8 @@ EXTERN_C_END
 /* *************************** [^] LOWERCASE [^] **************************** */
 
 /* ************************ [v] TI CGT CCS (POP) [v] ************************ */
-#ifdef __TI_COMPILER_VERSION__
-#pragma diag_pop /* TI CGT CCS COMPILER DIRECTIVES */
+#ifdef __TI_COMPILER_VERSION__ /* TI CGT CCS COMPILER DIRECTIVES */
+#pragma diag_pop
 #endif /* __TI_COMPILER_VERSION__ */
 /* ************************ [^] TI CGT CCS (POP) [^] ************************ */
 

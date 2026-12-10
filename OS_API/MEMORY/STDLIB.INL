@@ -4,13 +4,13 @@
 
 /* **************************** [v] INCLUDES [v] **************************** */
 #include <stddef.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * typedef	size_t;
  */
 
 #ifdef __cplusplus /* C++ HEADERS DECLARE THESE WITH noexcept: USE THEIRS */
 #include <stdlib.h>
-/******* """"""""""
+/******* "^^^^^^^^"
  * void	free(void *);
  * void	*realloc(void *, size_t);
  * void	*calloc(size_t, size_t);

@@ -5,7 +5,7 @@
 /* **************************** [v] INCLUDES [v] **************************** */
 #define INCL_DOSPROCESS
 #include <os2.h>
-/******* """""""
+/******* "^^^^^"
  * *** INCL_DOSPROCESS
  * * typedef	TID;
  * * typedef	ULONG;
@@ -18,11 +18,11 @@
  * *** INCL_DOSPROCESS
  */
 #include "../../KEYWORDS/TYPES.H"
-/******* """"""""""""""""""""""""
+/******* "^^^^^^^^^^^^^^^^^^^^^^"
  * typedef	PTR;
  */
 #include "../../MUTEX.H"
-/******* """""""""""""""
+/******* "^^^^^^^^^^^^^"
  * #define MUTEX_LOCK(MUTEX)
  * #define MUTEX_UNLOCK(MUTEX)
  * int		MUTEX_CREATE(T_MUTEX *);
@@ -30,7 +30,7 @@
  * typedef	T_MUTEX;
  */
 #include "../../MEMORY.H"
-/******* """"""""""""""""
+/******* "^^^^^^^^^^^^^^"
  * PTR	ALLOC(LET);
  * void	FREE(PTR);
  */
